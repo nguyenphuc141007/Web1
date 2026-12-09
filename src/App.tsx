@@ -13,11 +13,9 @@ import { TodayMenuSection } from "./components/TodayMenuSection";
 import { WorkshopAndRoadmapSection } from "./components/WorkshopAndRoadmapSection";
 import { getRecipeById, MealType, Recipe, thirtyDayDefaultPlan } from "./data/menuData";
 import { getSlotKey, useMealPlannerStorage } from "./hooks/useMealPlannerStorage";
-import { useTheme } from "./hooks/useTheme";
 import { initAnalytics, trackEvent } from "./utils/analytics";
 
 export function App() {
-  const { theme, toggleTheme } = useTheme();
   const {
     state: plannerState,
     toggleFavorite,
@@ -75,10 +73,8 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-[100dvh] bg-[var(--bg-page)] text-[var(--text-primary)]">
+      <div className="min-h-[100dvh] bg-[#f4f3e7] text-[#0e150e]">
         <Navbar
-          theme={theme}
-          onToggleTheme={toggleTheme}
           favoriteCount={plannerState.favorites.length}
           shoppingItemCount={shoppingItemCount}
           onOpenShoppingList={() => setShoppingDrawerOpen(true)}

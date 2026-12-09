@@ -1,14 +1,10 @@
 import {
   ArrowCounterClockwise,
-  CalendarBlank,
+  ArrowRight,
   CaretLeft,
   CaretRight,
-  Clock,
   Heart,
-  Moon,
   ShoppingCart,
-  Sun,
-  SunHorizon,
 } from "./Icons";
 import {
   formatVnd,
@@ -36,27 +32,6 @@ interface MenuExplorerSectionProps {
   onOpenRecipe: (recipe: Recipe) => void;
   onOpenShoppingList: () => void;
 }
-
-const mealBadgeStyle: Record<
-  MealType,
-  { bg: string; text: string; icon: typeof SunHorizon }
-> = {
-  sang: {
-    bg: "bg-[#FFF0D6] dark:bg-[#3B2E1A]",
-    text: "text-[#8A5200] dark:text-[#F5AD52]",
-    icon: SunHorizon,
-  },
-  trua: {
-    bg: "bg-[#E2EFE2] dark:bg-[#1E3626]",
-    text: "text-[#285C40] dark:text-[#88B68B]",
-    icon: Sun,
-  },
-  toi: {
-    bg: "bg-[#E6EAF4] dark:bg-[#222B3B]",
-    text: "text-[#2D4068] dark:text-[#B4C4E8]",
-    icon: Moon,
-  },
-};
 
 export function MenuExplorerSection({
   selectedWeek,
@@ -117,241 +92,233 @@ export function MenuExplorerSection({
   const totalDayCost = resolvedMeals.reduce((sum, item) => sum + item.recipe.costVnd, 0);
 
   return (
-    <section
-      id="thuc-don"
-      className="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]/75 py-14 lg:py-18"
-    >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl">
-          <div className="flex items-center gap-2.5">
-            <CalendarBlank
-              size={26}
-              weight="duotone"
-              className="text-[var(--accent)]"
-              aria-hidden="true"
-            />
-            <h2 className="text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
-              Thực đơn 30 ngày
-            </h2>
-          </div>
-          <p className="mt-2 text-sm text-[var(--text-secondary)] sm:text-base">
-            Gợi ý thực đơn đủ 3 bữa, đơn giản, tiết kiệm và dễ thực hiện. Bạn có thể tùy chỉnh đổi món cho từng ngày và tự động lưu vào trình duyệt.
+    <section id="thuc-don" className="bg-[#d8e5d6] py-20 lg:py-24">
+      <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+        <div>
+          <p className="text-[14px] font-bold tracking-[0.05em] text-[#00473c] uppercase">
+            LẬP KẾ HOẠCH 30 NGÀY
           </p>
+          <h2 className="font-display mt-2 text-4xl leading-[0.9] text-[#0e150e] sm:text-[56px]">
+            Thực đơn 30 ngày
+          </h2>
         </div>
 
-        <div className="mt-7 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-page)] p-4 sm:p-6">
-          {/* Week 1 - Week 4 Segmented Row matching mockup */}
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-            {weekOptions.map((option) => {
-              const isActive = selectedWeek === option.week;
+        {/* Signature Sweetgreen Oversized Text-Only Category Tabs with Dot Indicator */}
+        <div
+          role="tablist"
+          aria-label="Chọn tuần thực đơn"
+          className="mt-10 flex flex-wrap items-start gap-8 sm:gap-10"
+        >
+          {weekOptions.map((option) => {
+            const isActive = selectedWeek === option.week;
+            return (
+              <button
+                key={option.week}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => handleWeekChange(option.week)}
+                className="flex cursor-pointer flex-col items-center text-left transition-opacity hover:opacity-75"
+              >
+                <span className="font-display text-3xl leading-[1.0] text-[#0e150e] sm:text-[40px]">
+                  {option.label}
+                </span>
+                <span className="mt-1 text-[12px] font-bold tracking-[0.04em] text-[#00473c] uppercase">
+                  {option.rangeLabel}
+                </span>
+                <span
+                  aria-hidden="true"
+                  className={`mt-2 h-1.5 w-1.5 rounded-full ${
+                    isActive ? "bg-[#0e150e]" : "bg-transparent"
+                  }`}
+                />
+              </button>
+            );
+          })}
+        </div>
+
+        {/* T2-CN Day Pill Strip */}
+        <div className="mt-8 flex items-center gap-2.5">
+          <button
+            type="button"
+            onClick={handlePrevDay}
+            aria-label="Ngày trước"
+            className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[#0e150e]/25 bg-[#f4f3e7]/80 text-[#0e150e] hover:border-[#00473c]"
+          >
+            <CaretLeft size={17} weight="bold" aria-hidden="true" />
+          </button>
+
+          <div className="flex flex-1 gap-2 overflow-x-auto pb-1">
+            {weekDays.map((slot) => {
+              const isSelected = slot.day === currentDaySlot.day;
               return (
                 <button
-                  key={option.week}
+                  key={slot.day}
                   type="button"
-                  onClick={() => handleWeekChange(option.week)}
-                  className={`rounded-xl border px-4 py-2.5 text-center text-sm font-bold transition-colors ${
-                    isActive
-                      ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)]"
-                      : "border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:bg-[var(--bg-sage-soft)]"
+                  onClick={() => onSelectDay(slot.day)}
+                  className={`min-w-[78px] flex-1 cursor-pointer rounded-full px-3.5 py-2 text-center transition-colors ${
+                    isSelected
+                      ? "bg-[#00473c] text-[#f4f3e7]"
+                      : "border border-[#0e150e]/20 bg-[#f4f3e7]/80 text-[#0e150e] hover:border-[#00473c]"
                   }`}
                 >
-                  {option.label}
-                  <span className="ml-1.5 text-xs font-normal opacity-80">
-                    ({option.rangeLabel})
+                  <span className="block text-[12px] font-bold tracking-[0.04em] uppercase">
+                    {slot.weekdayCode}
+                  </span>
+                  <span className="mt-0.5 block tabular-nums text-[11px] opacity-85">
+                    {slot.label}
                   </span>
                 </button>
               );
             })}
           </div>
 
-          {/* T2-CN Day Strip with Prev/Next arrows matching mockup */}
-          <div className="mt-4 flex items-center gap-2">
-            <button
-              type="button"
-              onClick={handlePrevDay}
-              aria-label="Ngày trước"
-              className="flex h-11 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:bg-[var(--bg-tint)]"
-            >
-              <CaretLeft size={18} weight="bold" aria-hidden="true" />
-            </button>
+          <button
+            type="button"
+            onClick={handleNextDay}
+            aria-label="Ngày tiếp theo"
+            className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[#0e150e]/25 bg-[#f4f3e7]/80 text-[#0e150e] hover:border-[#00473c]"
+          >
+            <CaretRight size={17} weight="bold" aria-hidden="true" />
+          </button>
+        </div>
 
-            <div className="flex flex-1 gap-2 overflow-x-auto pb-1">
-              {weekDays.map((slot) => {
-                const isSelected = slot.day === currentDaySlot.day;
-                return (
+        {/* Day Action Header */}
+        <div className="mt-8 flex flex-col gap-4 border-b border-[#0e150e]/15 pb-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-wrap items-baseline gap-4">
+            <h3 className="font-display text-3xl leading-[1.0] text-[#0e150e]">
+              Thực đơn - {currentDaySlot.label}
+            </h3>
+            <span className="tabular-nums rounded-[20px] bg-[#e6ff55] px-3 py-1 text-[12px] font-bold tracking-[0.04em] text-[#0e150e] uppercase">
+              ~{formatVnd(totalDayCost)}/NGÀY
+            </span>
+            {hasCustomDay && (
+              <button
+                type="button"
+                onClick={() => onResetDayPlan(currentDaySlot.day)}
+                className="ghost-link cursor-pointer !text-[14px]"
+              >
+                <ArrowCounterClockwise size={14} weight="bold" aria-hidden="true" />
+                <span>Khôi phục mặc định</span>
+              </button>
+            )}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => {
+              trackEvent("open_shopping_list", { source: "day_planner", day: currentDaySlot.day });
+              onOpenShoppingList();
+            }}
+            className="btn-forest-outline w-fit cursor-pointer"
+          >
+            <ShoppingCart size={15} weight="bold" aria-hidden="true" />
+            <span>Danh sách mua sắm</span>
+          </button>
+        </div>
+
+        {/* 3 Frameless Meal Cards */}
+        <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-3">
+          {resolvedMeals.map(({ mealType, recipe, isCustomized }) => {
+            const isFav = favorites.includes(recipe.id);
+            const alternatives = recipeCatalog.filter((item) => item.mealType === mealType);
+
+            return (
+              <article key={`${currentDaySlot.day}-${mealType}`} className="flex flex-col">
+                <div className="relative">
                   <button
-                    key={slot.day}
                     type="button"
-                    onClick={() => onSelectDay(slot.day)}
-                    className={`min-w-[74px] flex-1 rounded-xl border px-3 py-2 text-center transition-colors ${
-                      isSelected
-                        ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)]"
-                        : "border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:bg-[var(--bg-sage-soft)]"
-                    }`}
+                    onClick={() => onOpenRecipe(recipe)}
+                    className="block w-full cursor-pointer text-left"
                   >
-                    <span className="block text-xs font-bold">{slot.weekdayCode}</span>
-                    <span className="mt-0.5 block tabular-nums text-[11px] opacity-85">
-                      {slot.label}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-
-            <button
-              type="button"
-              onClick={handleNextDay}
-              aria-label="Ngày tiếp theo"
-              className="flex h-11 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:bg-[var(--bg-tint)]"
-            >
-              <CaretRight size={18} weight="bold" aria-hidden="true" />
-            </button>
-          </div>
-
-          {/* Action header: Thực đơn - Ngày X + Danh sách mua sắm */}
-          <div className="mt-6 flex flex-col gap-3 border-b border-[var(--border-subtle)] pb-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex flex-wrap items-center gap-3">
-              <h3 className="text-xl font-bold text-[var(--text-primary)]">
-                Thực đơn - {currentDaySlot.label}
-              </h3>
-              <span className="tabular-nums rounded-full bg-[var(--bg-sage-soft)] px-3 py-1 text-xs font-bold text-[var(--accent)]">
-                Ước tính {formatVnd(totalDayCost)}/ngày
-              </span>
-              {hasCustomDay && (
-                <button
-                  type="button"
-                  onClick={() => onResetDayPlan(currentDaySlot.day)}
-                  className="inline-flex items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1 text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-                >
-                  <ArrowCounterClockwise size={13} weight="bold" aria-hidden="true" />
-                  <span>Khôi phục mặc định</span>
-                </button>
-              )}
-            </div>
-
-            <button
-              type="button"
-              onClick={() => {
-                trackEvent("open_shopping_list", { source: "day_planner", day: currentDaySlot.day });
-                onOpenShoppingList();
-              }}
-              className="inline-flex w-fit items-center gap-2 rounded-full border border-[var(--accent)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-bold text-[var(--accent)] transition-colors hover:bg-[var(--bg-sage-soft)]"
-            >
-              <ShoppingCart size={16} weight="bold" aria-hidden="true" />
-              <span>Danh sách mua sắm</span>
-            </button>
-          </div>
-
-          {/* 3 Meal Cards for Selected Day */}
-          <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-3">
-            {resolvedMeals.map(({ mealType, recipe, isCustomized }) => {
-              const badge = mealBadgeStyle[mealType];
-              const MealIcon = badge.icon;
-              const isFav = favorites.includes(recipe.id);
-              const alternatives = recipeCatalog.filter((item) => item.mealType === mealType);
-
-              return (
-                <article
-                  key={`${currentDaySlot.day}-${mealType}`}
-                  className="flex flex-col overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]"
-                >
-                  <div className="flex items-center justify-between px-4 pt-3.5 pb-2.5">
-                    <div className="flex items-center gap-2">
-                      <span
-                        className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold ${badge.bg} ${badge.text}`}
-                      >
-                        <MealIcon size={14} weight="fill" aria-hidden="true" />
-                        <span>{mealTypeLabels[mealType]}</span>
-                      </span>
-                      {isCustomized && (
-                        <span className="text-[11px] font-semibold text-[var(--accent)]">
-                          Đã tùy chỉnh
-                        </span>
-                      )}
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => onToggleFavorite(recipe.id)}
-                      aria-label={isFav ? `Bỏ lưu ${recipe.name}` : `Lưu ${recipe.name}`}
-                      className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-page)]"
-                    >
-                      <Heart
-                        size={15}
-                        weight={isFav ? "fill" : "regular"}
-                        className={isFav ? "text-[#D9534F]" : "text-[var(--text-secondary)]"}
-                        aria-hidden="true"
-                      />
-                    </button>
-                  </div>
-
-                  <div className="px-4">
                     <img
                       src={recipe.image}
                       alt={recipe.imageAlt}
-                      className="aspect-[4/3] w-full rounded-xl object-cover"
+                      className="aspect-square w-full rounded-[20px] object-cover transition-transform duration-300 hover:scale-[1.015]"
                       loading="lazy"
                     />
-                  </div>
+                  </button>
 
-                  <div className="flex flex-1 flex-col justify-between p-4">
-                    <div>
-                      <h4 className="text-base font-bold text-[var(--text-primary)]">
-                        {recipe.name}
-                      </h4>
-                      <div className="mt-1.5 flex items-center justify-between text-xs text-[var(--text-secondary)]">
-                        <span className="inline-flex items-center gap-1 tabular-nums">
-                          <Clock size={13} weight="bold" className="text-[var(--accent)]" aria-hidden="true" />
-                          <span>{recipe.prepMinutes} phút</span>
-                        </span>
-                        <span className="tabular-nums font-bold text-[var(--accent)]">
-                          {formatVnd(recipe.costVnd)}
-                        </span>
-                      </div>
-                    </div>
+                  {isCustomized && (
+                    <span className="pointer-events-none absolute top-3.5 left-3.5 rounded-[20px] bg-[#e6ff55] px-3 py-1 text-[11px] font-bold tracking-[0.05em] text-[#0e150e] uppercase">
+                      ĐÃ ĐỔI MÓN
+                    </span>
+                  )}
+                </div>
 
-                    <div className="mt-4 space-y-2.5">
+                <div className="flex flex-1 flex-col justify-between pt-5">
+                  <div>
+                    <div className="flex items-start justify-between gap-2">
                       <div>
-                        <label
-                          htmlFor={`swap-${currentDaySlot.day}-${mealType}`}
-                          className="block text-[11px] font-semibold text-[var(--text-secondary)]"
-                        >
-                          Đổi món cho {mealTypeLabels[mealType].toLowerCase()}
-                        </label>
-                        <select
-                          id={`swap-${currentDaySlot.day}-${mealType}`}
-                          value={recipe.id}
-                          onChange={(e) => {
-                            onCustomizeMeal(currentDaySlot.day, mealType, e.target.value);
-                            trackEvent("customize_meal", {
-                              day: currentDaySlot.day,
-                              meal_type: mealType,
-                              recipe_id: e.target.value,
-                            });
-                          }}
-                          className="mt-1 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)]"
-                        >
-                          {alternatives.map((alt) => (
-                            <option key={alt.id} value={alt.id}>
-                              {alt.name} ({alt.prepMinutes}p - {formatVnd(alt.costVnd)})
-                            </option>
-                          ))}
-                        </select>
+                        <p className="text-[12px] font-bold tracking-[0.05em] text-[#00473c] uppercase">
+                          {mealTypeLabels[mealType]}
+                        </p>
+                        <h4 className="mt-1 text-[20px] font-bold leading-[1.2] text-[#0e150e]">
+                          {recipe.name}
+                        </h4>
+                        <p className="mt-1.5 tabular-nums text-[15px] text-[#555555]">
+                          {recipe.prepMinutes} phút - {formatVnd(recipe.costVnd)}
+                        </p>
                       </div>
 
                       <button
                         type="button"
-                        onClick={() => onOpenRecipe(recipe)}
-                        className="inline-flex w-full items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-page)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--bg-sage-soft)]"
+                        onClick={() => onToggleFavorite(recipe.id)}
+                        aria-label={isFav ? `Bỏ lưu ${recipe.name}` : `Lưu ${recipe.name}`}
+                        className="mt-1 flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[#0e150e]/20 bg-[#f4f3e7]/70 text-[#0e150e]"
                       >
-                        Xem công thức
+                        <Heart
+                          size={15}
+                          weight={isFav ? "fill" : "regular"}
+                          className={isFav ? "text-[#00473c]" : "text-[#0e150e]"}
+                          aria-hidden="true"
+                        />
                       </button>
                     </div>
                   </div>
-                </article>
-              );
-            })}
-          </div>
+
+                  <div className="mt-4 space-y-3">
+                    <div>
+                      <label
+                        htmlFor={`swap-${currentDaySlot.day}-${mealType}`}
+                        className="block text-[12px] font-bold tracking-[0.04em] text-[#00473c] uppercase"
+                      >
+                        Đổi món {mealTypeLabels[mealType].toLowerCase()}
+                      </label>
+                      <select
+                        id={`swap-${currentDaySlot.day}-${mealType}`}
+                        value={recipe.id}
+                        onChange={(e) => {
+                          onCustomizeMeal(currentDaySlot.day, mealType, e.target.value);
+                          trackEvent("customize_meal", {
+                            day: currentDaySlot.day,
+                            meal_type: mealType,
+                            recipe_id: e.target.value,
+                          });
+                        }}
+                        className="mt-1.5 w-full rounded-[8px] border border-[#8c8c82]/45 bg-[#f4f3e7] px-3 py-2 text-[14px] text-[#0e150e]"
+                      >
+                        {alternatives.map((alt) => (
+                          <option key={alt.id} value={alt.id}>
+                            {alt.name} ({alt.prepMinutes}p - {formatVnd(alt.costVnd)})
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => onOpenRecipe(recipe)}
+                      className="ghost-link cursor-pointer"
+                    >
+                      <span>Xem công thức</span>
+                      <ArrowRight size={16} weight="bold" aria-hidden="true" />
+                    </button>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

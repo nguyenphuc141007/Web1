@@ -1,14 +1,5 @@
 import { FormEvent, useEffect, useMemo, useState } from "react";
-import {
-  Check,
-  CheckSquare,
-  Copy,
-  Plus,
-  ShoppingCart,
-  Square,
-  Trash,
-  X,
-} from "./Icons";
+import { Check, CheckSquare, Copy, Plus, ShoppingCart, Square, Trash, X } from "./Icons";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { getRecipeById, MealType, thirtyDayDefaultPlan } from "../data/menuData";
 import { getSlotKey } from "../hooks/useMealPlannerStorage";
@@ -90,7 +81,8 @@ export function ShoppingListDrawer({
     const lines = [
       `DANH SÁCH MUA SẮM - NGÀY 3 BỮA (${scope === "day" ? `Ngày ${activeDay}` : `Tuần ${selectedWeek}`})`,
       ...autoIngredients.map(
-        (item) => `- [${checkedIngredients[item.name] ? "x" : " "}] ${item.name}${item.count > 1 ? ` (x${item.count} bữa)` : ""}`
+        (item) =>
+          `- [${checkedIngredients[item.name] ? "x" : " "}] ${item.name}${item.count > 1 ? ` (x${item.count} bữa)` : ""}`
       ),
       ...customShoppingItems.map(
         (item) => `- [${checkedIngredients[item] ? "x" : " "}] ${item}`
@@ -120,20 +112,20 @@ export function ShoppingListDrawer({
             animate={{ opacity: 1 }}
             exit={reduce ? undefined : { opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/50 backdrop-blur-xs"
+            className="fixed inset-0 bg-[#0e150e]/50 backdrop-blur-xs"
           />
 
           <motion.aside
             initial={reduce ? false : { x: "100%" }}
             animate={{ x: 0 }}
             exit={reduce ? undefined : { x: "100%" }}
-            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="relative z-10 flex h-full w-full max-w-md flex-col border-l border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-2xl"
+            transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+            className="sweet-shadow relative z-10 flex h-full w-full max-w-md flex-col bg-[#f4f3e7]"
           >
-            <div className="flex items-center justify-between border-b border-[var(--border-subtle)] px-5 py-4">
+            <div className="flex items-center justify-between border-b border-[#8c8c82]/30 px-6 py-4">
               <div className="flex items-center gap-2.5">
-                <ShoppingCart size={20} weight="bold" className="text-[var(--accent)]" aria-hidden="true" />
-                <h2 id="shopping-drawer-title" className="text-lg font-bold text-[var(--text-primary)]">
+                <ShoppingCart size={20} weight="bold" className="text-[#00473c]" aria-hidden="true" />
+                <h2 id="shopping-drawer-title" className="font-display text-2xl text-[#0e150e]">
                   Danh sách mua sắm
                 </h2>
               </div>
@@ -142,21 +134,21 @@ export function ShoppingListDrawer({
                 type="button"
                 onClick={onClose}
                 aria-label="Đóng danh sách mua sắm"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-page)] text-[var(--text-primary)]"
+                className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#8c8c82]/40 text-[#0e150e]"
               >
                 <X size={18} weight="bold" aria-hidden="true" />
               </button>
             </div>
 
-            <div className="border-b border-[var(--border-subtle)] bg-[var(--bg-page)] px-5 py-3.5">
+            <div className="border-b border-[#8c8c82]/30 bg-[#d8e5d6]/60 px-6 py-4">
               <div className="grid grid-cols-2 gap-2">
                 <button
                   type="button"
                   onClick={() => setScope("day")}
-                  className={`rounded-full px-3 py-1.5 text-xs font-bold transition-colors ${
+                  className={`cursor-pointer rounded-full px-3 py-2 text-[13px] font-bold transition-colors ${
                     scope === "day"
-                      ? "bg-[var(--accent)] text-[var(--accent-ink)]"
-                      : "border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)]"
+                      ? "bg-[#e6ff55] text-[#0e150e]"
+                      : "border border-[#00473c]/30 bg-[#f4f3e7] text-[#0e150e]"
                   }`}
                 >
                   Theo Ngày {activeDay}
@@ -164,25 +156,25 @@ export function ShoppingListDrawer({
                 <button
                   type="button"
                   onClick={() => setScope("week")}
-                  className={`rounded-full px-3 py-1.5 text-xs font-bold transition-colors ${
+                  className={`cursor-pointer rounded-full px-3 py-2 text-[13px] font-bold transition-colors ${
                     scope === "week"
-                      ? "bg-[var(--accent)] text-[var(--accent-ink)]"
-                      : "border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)]"
+                      ? "bg-[#e6ff55] text-[#0e150e]"
+                      : "border border-[#00473c]/30 bg-[#f4f3e7] text-[#0e150e]"
                   }`}
                 >
                   Cả Tuần {selectedWeek}
                 </button>
               </div>
-              <p className="mt-2 text-xs text-[var(--text-secondary)]">
-                Tự động tổng hợp nguyên liệu từ thực đơn bạn đang chọn và lưu đánh dấu vào trình duyệt.
+              <p className="mt-2.5 text-[13px] text-[#555555]">
+                Tổng hợp nguyên liệu từ thực đơn bạn đang chọn và lưu tự động trên trình duyệt.
               </p>
             </div>
 
-            <div className="flex-1 overflow-y-auto px-5 py-4">
-              <form onSubmit={handleAddItem} className="mb-5">
+            <div className="flex-1 overflow-y-auto px-6 py-5">
+              <form onSubmit={handleAddItem} className="mb-6">
                 <label
                   htmlFor="custom-shopping-item"
-                  className="block text-xs font-bold text-[var(--text-primary)]"
+                  className="block text-[12px] font-bold tracking-[0.04em] text-[#00473c] uppercase"
                 >
                   Thêm món cần mua thêm
                 </label>
@@ -193,12 +185,12 @@ export function ShoppingListDrawer({
                     value={newItemInput}
                     onChange={(e) => setNewItemInput(e.target.value)}
                     placeholder="Ví dụ: Nước mắm, dầu ăn, trái cây..."
-                    className="min-w-0 flex-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 py-2 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]"
+                    className="min-w-0 flex-1 rounded-[8px] border border-[#8c8c82]/50 bg-[#f4f3e7] px-3 py-2 text-[14px] text-[#0e150e] placeholder:text-[#555555]"
                   />
                   <button
                     type="submit"
                     aria-label="Thêm vào danh sách"
-                    className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-[var(--accent)] px-3.5 py-2 text-xs font-bold text-[var(--accent-ink)] hover:bg-[var(--accent-hover)]"
+                    className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-full bg-[#e6ff55] px-4 py-2 text-[13px] font-bold text-[#0e150e]"
                   >
                     <Plus size={14} weight="bold" aria-hidden="true" />
                     <span>Thêm</span>
@@ -207,31 +199,33 @@ export function ShoppingListDrawer({
               </form>
 
               {customShoppingItems.length > 0 && (
-                <div className="mb-5">
-                  <h3 className="text-xs font-bold text-[var(--accent)]">Món bạn tự thêm</h3>
+                <div className="mb-6">
+                  <h3 className="text-[12px] font-bold tracking-[0.04em] text-[#00473c] uppercase">
+                    Món bạn tự thêm
+                  </h3>
                   <ul className="mt-2 space-y-2">
                     {customShoppingItems.map((item) => {
                       const isChecked = Boolean(checkedIngredients[item]);
                       return (
                         <li
                           key={item}
-                          className="flex items-center justify-between gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 py-2"
+                          className="flex items-center justify-between gap-2 rounded-[8px] bg-[#e8dcc6]/70 px-3.5 py-2.5"
                         >
                           <button
                             type="button"
                             onClick={() => onToggleIngredient(item)}
-                            className="flex min-w-0 flex-1 items-center gap-2.5 text-left"
+                            className="flex min-w-0 flex-1 cursor-pointer items-center gap-2.5 text-left"
                           >
                             {isChecked ? (
-                              <CheckSquare size={18} weight="fill" className="shrink-0 text-[var(--accent)]" aria-hidden="true" />
+                              <CheckSquare size={18} weight="fill" className="shrink-0 text-[#00473c]" aria-hidden="true" />
                             ) : (
-                              <Square size={18} weight="regular" className="shrink-0 text-[var(--text-secondary)]" aria-hidden="true" />
+                              <Square size={18} weight="regular" className="shrink-0 text-[#555555]" aria-hidden="true" />
                             )}
                             <span
-                              className={`truncate text-xs font-medium ${
+                              className={`truncate text-[14px] ${
                                 isChecked
-                                  ? "text-[var(--text-secondary)] line-through"
-                                  : "text-[var(--text-primary)]"
+                                  ? "text-[#555555] line-through"
+                                  : "text-[#0e150e]"
                               }`}
                             >
                               {item}
@@ -241,7 +235,7 @@ export function ShoppingListDrawer({
                             type="button"
                             onClick={() => onRemoveCustomItem(item)}
                             aria-label={`Xóa ${item}`}
-                            className="text-[var(--text-secondary)] hover:text-red-600"
+                            className="cursor-pointer text-[#555555] hover:text-[#00473c]"
                           >
                             <Trash size={14} weight="bold" aria-hidden="true" />
                           </button>
@@ -253,7 +247,7 @@ export function ShoppingListDrawer({
               )}
 
               <div>
-                <h3 className="text-xs font-bold text-[var(--text-primary)]">
+                <h3 className="text-[12px] font-bold tracking-[0.04em] text-[#00473c] uppercase">
                   Nguyên liệu từ thực đơn ({autoIngredients.length})
                 </h3>
                 <ul className="mt-2 space-y-2">
@@ -264,19 +258,17 @@ export function ShoppingListDrawer({
                         <button
                           type="button"
                           onClick={() => onToggleIngredient(item.name)}
-                          className="flex w-full items-center justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 py-2.5 text-left hover:bg-[var(--bg-tint)]"
+                          className="flex w-full cursor-pointer items-center justify-between gap-3 rounded-[8px] bg-[#d8e5d6]/45 px-3.5 py-2.5 text-left hover:bg-[#d8e5d6]"
                         >
                           <span className="flex min-w-0 items-center gap-2.5">
                             {isChecked ? (
-                              <CheckSquare size={18} weight="fill" className="shrink-0 text-[var(--accent)]" aria-hidden="true" />
+                              <CheckSquare size={18} weight="fill" className="shrink-0 text-[#00473c]" aria-hidden="true" />
                             ) : (
-                              <Square size={18} weight="regular" className="shrink-0 text-[var(--text-secondary)]" aria-hidden="true" />
+                              <Square size={18} weight="regular" className="shrink-0 text-[#555555]" aria-hidden="true" />
                             )}
                             <span
-                              className={`text-xs font-medium ${
-                                isChecked
-                                  ? "text-[var(--text-secondary)] line-through"
-                                  : "text-[var(--text-primary)]"
+                              className={`text-[14px] ${
+                                isChecked ? "text-[#555555] line-through" : "text-[#0e150e]"
                               }`}
                             >
                               {item.name}
@@ -284,7 +276,7 @@ export function ShoppingListDrawer({
                           </span>
 
                           {item.count > 1 && (
-                            <span className="tabular-nums shrink-0 rounded-full bg-[var(--bg-sage-soft)] px-2 py-0.5 text-[11px] font-bold text-[var(--accent)]">
+                            <span className="tabular-nums shrink-0 rounded-[20px] bg-[#e6ff55] px-2.5 py-0.5 text-[11px] font-bold text-[#0e150e]">
                               x{item.count} bữa
                             </span>
                           )}
@@ -296,11 +288,11 @@ export function ShoppingListDrawer({
               </div>
             </div>
 
-            <div className="flex items-center justify-between gap-2 border-t border-[var(--border-subtle)] px-5 py-3.5">
+            <div className="flex items-center justify-between gap-2 border-t border-[#8c8c82]/30 bg-[#e8dcc6]/50 px-6 py-4">
               <button
                 type="button"
                 onClick={onClearChecked}
-                className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3.5 py-2 text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                className="btn-forest-outline cursor-pointer !px-4 !py-2 !text-[13px]"
               >
                 Bỏ tick tất cả
               </button>
@@ -308,16 +300,16 @@ export function ShoppingListDrawer({
               <button
                 type="button"
                 onClick={handleCopyList}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[var(--cta-warm)] px-4 py-2 text-xs font-bold text-[var(--cta-warm-ink)] hover:bg-[var(--cta-warm-hover)]"
+                className="btn-lime cursor-pointer !px-5 !py-2.5 !text-[14px]"
               >
                 {copied ? (
                   <>
-                    <Check size={14} weight="bold" aria-hidden="true" />
+                    <Check size={15} weight="bold" aria-hidden="true" />
                     <span>Đã sao chép</span>
                   </>
                 ) : (
                   <>
-                    <Copy size={14} weight="bold" aria-hidden="true" />
+                    <Copy size={15} weight="bold" aria-hidden="true" />
                     <span>Sao chép danh sách</span>
                   </>
                 )}

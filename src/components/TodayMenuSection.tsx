@@ -1,18 +1,5 @@
-import { useState } from "react";
-import {
-  ArrowsClockwise,
-  BookOpen,
-  BowlFood,
-  CalendarBlank,
-  Clock,
-  CookingPot,
-  GraduationCap,
-  Heart,
-  Moon,
-  Sun,
-  SunHorizon,
-  UsersThree,
-} from "./Icons";
+import { useMemo, useState } from "react";
+import { ArrowRight, Heart } from "./Icons";
 import {
   featuredTodayPresets,
   formatVnd,
@@ -20,6 +7,7 @@ import {
   MealType,
   mealTypeLabels,
   Recipe,
+  recipeCatalog,
 } from "../data/menuData";
 import { valuePillars } from "../data/projectData";
 
@@ -29,228 +17,163 @@ interface TodayMenuSectionProps {
   onOpenRecipe: (recipe: Recipe) => void;
 }
 
-const mealBadgeStyle: Record<
-  MealType,
-  { bg: string; text: string; icon: typeof SunHorizon }
-> = {
-  sang: {
-    bg: "bg-[#FFF0D6] dark:bg-[#3B2E1A]",
-    text: "text-[#8A5200] dark:text-[#F5AD52]",
-    icon: SunHorizon,
-  },
-  trua: {
-    bg: "bg-[#E2EFE2] dark:bg-[#1E3626]",
-    text: "text-[#285C40] dark:text-[#88B68B]",
-    icon: Sun,
-  },
-  toi: {
-    bg: "bg-[#E6EAF4] dark:bg-[#222B3B]",
-    text: "text-[#2D4068] dark:text-[#B4C4E8]",
-    icon: Moon,
-  },
-};
+type TodayTab = "featured" | MealType;
 
-const pillarIcons = [BowlFood, BookOpen, GraduationCap, UsersThree];
+const todayTabs: { id: TodayTab; label: string }[] = [
+  { id: "featured", label: "Gợi ý hôm nay" },
+  { id: "sang", label: "Bữa sáng" },
+  { id: "trua", label: "Bữa trưa" },
+  { id: "toi", label: "Bữa tối" },
+];
 
 export function TodayMenuSection({
   favorites,
   onToggleFavorite,
   onOpenRecipe,
 }: TodayMenuSectionProps) {
+  const [activeTab, setActiveTab] = useState<TodayTab>("featured");
   const [presetIndex, setPresetIndex] = useState(0);
-  const currentPreset = featuredTodayPresets[presetIndex];
 
-  const todayMeals: Recipe[] = [
-    getRecipeById(currentPreset.recipeIds.sang),
-    getRecipeById(currentPreset.recipeIds.trua),
-    getRecipeById(currentPreset.recipeIds.toi),
-  ];
+  const displayedMeals: Recipe[] = useMemo(() => {
+    if (activeTab === "featured") {
+      const preset = featuredTodayPresets[presetIndex];
+      return [
+        getRecipeById(preset.recipeIds.sang),
+        getRecipeById(preset.recipeIds.trua),
+        getRecipeById(preset.recipeIds.toi),
+      ];
+    }
+    return recipeCatalog.filter((item) => item.mealType === activeTab).slice(0, 3);
+  }, [activeTab, presetIndex]);
 
   const cyclePreset = () => {
+    setActiveTab("featured");
     setPresetIndex((prev) => (prev + 1) % featuredTodayPresets.length);
   };
 
   return (
-    <section className="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]/55 py-12 lg:py-16">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <div className="flex items-center gap-2.5">
-              <CalendarBlank
-                size={24}
-                weight="duotone"
-                className="text-[var(--accent)]"
-                aria-hidden="true"
-              />
-              <h2 className="text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
-                Hôm nay ăn gì?
-              </h2>
-            </div>
-            <p className="mt-1.5 text-sm text-[var(--text-secondary)] sm:text-base">
-              {currentPreset.title}: gợi ý thực đơn đơn giản, dễ làm, phù hợp với sinh viên.
-            </p>
-          </div>
-
-          <button
-            type="button"
-            onClick={cyclePreset}
-            className="inline-flex w-fit items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-tint)]"
-          >
-            <ArrowsClockwise size={15} weight="bold" className="text-[var(--accent)]" aria-hidden="true" />
-            <span>Đổi gợi ý khác</span>
-          </button>
-        </div>
-
-        {/* Mobile compact horizontal rows matching mobile preview */}
-        <div className="mt-6 space-y-3 sm:hidden">
-          {todayMeals.map((meal) => {
-            const badge = mealBadgeStyle[meal.mealType];
-            const MealIcon = badge.icon;
+    <section id="hom-nay" className="bg-[#f4f3e7] py-20 lg:py-24">
+      <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+        {/* Centered Oversized Text-Only Category Tabs with Dot Indicator (matching 00:02-00:04) */}
+        <div
+          role="tablist"
+          aria-label="Chọn danh mục món ăn"
+          className="flex flex-wrap items-start justify-center gap-7 sm:gap-12"
+        >
+          {todayTabs.map((tab) => {
+            const isActive = activeTab === tab.id;
             return (
-              <div
-                key={meal.id}
-                className="flex items-center gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-2.5"
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => setActiveTab(tab.id)}
+                className="flex cursor-pointer flex-col items-center transition-opacity hover:opacity-80"
               >
-                <img
-                  src={meal.image}
-                  alt={meal.imageAlt}
-                  className="h-16 w-16 shrink-0 rounded-xl object-cover"
-                  loading="lazy"
+                <span
+                  className={`font-display text-3xl leading-[1.0] sm:text-[40px] ${
+                    isActive ? "text-[#0e150e]" : "text-[#8c8c82]"
+                  }`}
+                >
+                  {tab.label}
+                </span>
+                <span
+                  aria-hidden="true"
+                  className={`mt-2.5 h-1.5 w-1.5 rounded-full ${
+                    isActive ? "bg-[#0e150e]" : "bg-transparent"
+                  }`}
                 />
-                <button
-                  type="button"
-                  onClick={() => onOpenRecipe(meal)}
-                  className="min-w-0 flex-1 text-left"
-                >
-                  <span
-                    className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold ${badge.bg} ${badge.text}`}
-                  >
-                    <MealIcon size={12} weight="fill" aria-hidden="true" />
-                    <span>{mealTypeLabels[meal.mealType]}</span>
-                  </span>
-                  <p className="mt-1 truncate text-sm font-bold text-[var(--text-primary)]">
-                    {meal.name}
-                  </p>
-                  <p className="mt-0.5 tabular-nums text-xs text-[var(--text-secondary)]">
-                    {meal.prepMinutes} phút - {formatVnd(meal.costVnd)}
-                  </p>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onToggleFavorite(meal.id)}
-                  aria-label={`Lưu món ${meal.name}`}
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-page)]"
-                >
-                  <Heart
-                    size={16}
-                    weight={favorites.includes(meal.id) ? "fill" : "regular"}
-                    className={
-                      favorites.includes(meal.id)
-                        ? "text-[#D9534F]"
-                        : "text-[var(--text-secondary)]"
-                    }
-                    aria-hidden="true"
-                  />
-                </button>
-              </div>
+              </button>
             );
           })}
         </div>
 
-        {/* Tablet & Desktop 3-card layout matching mockup */}
-        <div className="mt-7 hidden grid-cols-1 gap-6 sm:grid sm:grid-cols-3">
-          {todayMeals.map((meal) => {
-            const badge = mealBadgeStyle[meal.mealType];
-            const MealIcon = badge.icon;
+        {/* 3 Frameless Product Cards matching 00:03-00:04 */}
+        <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-3">
+          {displayedMeals.map((meal) => {
             const isFav = favorites.includes(meal.id);
 
             return (
-              <article
-                key={meal.id}
-                className="flex flex-col overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] transition-shadow hover:shadow-md"
-              >
-                <div className="flex items-center justify-between px-4 pt-3.5 pb-2.5">
-                  <span
-                    className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold ${badge.bg} ${badge.text}`}
+              <article key={meal.id} className="flex flex-col">
+                <div className="relative">
+                  <button
+                    type="button"
+                    onClick={() => onOpenRecipe(meal)}
+                    className="block w-full cursor-pointer text-left"
                   >
-                    <MealIcon size={14} weight="fill" aria-hidden="true" />
-                    <span>{mealTypeLabels[meal.mealType]}</span>
-                  </span>
+                    <img
+                      src={meal.image}
+                      alt={meal.imageAlt}
+                      className="aspect-square w-full rounded-[20px] object-cover transition-transform duration-300 hover:scale-[1.015]"
+                      loading="lazy"
+                    />
+                  </button>
+
+                  {meal.prepMinutes <= 15 && (
+                    <span className="pointer-events-none absolute top-3.5 left-3.5 rounded-[20px] bg-[#e6ff55] px-3 py-1 text-[11px] font-bold tracking-[0.05em] text-[#0e150e] uppercase">
+                      DƯỚI 15 PHÚT
+                    </span>
+                  )}
 
                   <button
                     type="button"
                     onClick={() => onToggleFavorite(meal.id)}
                     aria-label={isFav ? `Bỏ lưu ${meal.name}` : `Lưu ${meal.name}`}
-                    className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-page)] transition-transform active:scale-95"
+                    className="absolute top-3.5 right-3.5 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-[#f4f3e7]/90 text-[#0e150e] transition-transform hover:scale-105"
                   >
                     <Heart
                       size={16}
                       weight={isFav ? "fill" : "regular"}
-                      className={isFav ? "text-[#D9534F]" : "text-[var(--text-secondary)]"}
+                      className={isFav ? "text-[#00473c]" : "text-[#0e150e]"}
                       aria-hidden="true"
                     />
                   </button>
                 </div>
 
-                <div className="px-4">
-                  <img
-                    src={meal.image}
-                    alt={meal.imageAlt}
-                    className="aspect-[4/3] w-full rounded-xl object-cover"
-                    loading="lazy"
-                  />
-                </div>
+                <div className="pt-5">
+                  <h3 className="text-[18px] font-bold leading-[1.25] tracking-[0.04em] text-[#0e150e] uppercase">
+                    {meal.name}
+                  </h3>
+                  <p className="mt-2 text-[15px] leading-[1.35] text-[#555555]">
+                    {meal.ingredients.slice(0, 3).join(", ")} ({mealTypeLabels[meal.mealType]}, ~
+                    {formatVnd(meal.costVnd)})
+                  </p>
 
-                <div className="flex flex-1 flex-col justify-between p-4 pt-4">
-                  <div>
-                    <h3 className="text-lg font-bold text-[var(--text-primary)]">{meal.name}</h3>
-                    <div className="mt-2 flex flex-wrap items-center gap-3 text-xs text-[var(--text-secondary)]">
-                      <span className="inline-flex items-center gap-1 tabular-nums">
-                        <Clock size={14} weight="bold" className="text-[var(--accent)]" aria-hidden="true" />
-                        <span>{meal.prepMinutes} phút</span>
-                      </span>
-                      <span className="inline-flex items-center gap-1">
-                        <CookingPot size={14} weight="bold" className="text-[var(--accent)]" aria-hidden="true" />
-                        <span>{meal.difficulty}</span>
-                      </span>
-                      <span className="tabular-nums font-semibold text-[var(--accent)]">
-                        ~{formatVnd(meal.costVnd)}
-                      </span>
-                    </div>
+                  <div className="mt-4">
+                    <button
+                      type="button"
+                      onClick={() => onOpenRecipe(meal)}
+                      className="ghost-link cursor-pointer !text-[15px]"
+                    >
+                      <span>Xem công thức</span>
+                      <ArrowRight size={16} weight="bold" aria-hidden="true" />
+                    </button>
                   </div>
-
-                  <button
-                    type="button"
-                    onClick={() => onOpenRecipe(meal)}
-                    className="mt-4 inline-flex w-full items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-page)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--bg-sage-soft)]"
-                  >
-                    Xem công thức
-                  </button>
                 </div>
               </article>
             );
           })}
         </div>
 
-        {/* 4-value highlight strip matching mockup */}
-        <div className="mt-8 grid grid-cols-1 gap-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-sage-soft)]/70 p-4 sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-[var(--border-subtle)]">
-          {valuePillars.map((pillar, index) => {
-            const Icon = pillarIcons[index];
-            return (
-              <div
-                key={pillar.id}
-                className="flex items-center gap-3 lg:px-4 first:lg:pl-2 last:lg:pr-2"
-              >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--bg-surface)] text-[var(--accent)]">
-                  <Icon size={20} weight="duotone" aria-hidden="true" />
-                </span>
-                <div>
-                  <p className="text-sm font-bold text-[var(--text-primary)]">{pillar.title}</p>
-                  <p className="text-xs text-[var(--text-secondary)]">{pillar.subtitle}</p>
-                </div>
-              </div>
-            );
-          })}
+        <div className="mt-8 flex justify-center">
+          <button
+            type="button"
+            onClick={cyclePreset}
+            className="ghost-link cursor-pointer !text-[14px] text-[#00473c]"
+          >
+            <span>Xem thêm gợi ý khác cho hôm nay</span>
+            <ArrowRight size={15} weight="bold" aria-hidden="true" />
+          </button>
+        </div>
+
+        <div className="mt-14 grid grid-cols-1 gap-6 border-t border-[#8c8c82]/30 pt-8 sm:grid-cols-2 lg:grid-cols-4">
+          {valuePillars.map((pillar) => (
+            <div key={pillar.id}>
+              <p className="text-[18px] font-bold text-[#0e150e]">{pillar.title}</p>
+              <p className="mt-1 text-[15px] text-[#555555]">{pillar.subtitle}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

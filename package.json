@@ -10,6 +10,10 @@
   },
   "dependencies": {
     "@fontsource/be-vietnam-pro": "^5.2.5",
+    "@fontsource/cormorant-garamond": "^5.3.1",
+    "@fontsource/dancing-script": "^5.3.1",
+    "@fontsource/lora": "^5.3.1",
+    "@fontsource/oswald": "^5.3.1",
     "@phosphor-icons/react": "^2.1.7",
     "motion": "^12.15.0",
     "react": "^19.1.0",

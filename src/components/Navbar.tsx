@@ -1,36 +1,26 @@
 import { useEffect, useState } from "react";
-import {
-  BowlFood,
-  Heart,
-  List,
-  Moon,
-  ShoppingCart,
-  Sun,
-  X,
-} from "./Icons";
-import { ThemeMode } from "../hooks/useTheme";
+import { List, X } from "./Icons";
 import { trackEvent } from "../utils/analytics";
 
 interface NavbarProps {
-  theme: ThemeMode;
-  onToggleTheme: () => void;
   favoriteCount: number;
   shoppingItemCount: number;
   onOpenShoppingList: () => void;
   onJumpToFavorites: () => void;
 }
 
-const navItems = [
-  { id: "top", href: "#top", label: "Trang chủ" },
-  { id: "thuc-don", href: "#thuc-don", label: "Thực đơn" },
-  { id: "cong-thuc", href: "#cong-thuc", label: "Công thức" },
-  { id: "kien-thuc", href: "#kien-thuc", label: "Kiến thức" },
-  { id: "workshop", href: "#workshop", label: "Workshop" },
+const leftNavItems = [
+  { id: "top", href: "#top", label: "TRANG CHỦ" },
+  { id: "thuc-don", href: "#thuc-don", label: "THỰC ĐƠN" },
+  { id: "cong-thuc", href: "#cong-thuc", label: "CÔNG THỨC" },
+];
+
+const rightNavItems = [
+  { id: "kien-thuc", href: "#kien-thuc", label: "KIẾN THỨC" },
+  { id: "workshop", href: "#workshop", label: "WORKSHOP" },
 ];
 
 export function Navbar({
-  theme,
-  onToggleTheme,
   favoriteCount,
   shoppingItemCount,
   onOpenShoppingList,
@@ -40,7 +30,8 @@ export function Navbar({
   const [activeId, setActiveId] = useState("top");
 
   useEffect(() => {
-    const sections = navItems
+    const allItems = [...leftNavItems, ...rightNavItems];
+    const sections = allItems
       .map((item) => document.getElementById(item.id))
       .filter((el): el is HTMLElement => Boolean(el));
 
@@ -63,58 +54,60 @@ export function Navbar({
   }, []);
 
   return (
-    <header className="sticky top-0 z-40 h-16 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]/92 backdrop-blur-md">
-      <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-40 border-b border-[#8c8c82]/25 bg-[#f4f3e7]/95 backdrop-blur-sm">
+      <div className="mx-auto flex h-[72px] max-w-[1200px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        <nav aria-label="Điều hướng trái" className="hidden items-center gap-6 lg:flex">
+          {leftNavItems.map((item) => (
+            <a
+              key={item.id}
+              href={item.href}
+              onClick={() => {
+                if (item.id === "thuc-don") {
+                  trackEvent("open_30_day_menu", { source: "navbar" });
+                }
+              }}
+              className={`whitespace-nowrap text-[12px] font-bold tracking-[0.06em] uppercase transition-opacity hover:opacity-70 ${
+                activeId === item.id
+                  ? "text-[#00473c] underline decoration-2 underline-offset-8"
+                  : "text-[#0e150e]"
+              }`}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
         <a
           href="#top"
-          className="flex shrink-0 items-center gap-2.5 text-[var(--accent)] transition-opacity hover:opacity-85"
+          className="shrink-0 text-[24px] font-bold lowercase tracking-[-0.02em] text-[#00473c] sm:text-[26px]"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--accent)] text-[var(--accent-ink)]">
-            <BowlFood size={20} weight="bold" aria-hidden="true" />
-          </span>
-          <span className="whitespace-nowrap text-base font-extrabold tracking-tight text-[var(--accent)]">
-            NGÀY 3 BỮA
-          </span>
+          ngày 3 bữa
         </a>
 
-        <nav aria-label="Điều hướng chính" className="hidden items-center gap-1.5 lg:flex">
-          {navItems.map((item) => {
-            const isActive = activeId === item.id;
-            return (
+        <div className="flex shrink-0 items-center gap-5">
+          <nav aria-label="Điều hướng phải" className="hidden items-center gap-6 lg:flex">
+            {rightNavItems.map((item) => (
               <a
                 key={item.id}
                 href={item.href}
-                onClick={() => {
-                  if (item.id === "thuc-don") {
-                    trackEvent("open_30_day_menu", { source: "navbar" });
-                  }
-                }}
-                className={`whitespace-nowrap rounded-full px-3.5 py-1.5 text-sm font-semibold transition-colors ${
-                  isActive
-                    ? "bg-[var(--accent)] text-[var(--accent-ink)]"
-                    : "text-[var(--text-secondary)] hover:bg-[var(--bg-tint)] hover:text-[var(--text-primary)]"
+                className={`whitespace-nowrap text-[12px] font-bold tracking-[0.06em] uppercase transition-opacity hover:opacity-70 ${
+                  activeId === item.id
+                    ? "text-[#00473c] underline decoration-2 underline-offset-8"
+                    : "text-[#0e150e]"
                 }`}
               >
                 {item.label}
               </a>
-            );
-          })}
-        </nav>
+            ))}
+          </nav>
 
-        <div className="flex shrink-0 items-center gap-2">
           <button
             type="button"
             onClick={onJumpToFavorites}
             aria-label={`Xem món đã lưu (${favoriteCount})`}
-            className="hidden items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 py-1.5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-tint)] sm:inline-flex"
+            className="hidden cursor-pointer whitespace-nowrap text-[12px] font-bold tracking-[0.06em] text-[#0e150e] uppercase hover:opacity-70 sm:inline-block"
           >
-            <Heart
-              size={15}
-              weight={favoriteCount > 0 ? "fill" : "regular"}
-              className={favoriteCount > 0 ? "text-[#D9534F]" : "text-[var(--text-secondary)]"}
-              aria-hidden="true"
-            />
-            <span className="tabular-nums">Đã lưu ({favoriteCount})</span>
+            ĐÃ LƯU <span className="tabular-nums">({favoriteCount})</span>
           </button>
 
           <button
@@ -123,26 +116,10 @@ export function Navbar({
               trackEvent("open_shopping_list", { source: "navbar" });
               onOpenShoppingList();
             }}
-            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[var(--accent)] px-3.5 py-1.5 text-xs font-semibold text-[var(--accent-ink)] transition-colors hover:bg-[var(--accent-hover)] active:scale-[0.98]"
+            className="cursor-pointer whitespace-nowrap rounded-full bg-[#00473c] px-5 py-2 text-[12px] font-bold tracking-[0.06em] text-[#f4f3e7] uppercase transition-opacity hover:opacity-90 active:scale-[0.98]"
           >
-            <ShoppingCart size={15} weight="bold" aria-hidden="true" />
-            <span>Mua sắm</span>
-            <span className="tabular-nums rounded-full bg-black/15 px-1.5 py-0.5 text-[11px]">
-              {shoppingItemCount}
-            </span>
-          </button>
-
-          <button
-            type="button"
-            onClick={onToggleTheme}
-            aria-label={theme === "dark" ? "Chuyển sang giao diện sáng" : "Chuyển sang giao diện tối"}
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-page)] text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-tint)]"
-          >
-            {theme === "dark" ? (
-              <Sun size={16} weight="bold" aria-hidden="true" />
-            ) : (
-              <Moon size={16} weight="bold" aria-hidden="true" />
-            )}
+            <span>MUA SẮM</span>
+            <span className="ml-1 tabular-nums">({shoppingItemCount})</span>
           </button>
 
           <button
@@ -150,7 +127,7 @@ export function Navbar({
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? "Đóng menu" : "Mở menu"}
             aria-expanded={mobileOpen}
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-page)] text-[var(--text-primary)] lg:hidden"
+            className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border-2 border-[#00473c] text-[#00473c] lg:hidden"
           >
             {mobileOpen ? (
               <X size={18} weight="bold" aria-hidden="true" />
@@ -162,18 +139,14 @@ export function Navbar({
       </div>
 
       {mobileOpen && (
-        <div className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-4 lg:hidden">
-          <nav aria-label="Điều hướng di động" className="flex flex-col gap-2">
-            {navItems.map((item) => (
+        <div className="border-t border-[#8c8c82]/25 bg-[#f4f3e7] px-4 py-4 lg:hidden">
+          <nav aria-label="Điều hướng di động" className="flex flex-col gap-3">
+            {[...leftNavItems, ...rightNavItems].map((item) => (
               <a
                 key={item.id}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className={`rounded-xl px-3.5 py-2 text-sm font-semibold ${
-                  activeId === item.id
-                    ? "bg-[var(--accent)] text-[var(--accent-ink)]"
-                    : "text-[var(--text-primary)] hover:bg-[var(--bg-tint)]"
-                }`}
+                className="py-1 text-[13px] font-bold tracking-[0.05em] text-[#0e150e] uppercase"
               >
                 {item.label}
               </a>
@@ -184,10 +157,10 @@ export function Navbar({
                 setMobileOpen(false);
                 onJumpToFavorites();
               }}
-              className="mt-1 flex items-center justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3.5 py-2 text-sm font-semibold text-[var(--text-primary)]"
+              className="mt-1 flex cursor-pointer items-center justify-between rounded-[8px] border border-[#00473c]/30 bg-[#d8e5d6]/50 px-4 py-2.5 text-[12px] font-bold tracking-[0.05em] text-[#00473c] uppercase"
             >
-              <span>Món yêu thích đã lưu</span>
-              <span className="tabular-nums text-[var(--accent)]">{favoriteCount}</span>
+              <span>MÓN YÊU THÍCH ĐÃ LƯU</span>
+              <span className="tabular-nums">({favoriteCount})</span>
             </button>
           </nav>
         </div>
