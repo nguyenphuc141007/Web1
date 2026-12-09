@@ -66,41 +66,37 @@ interface HeroRightCurvedMediaProps {
 
 export function HeroRightCurvedMedia({ imageSrc, imageAlt }: HeroRightCurvedMediaProps) {
   return (
-    <div className="relative w-full h-[360px] sm:h-[460px] lg:h-[580px] select-none">
+    <div className="relative w-full h-[380px] sm:h-[500px] lg:h-full lg:min-h-[calc(100dvh-80px)] select-none">
+      {/* SVG normalized clipPath matching the curved left edge */}
+      <svg aria-hidden="true" width="0" height="0" className="absolute pointer-events-none">
+        <defs>
+          <clipPath id="palais-hero-wave-clip" clipPathUnits="objectBoundingBox">
+            <path d="M 0.155 0 L 1 0 L 1 1 L 0.175 1 C 0.085 0.86, 0.045 0.72, 0.105 0.54 C 0.185 0.36, 0.085 0.18, 0.155 0 Z" />
+          </clipPath>
+        </defs>
+      </svg>
+
       {/* Honey Gold sweeping organic ribbon hugging the left wave of the hero photo */}
       <svg
         aria-hidden="true"
-        viewBox="0 0 760 640"
+        viewBox="0 0 100 100"
         preserveAspectRatio="none"
         className="absolute inset-0 w-full h-full pointer-events-none"
       >
         <path
-          d="M170,0 C115,120 220,230 145,355 C75,470 155,575 240,640 L315,640 C225,565 155,465 220,350 C290,225 185,120 238,0 Z"
+          d="M 11 0 C 4 18, 14 36, 6 54 C 0.5 72, 4 86, 13 100 L 20 100 C 11 86, 7.5 72, 13 54 C 21 36, 11 18, 18 0 Z"
           fill="#ffc400"
         />
       </svg>
 
-      {/* Organically curved hero photograph */}
-      <svg
-        viewBox="0 0 760 640"
-        preserveAspectRatio="xMidYMid slice"
-        className="relative z-10 w-full h-full block"
-        role="img"
-        aria-label={imageAlt}
-      >
-        <defs>
-          <clipPath id="palais-hero-wave-clip" clipPathUnits="userSpaceOnUse">
-            <path d="M210,0 L760,0 L760,640 L265,640 C175,565 110,468 182,350 C252,232 145,125 210,0 Z" />
-          </clipPath>
-        </defs>
-        <image
-          href={imageSrc}
-          width="760"
-          height="640"
-          preserveAspectRatio="xMidYMid slice"
-          clipPath="url(#palais-hero-wave-clip)"
-        />
-      </svg>
+      {/* Full-height curved hero photograph extending cleanly to the right viewport edge */}
+      <img
+        src={imageSrc}
+        alt={imageAlt}
+        draggable={false}
+        style={{ clipPath: "url(#palais-hero-wave-clip)" }}
+        className="relative z-10 w-full h-full object-cover object-center block"
+      />
     </div>
   );
 }
