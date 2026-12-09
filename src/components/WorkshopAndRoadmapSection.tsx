@@ -7,7 +7,7 @@ import {
   MapPin,
   Star,
   Users,
-} from "@phosphor-icons/react";
+} from "./Icons";
 import { siteConfig } from "../config/siteConfig";
 import { roadmapMilestones } from "../data/projectData";
 import { FeedbackEntry } from "../hooks/useMealPlannerStorage";

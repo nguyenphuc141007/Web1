@@ -7,7 +7,7 @@ import {
   Info,
   MagnifyingGlass,
   PlusCircle,
-} from "@phosphor-icons/react";
+} from "./Icons";
 import {
   formatVnd,
   ingredientFilterChips,

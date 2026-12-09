@@ -1,4 +1,4 @@
-import { ArrowRight, Info } from "@phosphor-icons/react";
+import { ArrowRight, Info } from "./Icons";
 import { motion, useReducedMotion } from "motion/react";
 import heroMealImg from "../assets/images/hero-meal.jpg";
 import { trackEvent } from "../utils/analytics";

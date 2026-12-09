@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { CheckSquare, Square } from "@phosphor-icons/react";
+import { CheckSquare, Square } from "./Icons";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { nutritionTabs, NutritionTab } from "../data/projectData";
 import { trackEvent } from "../utils/analytics";

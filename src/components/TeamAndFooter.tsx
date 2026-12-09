@@ -1,4 +1,4 @@
-import { BowlFood, EnvelopeSimple, ShareNetwork } from "@phosphor-icons/react";
+import { BowlFood, EnvelopeSimple, ShareNetwork } from "./Icons";
 import { siteConfig } from "../config/siteConfig";
 import { companionUnits, teamMembers } from "../data/projectData";
 

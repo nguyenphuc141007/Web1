@@ -8,7 +8,7 @@ import {
   Lightbulb,
   PlusCircle,
   X,
-} from "@phosphor-icons/react";
+} from "./Icons";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { formatVnd, MealType, mealTypeLabels, Recipe } from "../data/menuData";
 

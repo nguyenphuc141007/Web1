@@ -4,7 +4,7 @@ import {
   CalendarCheck,
   GearSix,
   UsersThree,
-} from "@phosphor-icons/react";
+} from "./Icons";
 import {
   howItWorksHighlights,
   plannerWorkflowSteps,

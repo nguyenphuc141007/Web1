@@ -9,7 +9,7 @@ import {
   ShoppingCart,
   Sun,
   SunHorizon,
-} from "@phosphor-icons/react";
+} from "./Icons";
 import {
   formatVnd,
   getRecipeById,

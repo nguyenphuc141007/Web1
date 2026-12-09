@@ -8,7 +8,7 @@ import {
   Square,
   Trash,
   X,
-} from "@phosphor-icons/react";
+} from "./Icons";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { getRecipeById, MealType, thirtyDayDefaultPlan } from "../data/menuData";
 import { getSlotKey } from "../hooks/useMealPlannerStorage";

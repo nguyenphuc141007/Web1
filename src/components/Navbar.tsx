@@ -7,7 +7,7 @@ import {
   ShoppingCart,
   Sun,
   X,
-} from "@phosphor-icons/react";
+} from "./Icons";
 import { ThemeMode } from "../hooks/useTheme";
 import { trackEvent } from "../utils/analytics";
 
