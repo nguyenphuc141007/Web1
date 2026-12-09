@@ -1,7 +1,11 @@
 import { useEffect, useMemo, useState } from "react";
 import { MotionConfig } from "motion/react";
+import { ChallengeScrollExpandSection } from "./components/ChallengeScrollExpandSection";
+import { DishDriftShowcaseSection } from "./components/DishDriftShowcaseSection";
+import { FeaturedStoriesAccordionSection } from "./components/FeaturedStoriesAccordionSection";
 import { HeroSection } from "./components/HeroSection";
 import { HowItWorksAndOverviewSection } from "./components/HowItWorksAndOverviewSection";
+import { MealFlipCardsSection } from "./components/MealFlipCardsSection";
 import { MenuExplorerSection } from "./components/MenuExplorerSection";
 import { Navbar } from "./components/Navbar";
 import { NutritionKnowledgeSection } from "./components/NutritionKnowledgeSection";
@@ -90,6 +94,8 @@ export function App() {
             onOpenRecipe={handleOpenRecipe}
           />
 
+          <DishDriftShowcaseSection onOpenRecipe={handleOpenRecipe} />
+
           <MenuExplorerSection
             selectedWeek={selectedWeek}
             activeDay={activeDay}
@@ -114,12 +120,18 @@ export function App() {
             onAssignToActiveDay={setCustomMeal}
           />
 
+          <FeaturedStoriesAccordionSection onOpenRecipe={handleOpenRecipe} />
+
           <HowItWorksAndOverviewSection />
+
+          <MealFlipCardsSection onOpenRecipe={handleOpenRecipe} />
 
           <NutritionKnowledgeSection
             checkedItems={plannerState.nutritionChecklist}
             onToggleCheck={toggleNutritionCheck}
           />
+
+          <ChallengeScrollExpandSection />
 
           <WorkshopAndRoadmapSection
             feedbackList={plannerState.feedbackList}

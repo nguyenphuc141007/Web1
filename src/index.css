@@ -51,7 +51,7 @@ body {
   font-family: var(--font-sans);
   background-color: var(--color-cream-paper);
   color: var(--color-ink-black);
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 .font-display {
