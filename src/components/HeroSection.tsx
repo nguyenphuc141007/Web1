@@ -1,74 +1,77 @@
 import { motion } from "motion/react";
 import heroMealImg from "../assets/images/hero-meal.jpg";
-import { BotanicalSprig, HeroRightCurvedMedia, IndigoDottedRule, OrganicBlob } from "./BotanicalAccents";
+import { IndigoDottedRule } from "./BotanicalAccents";
 import { ArrowDown } from "./Icons";
 
 export function HeroSection() {
   return (
-    <section className="relative bg-[#fbf9f6] min-h-[calc(100dvh-80px)] flex items-stretch overflow-x-clip">
-      {/* Left edge botanical Mint Sage blob + indigo line art matching video 00:00-00:02 */}
-      <OrganicBlob
-        variant="mint"
-        className="hidden sm:block absolute -left-24 -top-10 w-[290px] h-[290px] opacity-95 pointer-events-none"
-      />
-      <BotanicalSprig
-        variant="herb"
-        color="#234386"
-        className="hidden sm:block absolute left-2 top-8 w-40 h-44 opacity-90 pointer-events-none"
+    <section className="relative w-full min-h-[calc(100dvh-80px)] flex items-end lg:items-center overflow-hidden bg-[#234386]">
+      {/* Full-screen hero food photograph */}
+      <img
+        src={heroMealImg}
+        alt="Mâm cơm sinh viên Việt Nam đủ chất với cơm trắng, gà kho sả và rau xanh"
+        draggable={false}
+        className="absolute inset-0 w-full h-full object-cover object-center"
       />
 
-      <div className="relative z-10 w-full grid grid-cols-1 lg:grid-cols-12 items-stretch">
-        {/* Left column editorial headline & CTA */}
+      {/* Directional Indigo scrim so the photo shines on the center/right while text pops on the left */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-r from-[#234386]/82 via-[#234386]/45 to-[#234386]/15 lg:via-[#234386]/42 lg:to-transparent"
+      />
+
+      {/* Overlaid editorial headline & CTA */}
+      <div className="relative z-10 w-full max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-14 pt-16 pb-24 lg:py-20">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="relative z-10 lg:col-span-5 flex flex-col justify-center px-6 sm:px-10 lg:pl-16 xl:pl-24 lg:pr-8 py-14 lg:py-16"
+          className="max-w-2xl"
         >
-          <p className="eyebrow-tracked text-[#234386] mb-6">
+          <p className="eyebrow-tracked text-[#ffc400] mb-5">
             STUDENT MEAL PLANNER · ULIS NHÓM 108
           </p>
 
-          <h1 className="font-display text-6xl sm:text-7xl lg:text-[74px] xl:text-[86px] font-bold leading-[1.08] text-[#234386]">
+          <h1 className="font-display text-6xl sm:text-7xl lg:text-[84px] xl:text-[96px] font-bold leading-[1.06] text-[#ffffff] drop-shadow-sm">
             BẬN ĐẾN ĐÂU,
             <br />
             ĂN ĐỦ BỮA.
           </h1>
 
-          <IndigoDottedRule className="my-6" count={14} />
+          <IndigoDottedRule color="#ffc400" className="my-6" count={14} />
 
-          <p className="font-script text-3xl sm:text-4xl xl:text-[44px] leading-[1.2] text-[#234386] mb-10">
+          <p className="font-script text-3xl sm:text-4xl xl:text-[46px] leading-[1.2] text-[#ffc400] mb-10">
             Đơn giản mỗi ngày, khỏe mạnh dài lâu.
           </p>
 
           <div className="flex flex-wrap items-center gap-4">
-            <a href="#hom-nay" className="btn-indigo !py-4 !px-9 !text-[13px]">
+            <a href="#hom-nay" className="btn-white-pill !py-4 !px-9 !text-[13px]">
               KHÁM PHÁ THỰC ĐƠN
             </a>
 
             <a
               href="#hom-nay"
               aria-label="Cuộn xuống phần gợi ý thực đơn hôm nay"
-              className="w-14 h-14 rounded-full border-[1.5px] border-[#234386] text-[#234386] flex items-center justify-center hover:bg-[#234386] hover:text-[#ffffff] transition-colors"
+              className="w-14 h-14 rounded-full border-[1.5px] border-[#ffffff] text-[#ffffff] flex items-center justify-center hover:bg-[#ffc400] hover:border-[#ffc400] hover:text-[#234386] transition-colors"
             >
               <ArrowDown size={22} weight="regular" />
             </a>
           </div>
         </motion.div>
-
-        {/* Right column full-bleed curved photo + Honey Gold ribbon */}
-        <motion.div
-          initial={{ opacity: 0, x: 18 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: 0.08 }}
-          className="lg:col-span-7 w-full h-full"
-        >
-          <HeroRightCurvedMedia
-            imageSrc={heroMealImg}
-            imageAlt="Mâm cơm sinh viên Việt Nam đủ chất với cơm trắng, gà kho sả và rau xanh"
-          />
-        </motion.div>
       </div>
+
+      {/* Organic Pa'lais bottom wave flowing into Cream Paper */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 1440 90"
+        preserveAspectRatio="none"
+        className="absolute bottom-0 left-0 right-0 z-10 w-full h-12 sm:h-16 pointer-events-none"
+      >
+        <path
+          d="M0,46 C260,8 560,84 920,38 C1180,4 1340,26 1440,18 L1440,90 L0,90 Z"
+          fill="#fbf9f6"
+        />
+      </svg>
     </section>
   );
 }
