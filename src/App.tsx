@@ -73,7 +73,7 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-[100dvh] bg-[#f4f3e7] text-[#0e150e]">
+      <div className="min-h-[100dvh] bg-[#fbf9f6] text-[#000000]">
         <Navbar
           favoriteCount={plannerState.favorites.length}
           shoppingItemCount={shoppingItemCount}

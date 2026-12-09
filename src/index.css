@@ -1,36 +1,44 @@
+@import "@fontsource/oswald/600.css";
+@import "@fontsource/oswald/700.css";
 @import "@fontsource/be-vietnam-pro/400.css";
+@import "@fontsource/be-vietnam-pro/500.css";
+@import "@fontsource/be-vietnam-pro/600.css";
 @import "@fontsource/be-vietnam-pro/700.css";
-@import "@fontsource/cormorant-garamond/300.css";
-@import "@fontsource/cormorant-garamond/400-italic.css";
+@import "@fontsource/dancing-script/600.css";
+@import "@fontsource/dancing-script/700.css";
 @import "tailwindcss";
 
 @theme {
-  --color-deep-forest: #00473c;
-  --color-lime-glow: #e6ff55;
-  --color-sage-mist: #d8e5d6;
-  --color-warm-sand: #e8dcc6;
-  --color-cream-canvas: #f4f3e7;
-  --color-forest-shadow: #0e150e;
-  --color-pure-ink: #000000;
-  --color-warm-gray: #8c8c82;
-  --color-slate-gray: #555555;
+  --color-deep-indigo: #234386;
+  --color-honey-gold: #ffc400;
+  --color-burnt-orange: #ed7328;
+  --color-sky-blue: #6aa8dc;
+  --color-warm-sand: #d2b68c;
+  --color-mint-sage: #a2d3a6;
+  --color-ink-black: #000000;
+  --color-pure-white: #ffffff;
+  --color-cream-paper: #fbf9f6;
+  --color-soft-shadow: #d6d6d6;
 
-  --font-sweetsans: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
-  --font-grenette: "Cormorant Garamond", Georgia, serif;
+  --font-display: "Oswald", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
+  --font-script: "Dancing Script", cursive;
 }
 
 :root {
-  --color-deep-forest: #00473c;
-  --color-lime-glow: #e6ff55;
-  --color-sage-mist: #d8e5d6;
-  --color-warm-sand: #e8dcc6;
-  --color-cream-canvas: #f4f3e7;
-  --color-forest-shadow: #0e150e;
-  --color-pure-ink: #000000;
-  --color-warm-gray: #8c8c82;
-  --color-slate-gray: #555555;
-  --shadow-xl: 3px 3px 32px -10px rgba(14, 21, 14, 0.4);
+  --color-deep-indigo: #234386;
+  --color-honey-gold: #ffc400;
+  --color-burnt-orange: #ed7328;
+  --color-sky-blue: #6aa8dc;
+  --color-warm-sand: #d2b68c;
+  --color-mint-sage: #a2d3a6;
+  --color-ink-black: #000000;
+  --color-pure-white: #ffffff;
+  --color-cream-paper: #fbf9f6;
+  --color-soft-shadow: #d6d6d6;
+
+  --shadow-xl: 0px 20px 27px 0px rgba(0, 0, 0, 0.05);
+  --shadow-xl-2: -14px 10px 49px 0px rgba(0, 0, 0, 0.16);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -40,92 +48,123 @@
 }
 
 body {
-  font-family: var(--font-sweetsans);
-  background-color: var(--color-cream-canvas);
-  color: var(--color-forest-shadow);
-  letter-spacing: 0.017em;
+  font-family: var(--font-sans);
+  background-color: var(--color-cream-paper);
+  color: var(--color-ink-black);
   overflow-x: hidden;
 }
 
 .font-display {
-  font-family: var(--font-sweetsans);
-  font-weight: 400;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.038em;
 }
 
-.font-editorial {
-  font-family: var(--font-grenette);
-  font-weight: 300;
-  letter-spacing: -0.04em;
+.font-script {
+  font-family: var(--font-script);
 }
 
-.btn-lime {
+.eyebrow-tracked {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+}
+
+.btn-indigo {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  background-color: var(--color-lime-glow);
-  color: var(--color-forest-shadow);
-  font-family: var(--font-sweetsans);
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: 0.017em;
+  background-color: var(--color-deep-indigo);
+  color: var(--color-pure-white);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
   line-height: 1.2;
-  padding: 16px 24px;
-  border-radius: 9999px;
+  padding: 14px 32px;
+  border-radius: 32px;
+  border: 0;
+  box-shadow: none;
+  cursor: pointer;
   transition: transform 0.18s ease, opacity 0.18s ease;
 }
 
-.btn-lime:hover {
-  opacity: 0.9;
+.btn-indigo:hover {
+  opacity: 0.92;
 }
 
-.btn-lime:active {
+.btn-indigo:active {
   transform: scale(0.98);
 }
 
-.btn-forest-outline {
+.btn-orange-outline {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   background-color: transparent;
-  color: var(--color-deep-forest);
-  border: 2px solid var(--color-deep-forest);
-  font-family: var(--font-sweetsans);
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
+  color: var(--color-burnt-orange);
+  border: 2px solid var(--color-burnt-orange);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
   line-height: 1.2;
-  padding: 12px 20px;
-  border-radius: 9999px;
+  padding: 14px 30px;
+  border-radius: 32px;
+  box-shadow: none;
+  cursor: pointer;
   transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
 }
 
-.btn-forest-outline:hover {
-  background-color: var(--color-deep-forest);
-  color: var(--color-cream-canvas);
+.btn-orange-outline:hover {
+  background-color: var(--color-burnt-orange);
+  color: var(--color-pure-white);
 }
 
-.btn-forest-outline:active {
+.btn-orange-outline:active {
   transform: scale(0.98);
 }
 
-.ghost-link {
+.btn-white-pill {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  color: var(--color-forest-shadow);
-  font-size: 16px;
+  justify-content: center;
+  gap: 8px;
+  background-color: var(--color-pure-white);
+  color: var(--color-deep-indigo);
+  font-family: var(--font-sans);
+  font-size: 13px;
   font-weight: 700;
-  letter-spacing: 0.017em;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  line-height: 1.2;
+  padding: 14px 30px;
+  border-radius: 32px;
+  border: 0;
+  box-shadow: none;
+  cursor: pointer;
+  transition: transform 0.18s ease, opacity 0.18s ease;
 }
 
-.ghost-link:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+.btn-white-pill:hover {
+  opacity: 0.94;
 }
 
-.sweet-shadow {
+.btn-white-pill:active {
+  transform: scale(0.98);
+}
+
+.card-recipe-shadow {
+  box-shadow: var(--shadow-xl-2);
+}
+
+.card-soft-shadow {
   box-shadow: var(--shadow-xl);
 }
 
@@ -134,6 +173,6 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-deep-forest);
+  outline: 2px solid var(--color-deep-indigo);
   outline-offset: 2px;
 }

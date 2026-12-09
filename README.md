@@ -1,24 +1,18 @@
-# ngày 3 bữa - Student Meal Planner (Nhóm 108 - Lớp FLF1007 - ULIS)
+# NGÀY 3 BỮA - Student Meal Planner (Nhóm 108 - Lớp FLF1007 - ULIS)
 
-Website **Student Meal Planner - Trợ lý ăn uống dành cho sinh viên** của dự án **NGÀY 3 BỮA** (*Nhóm 108 - Lớp FLF1007 - Trường Đại học Ngoại ngữ, ĐHQGHN*).
-
-## Phong cách thiết kế (sweetgreen - Style Reference)
-- Nền kem tự nhiên `#f4f3e7` luân phiên với các dải màu phẳng `#d8e5d6` (Sage Mist), `#e8dcc6` (Warm Sand) và chân trang xanh rừng đậm `#00473c` (Deep Forest), kết hợp nút viên thuốc `#e6ff55` (Lime Glow) và thẻ ảnh món ăn không viền bo góc `20px`.
-- Font chữ tự đóng gói hỗ trợ đầy đủ tiếng Việt: **Be Vietnam Pro** (tiêu đề weight 400 cỡ lớn và chữ giao diện) cùng **Cormorant Garamond** (nhấn nhẹ weight 300).
+Website lập kế hoạch ăn uống hằng ngày dành cho sinh viên Đại học Ngoại ngữ - ĐHQGHN (ULIS), xây dựng theo ngôn ngữ thiết kế **Pa'lais (Botanical sketchbook dipped in honey)** với nền Cream Paper `#fbf9f6`, điểm nhấn Deep Indigo `#234386`, Burnt Orange `#ed7328`, Honey Gold `#ffc400`, Mint Sage `#a2d3a6`, và Sky Blue `#6aa8dc`, kết hợp bộ font tiếng Việt **Oswald** (display condensed), **Be Vietnam Pro** (body/UI), và **Dancing Script** (script cảm xúc).
 
 ## Tính năng chính
-- **Trang chủ & Hôm nay ăn gì?:** Ảnh món ăn toàn màn hình, thẻ gợi ý Sáng / Trưa / Tối không khung viền.
-- **Thực đơn 30 ngày tương tác:** Tab Tuần 1-4 tối giản, chọn ngày T2-CN, đổi món từng bữa và lưu tùy chỉnh vào `localStorage` mà không cần đăng nhập.
-- **Tìm kiếm công thức & Dự trù ngân sách:** Lọc theo nguyên liệu có sẵn, thời gian nấu, chi phí mỗi bữa, lưu món yêu thích (`localStorage`) và dự trù chi phí tuần.
-- **Danh sách mua sắm tự động:** Tự tổng hợp nguyên liệu theo Ngày đang chọn hoặc Cả tuần, tick đánh dấu, thêm món và sao chép danh sách.
-- **Kiến thức dinh dưỡng, Workshop & Phản hồi:** Checklist dinh dưỡng/ATTP, form giữ chỗ Workshop, biểu mẫu đánh giá trải nghiệm và thông tin Nhóm 108.
+- **Trang chủ & Hôm nay ăn gì?:** Giới thiệu dự án cùng 3 bộ gợi ý sáng - trưa - tối luân phiên (*Bánh mì trứng*, *Cơm thịt kho trứng*, *Canh chua cá + cơm*...).
+- **Thực đơn 30 ngày:** Lịch 4 tuần (Ngày 1-30), đổi món trực tiếp cho từng bữa sáng/trưa/tối và tự lưu qua `localStorage`.
+- **Tìm kiếm thông minh & Công thức:** Lọc 24 món Việt theo từ khóa, thời gian nấu (`<= 10/15/25 phút`), ngân sách (`<= 15k/22k/28k`), chip nguyên liệu và danh sách món yêu thích, kèm công cụ dự trù chi phí tuần.
+- **Danh sách mua sắm tự động:** Tổng hợp và khử trùng lặp nguyên liệu theo Ngày hoặc Tuần, hỗ trợ đánh dấu, thêm mục riêng và sao chép nhanh.
+- **Kiến thức dinh dưỡng, Workshop & Phản hồi:** Cẩm nang 3 chủ đề kèm checklist tương tác, form đăng ký Workshop ULIS, lộ trình 5 tháng và đánh giá 1-5 sao lưu trên trình duyệt.
 
-## Chạy thử và Build Deploy (Vercel)
-
+## Chạy cục bộ & Deploy Vercel
 ```bash
 npm install
-npm run dev      # Chạy thử trên máy cá nhân
-npm run build    # Đóng gói bản sản xuất vào thư mục dist/
+npm run dev
+npm run build
 ```
-
-Dự án cấu hình sẵn `vercel.json` và `base: "./"` trong `vite.config.ts` để deploy trực tiếp lên **Vercel**.
+- Cấu hình deploy Vercel nằm sẵn trong `vercel.json` (`framework: "vite"`, `outputDirectory: "dist"`).

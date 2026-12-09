@@ -1,10 +1,12 @@
 import { FormEvent, useState } from "react";
-import { ArrowRight, CalendarBlank, CheckCircle, MapPin, Star, Users } from "./Icons";
 import bentoWorkshopImg from "../assets/images/bento-workshop.jpg";
+import dishThitKhoTrungImg from "../assets/images/dish-thit-kho-trung.jpg";
 import { siteConfig } from "../config/siteConfig";
 import { roadmapMilestones } from "../data/projectData";
 import { FeedbackEntry } from "../hooks/useMealPlannerStorage";
 import { trackEvent } from "../utils/analytics";
+import { BotanicalSprig, IndigoDottedRule, WaveDivider } from "./BotanicalAccents";
+import { ArrowRight, CalendarBlank, CheckCircle, MapPin, Star, Users } from "./Icons";
 
 interface WorkshopAndRoadmapSectionProps {
   feedbackList: FeedbackEntry[];
@@ -71,28 +73,79 @@ export function WorkshopAndRoadmapSection({
   };
 
   return (
-    <section id="workshop" className="bg-[#d8e5d6] py-20 lg:py-24">
-      <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-5">
+    <section id="workshop" className="bg-[#fbf9f6] pt-12">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+        {/* 1. Dual Sky Blue Organic Cards matching video 00:12 */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-14">
+          <div className="relative bg-[#6aa8dc] text-[#ffffff] rounded-[28px] p-8 sm:p-10 overflow-hidden">
+            <BotanicalSprig
+              variant="herb"
+              color="#ffffff"
+              className="absolute -right-4 -bottom-4 w-36 h-40 opacity-25"
+            />
+            <div className="relative z-10">
+              <p className="eyebrow-tracked text-[#ffffff]/90 mb-2">SỰ KIỆN THÁNG 03/2027</p>
+              <h2 className="font-display text-3xl sm:text-4xl leading-[1.02] text-[#ffffff] mb-3">
+                WORKSHOP TỐI GIẢN HÓA THỰC ĐƠN ĐỦ CHẤT
+              </h2>
+              <p className="text-sm sm:text-[15px] leading-[1.6] text-[#ffffff]/90 mb-6">
+                Buổi chia sẻ trực tiếp cho 30-50 sinh viên ULIS (10-15/03/2027): thực hành lên thực
+                đơn tuần theo lịch học và mẹo bảo quản thực phẩm bếp trọ.
+              </p>
+              <a href="#dang-ky-workshop" className="btn-white-pill">
+                <span>ĐĂNG KÝ GIỮ CHỖ</span>
+                <ArrowRight size={15} weight="bold" />
+              </a>
+            </div>
+          </div>
+
+          <div className="relative bg-[#6aa8dc] text-[#ffffff] rounded-[28px] p-8 sm:p-10 overflow-hidden">
+            <BotanicalSprig
+              variant="branch"
+              color="#ffffff"
+              className="absolute -right-4 -bottom-4 w-36 h-40 opacity-25"
+            />
+            <div className="relative z-10">
+              <p className="eyebrow-tracked text-[#ffffff]/90 mb-2">KẾ HOẠCH 01/2027 - 05/2027</p>
+              <h2 className="font-display text-3xl sm:text-4xl leading-[1.02] text-[#ffffff] mb-3">
+                LỘ TRÌNH 5 THÁNG & NGÂN SÁCH 2.000.000Đ
+              </h2>
+              <p className="text-sm sm:text-[15px] leading-[1.6] text-[#ffffff]/90 mb-6">
+                Triển khai gọn nhẹ qua React, Vercel và Google Forms với mục tiêu đạt 1.000 lượt
+                truy cập cùng mức độ hài lòng trên 90% trong cộng đồng ULIS.
+              </p>
+              <a href="#lo-trinh-5-thang" className="btn-white-pill">
+                <span>XEM 5 MỐC TRIỂN KHAI</span>
+                <ArrowRight size={15} weight="bold" />
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {/* 2. Workshop Registration Form + Event Visual */}
+        <div
+          id="dang-ky-workshop"
+          className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-16"
+        >
+          <div className="lg:col-span-5 bg-[#ffffff] rounded-[8px] border border-[#000000]/15 card-soft-shadow p-5">
             <img
               src={bentoWorkshopImg}
               alt="Sinh viên ULIS thực hành lập thực đơn tuần tại workshop"
-              className="aspect-[4/3] w-full rounded-[20px] object-cover"
+              className="aspect-[4/3] w-full rounded-[6px] object-cover mb-5"
               loading="lazy"
             />
 
-            <div className="mt-7 space-y-3 text-[15px] text-[#0e150e]">
+            <div className="space-y-3 text-sm text-[#000000]/85">
               <div className="flex items-center gap-3">
-                <CalendarBlank size={18} weight="bold" className="shrink-0 text-[#00473c]" aria-hidden="true" />
+                <CalendarBlank size={18} weight="bold" className="shrink-0 text-[#234386]" />
                 <span>Thời gian dự kiến: 10-15/03/2027</span>
               </div>
               <div className="flex items-center gap-3">
-                <MapPin size={18} weight="bold" className="shrink-0 text-[#00473c]" aria-hidden="true" />
+                <MapPin size={18} weight="bold" className="shrink-0 text-[#234386]" />
                 <span>Địa điểm: Trường Đại học Ngoại ngữ - ĐHQGHN (ULIS)</span>
               </div>
               <div className="flex items-center gap-3">
-                <Users size={18} weight="bold" className="shrink-0 text-[#00473c]" aria-hidden="true" />
+                <Users size={18} weight="bold" className="shrink-0 text-[#234386]" />
                 <span>Quy mô thí điểm: 30-50 sinh viên tham dự trực tiếp</span>
               </div>
               {siteConfig.googleFormWorkshopUrl && (
@@ -101,281 +154,287 @@ export function WorkshopAndRoadmapSection({
                     href={siteConfig.googleFormWorkshopUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="ghost-link"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#234386] hover:text-[#ed7328]"
                   >
                     <span>Mở biểu mẫu Google Forms chính thức</span>
-                    <ArrowRight size={16} weight="bold" aria-hidden="true" />
+                    <ArrowRight size={14} weight="bold" />
                   </a>
                 </div>
               )}
             </div>
           </div>
 
-          <div className="lg:col-span-7">
-            <p className="text-[14px] font-bold tracking-[0.05em] text-[#00473c] uppercase">
-              HOẠT ĐỘNG TRỰC TIẾP TẠI ULIS
-            </p>
-            <h2 className="font-display mt-2 text-4xl leading-[0.95] text-[#0e150e] sm:text-[48px]">
-              Workshop Tối giản hóa thực đơn đủ chất
-            </h2>
-            <p className="mt-3 text-[16px] leading-[1.35] text-[#0e150e]/85">
-              Thực hành lên thực đơn mẫu dựa trên lịch học và ngân sách cá nhân, kèm hướng dẫn bảo quản thực phẩm an toàn.
-            </p>
-
-            <div className="mt-7 rounded-[24px] bg-[#f4f3e7] p-6 sm:p-8">
-              {submitted ? (
-                <div className="py-6 text-center">
-                  <CheckCircle
-                    size={40}
-                    weight="fill"
-                    className="mx-auto text-[#00473c]"
-                    aria-hidden="true"
-                  />
-                  <h3 className="font-display mt-3 text-3xl text-[#0e150e]">
-                    Đã ghi nhận đăng ký
+          <div className="lg:col-span-7 bg-[#ffffff] rounded-[8px] border border-[#000000]/15 card-soft-shadow p-6 sm:p-8">
+            {submitted ? (
+              <div className="py-8 text-center">
+                <CheckCircle size={44} weight="fill" className="mx-auto text-[#234386]" />
+                <h3 className="font-display mt-3 text-3xl text-[#234386]">
+                  ĐÃ GHI NHẬN ĐĂNG KÝ
+                </h3>
+                <p className="mt-2 text-[15px] leading-[1.6] text-[#000000]/75 max-w-md mx-auto">
+                  Cảm ơn {formState.fullName}. Nhóm 108 sẽ gửi thông tin phòng học qua email{" "}
+                  {formState.email} trước ngày sự kiện.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setSubmitted(false)}
+                  className="btn-orange-outline mt-6"
+                >
+                  ĐĂNG KÝ THÊM NGƯỜI THAM DỰ
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} noValidate className="space-y-4">
+                <div>
+                  <p className="eyebrow-tracked text-[#234386] mb-1">PHIẾU ĐĂNG KÝ SỰ KIỆN</p>
+                  <h3 className="font-display text-2xl sm:text-3xl text-[#234386]">
+                    ĐĂNG KÝ GIỮ CHỖ THAM GIA WORKSHOP
                   </h3>
-                  <p className="mt-2 text-[15px] leading-[1.35] text-[#555555]">
-                    Cảm ơn {formState.fullName}. Nhóm 108 sẽ gửi thông tin phòng học qua email {formState.email} trước ngày sự kiện.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => setSubmitted(false)}
-                    className="btn-forest-outline mt-6 cursor-pointer"
-                  >
-                    Đăng ký thêm người tham dự
-                  </button>
                 </div>
-              ) : (
-                <form onSubmit={handleSubmit} noValidate className="space-y-4">
-                  <h3 className="text-[20px] font-bold text-[#0e150e]">
-                    Đăng ký giữ chỗ tham gia Workshop
-                  </h3>
 
+                <div>
+                  <label
+                    htmlFor="ws-fullname"
+                    className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#234386]"
+                  >
+                    Họ và tên
+                  </label>
+                  <input
+                    id="ws-fullname"
+                    type="text"
+                    value={formState.fullName}
+                    onChange={(e) => setFormState({ ...formState, fullName: e.target.value })}
+                    placeholder="Nguyễn Văn An"
+                    className="mt-1.5 w-full rounded-[8px] border border-[#000000]/25 bg-[#fbf9f6] px-3.5 py-2.5 text-sm text-[#000000]"
+                  />
+                  {errors.fullName && (
+                    <p role="alert" className="mt-1 text-xs font-semibold text-[#ed7328]">
+                      {errors.fullName}
+                    </p>
+                  )}
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label
-                      htmlFor="ws-fullname"
-                      className="block text-[13px] font-bold tracking-[0.04em] text-[#0e150e] uppercase"
+                      htmlFor="ws-student-code"
+                      className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#234386]"
                     >
-                      Họ và tên
+                      Mã sinh viên / Khoa (ULIS)
                     </label>
                     <input
-                      id="ws-fullname"
+                      id="ws-student-code"
                       type="text"
-                      value={formState.fullName}
-                      onChange={(e) => setFormState({ ...formState, fullName: e.target.value })}
-                      placeholder="Nguyễn Văn An"
-                      className="mt-1.5 w-full rounded-[8px] border border-[#8c8c82]/50 bg-[#f4f3e7] px-3.5 py-2.5 text-[15px] text-[#0e150e] placeholder:text-[#555555]"
+                      value={formState.studentCode}
+                      onChange={(e) =>
+                        setFormState({ ...formState, studentCode: e.target.value })
+                      }
+                      placeholder="2504XXXX - Tiếng Anh"
+                      className="mt-1.5 w-full rounded-[8px] border border-[#000000]/25 bg-[#fbf9f6] px-3.5 py-2.5 text-sm text-[#000000]"
                     />
-                    {errors.fullName && (
-                      <p className="mt-1 text-[13px] font-bold text-[#00473c]">
-                        {errors.fullName}
+                    {errors.studentCode && (
+                      <p role="alert" className="mt-1 text-xs font-semibold text-[#ed7328]">
+                        {errors.studentCode}
                       </p>
                     )}
                   </div>
 
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <div>
-                      <label
-                        htmlFor="ws-code"
-                        className="block text-[13px] font-bold tracking-[0.04em] text-[#0e150e] uppercase"
-                      >
-                        Mã sinh viên / Khoa
-                      </label>
-                      <input
-                        id="ws-code"
-                        type="text"
-                        value={formState.studentCode}
-                        onChange={(e) => setFormState({ ...formState, studentCode: e.target.value })}
-                        placeholder="2504xxxx - Khoa NN Anh"
-                        className="mt-1.5 w-full rounded-[8px] border border-[#8c8c82]/50 bg-[#f4f3e7] px-3.5 py-2.5 text-[15px] text-[#0e150e] placeholder:text-[#555555]"
-                      />
-                      {errors.studentCode && (
-                        <p className="mt-1 text-[13px] font-bold text-[#00473c]">
-                          {errors.studentCode}
-                        </p>
-                      )}
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="ws-email"
-                        className="block text-[13px] font-bold tracking-[0.04em] text-[#0e150e] uppercase"
-                      >
-                        Email liên hệ
-                      </label>
-                      <input
-                        id="ws-email"
-                        type="email"
-                        value={formState.email}
-                        onChange={(e) => setFormState({ ...formState, email: e.target.value })}
-                        placeholder="tenban@ulis.edu.vn"
-                        className="mt-1.5 w-full rounded-[8px] border border-[#8c8c82]/50 bg-[#f4f3e7] px-3.5 py-2.5 text-[15px] text-[#0e150e] placeholder:text-[#555555]"
-                      />
-                      {errors.email && (
-                        <p className="mt-1 text-[13px] font-bold text-[#00473c]">
-                          {errors.email}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-
                   <div>
                     <label
-                      htmlFor="ws-goal"
-                      className="block text-[13px] font-bold tracking-[0.04em] text-[#0e150e] uppercase"
+                      htmlFor="ws-email"
+                      className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#234386]"
                     >
-                      Nội dung quan tâm nhất
+                      Email liên hệ
                     </label>
-                    <select
-                      id="ws-goal"
-                      value={formState.goal}
-                      onChange={(e) => setFormState({ ...formState, goal: e.target.value })}
-                      className="mt-1.5 w-full rounded-[8px] border border-[#8c8c82]/50 bg-[#f4f3e7] px-3.5 py-2.5 text-[15px] text-[#0e150e]"
-                    >
-                      <option value="Thực hành lên thực đơn tuần tiết kiệm">
-                        Thực hành lên thực đơn tuần tiết kiệm
-                      </option>
-                      <option value="Nấu nhanh trong 15 phút theo lịch học">
-                        Nấu nhanh trong 15 phút theo lịch học
-                      </option>
-                      <option value="Lựa chọn và bảo quản thực phẩm an toàn">
-                        Lựa chọn và bảo quản thực phẩm an toàn
-                      </option>
-                      <option value="Tham gia thử thách 30 ngày ăn uống chủ động">
-                        Tham gia thử thách 30 ngày ăn uống chủ động
-                      </option>
-                    </select>
-                  </div>
-
-                  <button type="submit" className="btn-lime w-full cursor-pointer">
-                    <span>Đăng ký Workshop</span>
-                  </button>
-                </form>
-              )}
-            </div>
-          </div>
-        </div>
-
-        {/* User Feedback & Experience Rating */}
-        <div className="mt-16 rounded-[24px] bg-[#f4f3e7] p-6 sm:p-10">
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-6">
-              <h3 className="font-display text-3xl leading-[1.0] text-[#0e150e]">
-                Phản hồi và đánh giá trải nghiệm
-              </h3>
-              <p className="mt-2.5 text-[15px] leading-[1.35] text-[#555555]">
-                Đóng góp của bạn giúp Nhóm 108 cải thiện bộ thực đơn 30 ngày và đo lường mục tiêu 90% phản hồi tích cực.
-              </p>
-
-              <form onSubmit={handleFeedbackSubmit} className="mt-5 space-y-4">
-                <div>
-                  <p className="text-[13px] font-bold tracking-[0.04em] text-[#0e150e] uppercase">
-                    Mức độ hữu ích
-                  </p>
-                  <div className="mt-2 flex items-center gap-1.5">
-                    {[1, 2, 3, 4, 5].map((starValue) => (
-                      <button
-                        key={starValue}
-                        type="button"
-                        onClick={() => setRating(starValue)}
-                        aria-label={`Đánh giá ${starValue} sao`}
-                        className="cursor-pointer rounded-full p-1"
-                      >
-                        <Star
-                          size={22}
-                          weight={starValue <= rating ? "fill" : "regular"}
-                          className={starValue <= rating ? "text-[#00473c]" : "text-[#8c8c82]"}
-                          aria-hidden="true"
-                        />
-                      </button>
-                    ))}
-                    <span className="ml-2 tabular-nums text-[14px] font-bold text-[#00473c]">
-                      {rating}/5 sao
-                    </span>
+                    <input
+                      id="ws-email"
+                      type="email"
+                      value={formState.email}
+                      onChange={(e) => setFormState({ ...formState, email: e.target.value })}
+                      placeholder="tenban@ulis.edu.vn"
+                      className="mt-1.5 w-full rounded-[8px] border border-[#000000]/25 bg-[#fbf9f6] px-3.5 py-2.5 text-sm text-[#000000]"
+                    />
+                    {errors.email && (
+                      <p role="alert" className="mt-1 text-xs font-semibold text-[#ed7328]">
+                        {errors.email}
+                      </p>
+                    )}
                   </div>
                 </div>
 
                 <div>
                   <label
-                    htmlFor="user-feedback-text"
-                    className="block text-[13px] font-bold tracking-[0.04em] text-[#0e150e] uppercase"
+                    htmlFor="ws-goal"
+                    className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#234386]"
                   >
-                    Góp ý món ăn hoặc tính năng mong muốn
+                    Nội dung quan tâm nhất
                   </label>
-                  <textarea
-                    id="user-feedback-text"
-                    rows={3}
-                    value={feedbackComment}
-                    onChange={(e) => setFeedbackComment(e.target.value)}
-                    placeholder="Ví dụ: Thực đơn dễ nấu, mong nhóm bổ sung thêm món chay hoặc món mang đi học..."
-                    className="mt-1.5 w-full rounded-[8px] border border-[#8c8c82]/50 bg-[#f4f3e7] px-3.5 py-2.5 text-[15px] text-[#0e150e] placeholder:text-[#555555]"
-                  />
+                  <select
+                    id="ws-goal"
+                    value={formState.goal}
+                    onChange={(e) => setFormState({ ...formState, goal: e.target.value })}
+                    className="mt-1.5 w-full rounded-[8px] border border-[#000000]/25 bg-[#fbf9f6] px-3.5 py-2.5 text-sm text-[#000000]"
+                  >
+                    <option value="Thực hành lên thực đơn tuần tiết kiệm">
+                      Thực hành lên thực đơn tuần tiết kiệm
+                    </option>
+                    <option value="Gợi ý bữa sáng 10 phút không bỏ bữa">
+                      Gợi ý bữa sáng 10 phút không bỏ bữa
+                    </option>
+                    <option value="Sơ chế & bảo quản đồ ăn an toàn trong bếp trọ">
+                      Sơ chế & bảo quản đồ ăn an toàn trong bếp trọ
+                    </option>
+                  </select>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-4">
-                  <button type="submit" className="btn-lime cursor-pointer">
-                    <span>Gửi phản hồi</span>
+                <div className="pt-2">
+                  <button type="submit" className="btn-indigo">
+                    <span>XÁC NHẬN ĐĂNG KÝ</span>
+                    <ArrowRight size={15} weight="bold" />
                   </button>
-                  {feedbackSaved && (
-                    <span className="text-[14px] font-bold text-[#00473c]">
-                      Cảm ơn bạn, đánh giá đã được lưu lại.
-                    </span>
-                  )}
                 </div>
               </form>
-            </div>
-
-            <div className="rounded-[20px] bg-[#e8dcc6]/70 p-6 lg:col-span-6">
-              <h4 className="text-[13px] font-bold tracking-[0.04em] text-[#00473c] uppercase">
-                Phản hồi gần đây trên thiết bị này ({feedbackList.length})
-              </h4>
-              {feedbackList.length === 0 ? (
-                <p className="mt-3 text-[15px] leading-[1.35] text-[#555555]">
-                  Chưa có đánh giá nào được gửi từ trình duyệt này. Chia sẻ cảm nhận để nhóm hoàn thiện thêm thực đơn sinh viên.
-                </p>
-              ) : (
-                <ul className="mt-4 space-y-3">
-                  {feedbackList.map((entry) => (
-                    <li key={entry.id} className="rounded-[16px] bg-[#f4f3e7] px-4 py-3">
-                      <div className="flex items-center justify-between text-[13px]">
-                        <span className="tabular-nums font-bold text-[#00473c]">
-                          {entry.rating}/5 sao
-                        </span>
-                        <span className="tabular-nums text-[#555555]">{entry.createdAt}</span>
-                      </div>
-                      <p className="mt-1 text-[14px] leading-[1.35] text-[#0e150e]">
-                        {entry.comment}
-                      </p>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
+            )}
           </div>
         </div>
 
-        {/* 5-month roadmap */}
-        <div className="mt-16">
-          <h3 className="font-display text-3xl leading-[1.0] text-[#0e150e]">
-            Lộ trình triển khai 5 tháng (01/2027 - 05/2027)
-          </h3>
+        {/* 3. 5-Month Project Roadmap */}
+        <div id="lo-trinh-5-thang" className="mb-16">
+          <div className="mb-8">
+            <p className="eyebrow-tracked text-[#234386] mb-1">TIẾN ĐỘ DỰ ÁN NHÓM 108</p>
+            <h3 className="font-display text-3xl sm:text-4xl text-[#234386]">
+              LỘ TRÌNH TRIỂN KHAI 5 THÁNG (01/2027 - 05/2027)
+            </h3>
+            <IndigoDottedRule className="mt-3" count={10} />
+          </div>
 
-          <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
-            {roadmapMilestones.map((milestone) => (
-              <div key={milestone.month} className="rounded-[20px] bg-[#f4f3e7] p-5">
-                <p className="tabular-nums text-[12px] font-bold tracking-[0.04em] text-[#00473c] uppercase">
-                  {milestone.month}
-                </p>
-                <h4 className="mt-1.5 text-[18px] font-bold text-[#0e150e]">
-                  {milestone.title}
-                </h4>
-                <ul className="mt-3 space-y-2 text-[14px] leading-[1.35] text-[#555555]">
-                  {milestone.deliverables.map((item) => (
-                    <li key={item}>- {item}</li>
-                  ))}
-                </ul>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            {roadmapMilestones.map((milestone, idx) => (
+              <div
+                key={milestone.month}
+                className="bg-[#ffffff] rounded-[8px] border border-[#000000]/15 card-soft-shadow p-4 flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-2">
+                    <span className="px-2.5 py-0.5 rounded-[16px] bg-[#ffc400] text-[#234386] text-[11px] font-bold">
+                      {milestone.month}
+                    </span>
+                    <span className="font-display text-lg text-[#234386]/40">0{idx + 1}</span>
+                  </div>
+                  <h4 className="text-sm font-bold text-[#234386] mb-2">{milestone.title}</h4>
+                  <ul className="space-y-1.5 text-xs text-[#000000]/75">
+                    {milestone.deliverables.map((item) => (
+                      <li key={item} className="flex items-start gap-1.5">
+                        <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#ed7328] shrink-0" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             ))}
+          </div>
+        </div>
+      </div>
+
+      {/* 4. Mint Sage Feedback Wavy Band matching video 00:13 */}
+      <WaveDivider topColor="#fbf9f6" bottomColor="#a2d3a6" variant="deep" />
+
+      <div className="bg-[#a2d3a6] py-14 sm:py-16">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          {/* Left side: Circular dish plate + Honey Gold badge */}
+          <div className="lg:col-span-5 flex flex-col items-center">
+            <div className="relative w-64 h-64 sm:w-72 sm:h-72">
+              <img
+                src={dishThitKhoTrungImg}
+                alt="Đĩa cơm sinh viên NGÀY 3 BỮA"
+                className="w-full h-full rounded-full object-cover border-[6px] border-[#ffffff] card-recipe-shadow"
+                loading="lazy"
+              />
+              <div className="absolute -top-3 -right-3 bg-[#ffc400] text-[#234386] px-4 py-2 rounded-[32px] font-display text-sm tracking-[0.06em] shadow-sm">
+                ĐÁNH GIÁ 1-5 SAO
+              </div>
+            </div>
+          </div>
+
+          {/* Right side: Interactive Feedback Form persisted to LocalStorage */}
+          <div className="lg:col-span-7">
+            <p className="eyebrow-tracked text-[#234386] mb-2">PHẢN HỒI NGƯỜI DÙNG</p>
+            <h3 className="font-display text-3xl sm:text-4xl text-[#234386] leading-[1.0]">
+              ĐÁNH GIÁ TRẢI NGHIỆM CỦA BẠN
+            </h3>
+            <p className="font-script text-3xl text-[#234386] mt-1 mb-5">
+              Ý kiến của bạn giúp thực đơn ngày càng sát nhu cầu sinh viên
+            </p>
+
+            <form
+              onSubmit={handleFeedbackSubmit}
+              className="bg-[#ffffff] rounded-[8px] border border-[#000000]/12 card-soft-shadow p-5 sm:p-6 space-y-4"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#234386]">
+                  Mức độ hài lòng ({rating}/5 sao):
+                </span>
+                <div className="flex items-center gap-1.5">
+                  {[1, 2, 3, 4, 5].map((score) => (
+                    <button
+                      key={score}
+                      type="button"
+                      onClick={() => setRating(score)}
+                      aria-label={`Chọn ${score} sao`}
+                      className="p-1 cursor-pointer"
+                    >
+                      <Star
+                        size={22}
+                        weight={score <= rating ? "fill" : "regular"}
+                        className={score <= rating ? "text-[#ffc400]" : "text-[#000000]/25"}
+                      />
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex flex-col sm:flex-row gap-3">
+                <input
+                  type="text"
+                  value={feedbackComment}
+                  onChange={(e) => setFeedbackComment(e.target.value)}
+                  placeholder="Gợi ý thêm món mới hoặc nhận xét trải nghiệm..."
+                  aria-label="Nội dung phản hồi"
+                  className="flex-1 rounded-[8px] border border-[#000000]/20 bg-[#fbf9f6] px-4 py-3 text-sm text-[#000000]"
+                />
+                <button type="submit" className="btn-indigo shrink-0">
+                  GỬI PHẢN HỒI
+                </button>
+              </div>
+
+              {feedbackSaved && (
+                <p role="status" className="text-xs font-semibold text-[#234386]">
+                  Đã lưu đánh giá vào trình duyệt của bạn. Cảm ơn bạn đã góp ý!
+                </p>
+              )}
+
+              {feedbackList.length > 0 && (
+                <div className="pt-3 border-t border-[#000000]/10">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#234386] mb-2">
+                    Phản hồi gần đây:
+                  </p>
+                  <ul className="space-y-2">
+                    {feedbackList.slice(0, 3).map((entry) => (
+                      <li
+                        key={entry.id}
+                        className="flex items-center justify-between gap-3 rounded-[8px] bg-[#fbf9f6] px-3 py-2 text-xs"
+                      >
+                        <span className="text-[#000000]/85">{entry.comment}</span>
+                        <span className="font-bold text-[#234386] shrink-0 tabular-nums">
+                          {entry.rating}/5 ★ · {entry.createdAt}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </form>
           </div>
         </div>
       </div>

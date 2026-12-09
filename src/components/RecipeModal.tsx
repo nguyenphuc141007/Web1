@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
-import { Check, Clock, CoinVertical, Heart, Leaf, Lightbulb, PlusCircle, X } from "./Icons";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { formatVnd, MealType, mealTypeLabels, Recipe } from "../data/menuData";
+import { Check, Clock, CoinVertical, Heart, Lightbulb, X } from "./Icons";
 
 interface RecipeModalProps {
   recipe: Recipe | null;
@@ -20,180 +19,170 @@ export function RecipeModal({
   onAssignToDay,
   onClose,
 }: RecipeModalProps) {
-  const reduce = useReducedMotion();
-  const [addedNotice, setAddedNotice] = useState(false);
-
-  useEffect(() => {
-    setAddedNotice(false);
-  }, [recipe?.id]);
+  const [assignedSlot, setAssignedSlot] = useState<MealType | null>(null);
 
   useEffect(() => {
     if (!recipe) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
+    setAssignedSlot(null);
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [recipe, onClose]);
 
+  if (!recipe) return null;
+
+  const handleAssign = (slot: MealType) => {
+    onAssignToDay(activeDay, slot, recipe.id);
+    setAssignedSlot(slot);
+  };
+
   return (
-    <AnimatePresence>
-      {recipe && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="recipe-modal-title"
-        >
-          <motion.div
-            initial={reduce ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={reduce ? undefined : { opacity: 0 }}
-            onClick={onClose}
-            className="fixed inset-0 bg-[#0e150e]/55 backdrop-blur-xs"
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#000000]/55 p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="recipe-modal-title"
+      onClick={onClose}
+    >
+      <div
+        className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-[8px] bg-[#fbf9f6] border border-[#000000]/15 card-recipe-shadow"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="relative h-56 sm:h-64 overflow-hidden">
+          <img
+            src={recipe.image}
+            alt={recipe.imageAlt}
+            className="w-full h-full object-cover"
           />
+          <div className="absolute inset-0 bg-[#000000]/30" />
 
-          <motion.div
-            initial={reduce ? false : { opacity: 0, y: 14, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={reduce ? undefined : { opacity: 0, y: 8, scale: 0.98 }}
-            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-            className="sweet-shadow relative z-10 max-h-[90dvh] w-full max-w-xl overflow-y-auto rounded-[24px] bg-[#f4f3e7] p-6 sm:p-8"
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Đóng công thức"
+            className="absolute top-4 right-4 w-10 h-10 rounded-full bg-[#ffffff] text-[#234386] flex items-center justify-center cursor-pointer"
           >
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <p className="text-[12px] font-bold tracking-[0.05em] text-[#00473c] uppercase">
-                  {mealTypeLabels[recipe.mealType]} - {recipe.difficulty}
-                </p>
-                <h3
-                  id="recipe-modal-title"
-                  className="font-display mt-1 text-3xl leading-[0.95] text-[#0e150e]"
-                >
-                  {recipe.name}
-                </h3>
-              </div>
+            <X size={18} weight="bold" />
+          </button>
 
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => onToggleFavorite(recipe.id)}
-                  aria-label={isFavorite ? "Bỏ khỏi món yêu thích" : "Lưu vào món yêu thích"}
-                  className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#8c8c82]/40 bg-[#f4f3e7] text-[#0e150e]"
-                >
-                  <Heart
-                    size={17}
-                    weight={isFavorite ? "fill" : "regular"}
-                    className={isFavorite ? "text-[#00473c]" : "text-[#0e150e]"}
-                    aria-hidden="true"
-                  />
-                </button>
-
-                <button
-                  type="button"
-                  onClick={onClose}
-                  aria-label="Đóng công thức"
-                  className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[#8c8c82]/40 bg-[#f4f3e7] text-[#0e150e]"
-                >
-                  <X size={18} weight="bold" aria-hidden="true" />
-                </button>
-              </div>
+          <div className="absolute bottom-4 left-5 right-5 flex items-end justify-between gap-3">
+            <div>
+              <span className="inline-block px-3 py-1 rounded-[16px] bg-[#ffc400] text-[#234386] text-[10px] font-bold uppercase tracking-[0.14em] mb-1.5">
+                {mealTypeLabels[recipe.mealType]} - {recipe.difficulty}
+              </span>
+              <h2
+                id="recipe-modal-title"
+                className="font-display text-3xl sm:text-4xl text-[#ffffff] leading-[1.0]"
+              >
+                {recipe.name}
+              </h2>
             </div>
 
-            <div className="mt-5">
-              <img
-                src={recipe.image}
-                alt={recipe.imageAlt}
-                className="aspect-[16/9] w-full rounded-[20px] object-cover"
+            <button
+              type="button"
+              onClick={() => onToggleFavorite(recipe.id)}
+              aria-label={isFavorite ? "Bỏ yêu thích" : "Lưu yêu thích"}
+              className="w-10 h-10 rounded-full bg-[#ffffff] text-[#234386] flex items-center justify-center shrink-0 cursor-pointer"
+            >
+              <Heart
+                size={18}
+                weight={isFavorite ? "fill" : "regular"}
+                className={isFavorite ? "text-[#ed7328]" : "text-[#234386]"}
               />
-            </div>
+            </button>
+          </div>
+        </div>
 
-            <div className="mt-5 flex flex-wrap gap-2 text-[12px] font-bold">
-              <span className="inline-flex items-center gap-1.5 rounded-[20px] bg-[#d8e5d6] px-3 py-1.5 text-[#0e150e]">
-                <Clock size={14} weight="bold" aria-hidden="true" />
-                <span className="tabular-nums">{recipe.prepMinutes} phút</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-[20px] bg-[#d8e5d6] px-3 py-1.5 text-[#0e150e]">
-                <CoinVertical size={14} weight="bold" aria-hidden="true" />
-                <span className="tabular-nums">~{formatVnd(recipe.costVnd)}</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-[20px] bg-[#e6ff55] px-3 py-1.5 text-[#0e150e]">
-                <Leaf size={14} weight="bold" aria-hidden="true" />
-                <span>{recipe.nutritionGroup}</span>
-              </span>
+        <div className="p-6 sm:p-8 space-y-6">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-[#ffffff] rounded-[8px] border border-[#000000]/10 p-4">
+            <div className="flex items-center gap-2 text-xs text-[#000000]/80">
+              <Clock size={16} weight="bold" className="text-[#234386]" />
+              <span>Thời gian: {recipe.prepMinutes} phút</span>
             </div>
+            <div className="flex items-center gap-2 text-xs text-[#000000]/80 tabular-nums">
+              <CoinVertical size={16} weight="bold" className="text-[#ed7328]" />
+              <span>Chi phí: ~{formatVnd(recipe.costVnd)}</span>
+            </div>
+            <div className="text-xs font-semibold text-[#234386]">{recipe.nutritionGroup}</div>
+          </div>
 
-            <div className="mt-6">
-              <h4 className="text-[13px] font-bold tracking-[0.04em] text-[#00473c] uppercase">
-                Nguyên liệu quen thuộc
-              </h4>
-              <ul className="mt-2.5 grid grid-cols-1 gap-2 sm:grid-cols-2">
+          <div className="grid grid-cols-1 sm:grid-cols-12 gap-6">
+            <div className="sm:col-span-5 bg-[#ffffff] rounded-[8px] border border-[#000000]/10 p-4">
+              <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#234386] mb-3">
+                Nguyên liệu (1 người)
+              </h3>
+              <ul className="space-y-2 text-sm text-[#000000]/85">
                 {recipe.ingredients.map((item) => (
-                  <li
-                    key={item}
-                    className="rounded-[8px] bg-[#e8dcc6]/70 px-3.5 py-2 text-[14px] text-[#0e150e]"
-                  >
-                    {item}
+                  <li key={item} className="flex items-start gap-2">
+                    <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#ed7328] shrink-0" />
+                    <span>{item}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="mt-6">
-              <h4 className="text-[13px] font-bold tracking-[0.04em] text-[#00473c] uppercase">
-                3 bước chế biến nhanh
-              </h4>
-              <ol className="mt-2.5 space-y-2.5">
-                {recipe.quickSteps.map((step, index) => (
-                  <li key={step} className="flex items-start gap-3 text-[15px] text-[#0e150e]">
-                    <span className="tabular-nums flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#00473c] text-[12px] font-bold text-[#f4f3e7]">
-                      {index + 1}
+            <div className="sm:col-span-7 bg-[#ffffff] rounded-[8px] border border-[#000000]/10 p-4">
+              <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#234386] mb-3">
+                3 bước nấu nhanh
+              </h3>
+              <ol className="space-y-3 text-sm text-[#000000]/85">
+                {recipe.quickSteps.map((step, idx) => (
+                  <li key={step} className="flex items-start gap-3">
+                    <span className="w-6 h-6 rounded-full bg-[#234386] text-[#ffffff] text-xs font-bold flex items-center justify-center shrink-0">
+                      {idx + 1}
                     </span>
-                    <span className="pt-0.5 leading-[1.35]">{step}</span>
+                    <span className="leading-relaxed">{step}</span>
                   </li>
                 ))}
               </ol>
             </div>
+          </div>
 
-            <div className="mt-6 rounded-[20px] bg-[#d8e5d6] p-4">
-              <div className="flex items-start gap-2.5">
-                <Lightbulb
-                  size={18}
-                  weight="fill"
-                  className="mt-0.5 shrink-0 text-[#00473c]"
-                  aria-hidden="true"
-                />
-                <p className="text-[14px] leading-[1.35] text-[#0e150e]">
-                  <span className="font-bold">Mẹo tận dụng nguyên liệu: </span>
-                  {recipe.reuseTip}
-                </p>
-              </div>
+          <div className="rounded-[8px] bg-[#a2d3a6]/35 border border-[#234386]/20 p-4 flex items-start gap-3">
+            <Lightbulb size={18} weight="bold" className="text-[#234386] shrink-0 mt-0.5" />
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#234386]">
+                Mẹo tận dụng nguyên liệu
+              </p>
+              <p className="text-sm text-[#000000]/85 mt-1">{recipe.reuseTip}</p>
             </div>
+          </div>
 
-            <div className="mt-6 flex flex-wrap items-center justify-end gap-3 border-t border-[#8c8c82]/30 pt-5">
-              <button
-                type="button"
-                onClick={() => {
-                  onAssignToDay(activeDay, recipe.mealType, recipe.id);
-                  setAddedNotice(true);
-                }}
-                className="btn-lime cursor-pointer"
-              >
-                {addedNotice ? (
-                  <>
-                    <Check size={16} weight="bold" aria-hidden="true" />
-                    <span>Đã thêm vào Ngày {activeDay}</span>
-                  </>
-                ) : (
-                  <>
-                    <PlusCircle size={16} weight="bold" aria-hidden="true" />
-                    <span>Thêm vào Thực đơn Ngày {activeDay}</span>
-                  </>
-                )}
-              </button>
+          <div className="pt-4 border-t border-[#000000]/15 flex flex-wrap items-center justify-between gap-3">
+            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#234386]">
+              Thêm vào Ngày {activeDay} (Thực đơn 30 ngày):
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {(["sang", "trua", "toi"] as MealType[]).map((slot) => {
+                const isDone = assignedSlot === slot;
+                return (
+                  <button
+                    key={slot}
+                    type="button"
+                    onClick={() => handleAssign(slot)}
+                    className={`rounded-[32px] px-4 py-2 text-xs font-semibold uppercase tracking-[0.1em] cursor-pointer transition-colors ${
+                      isDone
+                        ? "bg-[#a2d3a6] text-[#234386]"
+                        : "bg-[#234386] text-[#ffffff] hover:opacity-90"
+                    }`}
+                  >
+                    {isDone ? (
+                      <span className="inline-flex items-center gap-1">
+                        <Check size={13} weight="bold" />
+                        <span>Đã gán {mealTypeLabels[slot]}</span>
+                      </span>
+                    ) : (
+                      <span>+ {mealTypeLabels[slot]}</span>
+                    )}
+                  </button>
+                );
+              })}
             </div>
-          </motion.div>
+          </div>
         </div>
-      )}
-    </AnimatePresence>
+      </div>
+    </div>
   );
 }

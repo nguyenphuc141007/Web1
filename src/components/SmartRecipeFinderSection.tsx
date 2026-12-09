@@ -1,5 +1,4 @@
 import { useMemo, useState } from "react";
-import { ArrowRight, Check, Heart, MagnifyingGlass } from "./Icons";
 import {
   formatVnd,
   ingredientFilterChips,
@@ -9,6 +8,8 @@ import {
   recipeCatalog,
 } from "../data/menuData";
 import { trackEvent } from "../utils/analytics";
+import { BotanicalSprig, IndigoDottedRule, OrganicBlob } from "./BotanicalAccents";
+import { ArrowRight, Calculator, Check, Clock, Heart, MagnifyingGlass } from "./Icons";
 
 interface SmartRecipeFinderSectionProps {
   activeDay: number;
@@ -118,50 +119,61 @@ export function SmartRecipeFinderSection({
   }, [weeklyBudgetInput, cookDaysInput]);
 
   return (
-    <section id="cong-thuc" className="bg-[#f4f3e7] py-20 lg:py-24">
-      <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <section id="cong-thuc" className="relative bg-[#fbf9f6] py-16 sm:py-20 overflow-x-clip">
+      <OrganicBlob
+        variant="honey"
+        className="hidden lg:block absolute -right-24 top-16 w-[240px] h-[240px] opacity-35"
+      />
+      <BotanicalSprig
+        variant="branch"
+        color="#6aa8dc"
+        className="hidden lg:block absolute -left-4 top-24 w-36 h-44 opacity-60"
+      />
+
+      <div className="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between mb-10">
           <div>
-            <p className="text-[14px] font-bold tracking-[0.05em] text-[#00473c] uppercase">
-              CHỌN THEO NHU CẦU
-            </p>
-            <h2 className="font-display mt-2 text-4xl leading-[0.9] text-[#0e150e] sm:text-[48px]">
-              Tìm kiếm công thức
+            <p className="eyebrow-tracked text-[#234386] mb-2">TÌM KIẾM THÔNG MINH</p>
+            <h2 className="font-display text-4xl sm:text-5xl leading-[1.0] text-[#234386]">
+              KHO CÔNG THỨC SINH VIÊN
             </h2>
+            <IndigoDottedRule className="my-3.5" count={10} />
+            <p className="font-script text-3xl text-[#234386]">
+              Lọc theo thời gian, ngân sách và nguyên liệu sẵn có
+            </p>
           </div>
 
           <button
             type="button"
             onClick={onToggleOnlyFavorites}
-            className={`cursor-pointer rounded-full px-5 py-2.5 text-[14px] font-bold tracking-[0.03em] transition-colors ${
+            className={`px-5 py-2.5 rounded-[32px] text-[12px] font-bold uppercase tracking-[0.12em] transition-colors cursor-pointer shrink-0 ${
               onlyFavorites
-                ? "bg-[#e6ff55] text-[#0e150e]"
-                : "border-2 border-[#00473c] bg-transparent text-[#00473c] hover:bg-[#00473c] hover:text-[#f4f3e7]"
+                ? "bg-[#234386] text-[#ffffff]"
+                : "border-2 border-[#ed7328] bg-transparent text-[#ed7328] hover:bg-[#ed7328] hover:text-[#ffffff]"
             }`}
           >
             <span className="inline-flex items-center gap-2">
-              <Heart size={15} weight={onlyFavorites ? "fill" : "regular"} aria-hidden="true" />
+              <Heart size={15} weight={onlyFavorites ? "fill" : "regular"} />
               <span className="tabular-nums">Món yêu thích ({favorites.length})</span>
             </span>
           </button>
         </div>
 
-        {/* Clean Filter Strip */}
-        <div className="mt-10 rounded-[24px] bg-[#e8dcc6]/70 p-6 sm:p-8">
+        {/* Filter Strip */}
+        <div className="bg-[#ffffff] rounded-[8px] border border-[#000000]/15 card-soft-shadow p-6 sm:p-8 mb-10">
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
             <div className="lg:col-span-4">
               <label
                 htmlFor="smart-search-input"
-                className="block text-[13px] font-bold tracking-[0.04em] text-[#0e150e] uppercase"
+                className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-[#234386] mb-2"
               >
                 Tìm tên món hoặc nguyên liệu
               </label>
-              <div className="relative mt-2">
+              <div className="relative">
                 <MagnifyingGlass
                   size={16}
                   weight="bold"
-                  className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-[#00473c]"
-                  aria-hidden="true"
+                  className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-[#234386]"
                 />
                 <input
                   id="smart-search-input"
@@ -169,16 +181,16 @@ export function SmartRecipeFinderSection({
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Ví dụ: trứng, gà kho, canh chua..."
-                  className="w-full rounded-[8px] border border-[#8c8c82]/50 bg-[#f4f3e7] py-2.5 pr-4 pl-10 text-[15px] text-[#0e150e] placeholder:text-[#555555]"
+                  className="w-full rounded-[8px] border border-[#000000]/25 bg-[#fbf9f6] py-2.5 pr-4 pl-10 text-sm text-[#000000] placeholder:text-[#000000]/45"
                 />
               </div>
             </div>
 
             <div className="lg:col-span-4">
-              <p className="text-[13px] font-bold tracking-[0.04em] text-[#0e150e] uppercase">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#234386] mb-2">
                 Thời gian chuẩn bị
               </p>
-              <div className="mt-2 flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-2">
                 {[
                   { label: "Tất cả", value: null },
                   { label: "<= 10p", value: 10 },
@@ -189,10 +201,10 @@ export function SmartRecipeFinderSection({
                     key={opt.label}
                     type="button"
                     onClick={() => setMaxTime(opt.value)}
-                    className={`cursor-pointer rounded-full px-3.5 py-1.5 text-[13px] font-bold transition-colors ${
+                    className={`cursor-pointer rounded-[32px] px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                       maxTime === opt.value
-                        ? "bg-[#e6ff55] text-[#0e150e]"
-                        : "border border-[#8c8c82]/50 bg-[#f4f3e7] text-[#0e150e] hover:border-[#00473c]"
+                        ? "bg-[#234386] text-[#ffffff]"
+                        : "border border-[#234386]/25 bg-[#fbf9f6] text-[#234386] hover:border-[#234386]"
                     }`}
                   >
                     {opt.label}
@@ -202,10 +214,10 @@ export function SmartRecipeFinderSection({
             </div>
 
             <div className="lg:col-span-4">
-              <p className="text-[13px] font-bold tracking-[0.04em] text-[#0e150e] uppercase">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#234386] mb-2">
                 Chi phí mỗi bữa
               </p>
-              <div className="mt-2 flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-2">
                 {[
                   { label: "Tất cả", value: null },
                   { label: "<= 15k", value: 15000 },
@@ -216,10 +228,10 @@ export function SmartRecipeFinderSection({
                     key={opt.label}
                     type="button"
                     onClick={() => setMaxCost(opt.value)}
-                    className={`cursor-pointer rounded-full px-3.5 py-1.5 text-[13px] font-bold transition-colors ${
+                    className={`cursor-pointer rounded-[32px] px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                       maxCost === opt.value
-                        ? "bg-[#e6ff55] text-[#0e150e]"
-                        : "border border-[#8c8c82]/50 bg-[#f4f3e7] text-[#0e150e] hover:border-[#00473c]"
+                        ? "bg-[#234386] text-[#ffffff]"
+                        : "border border-[#234386]/25 bg-[#fbf9f6] text-[#234386] hover:border-[#234386]"
                     }`}
                   >
                     {opt.label}
@@ -229,11 +241,16 @@ export function SmartRecipeFinderSection({
             </div>
           </div>
 
-          <div className="mt-5 border-t border-[#0e150e]/10 pt-5">
-            <p className="text-[13px] font-bold tracking-[0.04em] text-[#0e150e] uppercase">
-              Nguyên liệu đang có:
-            </p>
-            <div className="mt-2.5 flex flex-wrap gap-2">
+          <div className="mt-5 pt-5 border-t border-[#000000]/10">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#234386]">
+                Nguyên liệu đang có
+              </p>
+              <span className="text-xs text-[#000000]/65 tabular-nums">
+                Đang hiển thị {filteredRecipes.length} / {recipeCatalog.length} món
+              </span>
+            </div>
+            <div className="flex flex-wrap gap-2">
               {ingredientFilterChips.map((chip) => {
                 const active = selectedIngredient === chip;
                 return (
@@ -241,10 +258,10 @@ export function SmartRecipeFinderSection({
                     key={chip}
                     type="button"
                     onClick={() => setSelectedIngredient(active ? null : chip)}
-                    className={`cursor-pointer rounded-full px-3.5 py-1.5 text-[13px] font-bold transition-colors ${
+                    className={`cursor-pointer rounded-[16px] px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                       active
-                        ? "bg-[#00473c] text-[#f4f3e7]"
-                        : "border border-[#8c8c82]/50 bg-[#f4f3e7] text-[#0e150e] hover:border-[#00473c]"
+                        ? "bg-[#ed7328] text-[#ffffff]"
+                        : "border border-[#000000]/20 bg-[#fbf9f6] text-[#000000] hover:border-[#ed7328] hover:text-[#ed7328]"
                     }`}
                   >
                     {chip}
@@ -255,99 +272,110 @@ export function SmartRecipeFinderSection({
           </div>
         </div>
 
-        {/* Frameless Recipe Grid */}
+        {/* Recipe Cards Grid */}
         {filteredRecipes.length === 0 ? (
-          <div className="mt-10 rounded-[24px] border border-[#8c8c82]/40 bg-[#d8e5d6]/40 px-6 py-12 text-center">
-            <p className="font-display text-3xl leading-[1.0] text-[#0e150e]">
+          <div className="bg-[#ffffff] rounded-[8px] border border-[#000000]/15 card-soft-shadow px-6 py-12 text-center">
+            <p className="font-display text-3xl text-[#234386]">
               {onlyFavorites && favorites.length === 0
-                ? "Bạn chưa lưu món yêu thích nào."
-                : "Chưa tìm thấy món phù hợp."}
+                ? "BẠN CHƯA LƯU MÓN YÊU THÍCH NÀO."
+                : "CHƯA TÌM THẤY MÓN PHÙ HỢP."}
             </p>
-            <p className="mt-2 text-[16px] text-[#555555]">
+            <p className="mt-2 text-[15px] text-[#000000]/70">
               {onlyFavorites && favorites.length === 0
                 ? "Bấm biểu tượng trái tim trên bất kỳ món ăn nào để lưu lại cho riêng bạn."
                 : "Thử mở rộng thời gian hoặc chi phí để xem thêm gợi ý."}
             </p>
-            <button type="button" onClick={resetAllFilters} className="btn-lime mt-6 cursor-pointer">
-              <span>Xem toàn bộ món ăn</span>
+            <button type="button" onClick={resetAllFilters} className="btn-indigo mt-6">
+              <span>XEM TOÀN BỘ MÓN ĂN</span>
             </button>
           </div>
         ) : (
-          <div className="mt-10 grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
             {filteredRecipes.map((recipe) => {
               const isFav = favorites.includes(recipe.id);
               const isJustAssigned = assignedFeedbackId === recipe.id;
 
               return (
-                <article key={recipe.id} className="flex flex-col">
-                  <div className="relative">
+                <article
+                  key={recipe.id}
+                  className="bg-[#ffffff] rounded-[8px] card-recipe-shadow border border-[#000000]/10 overflow-hidden flex flex-col"
+                >
+                  <div className="relative aspect-[4/3] overflow-hidden">
                     <button
                       type="button"
                       onClick={() => onOpenRecipe(recipe)}
-                      className="block w-full cursor-pointer text-left"
+                      className="block w-full h-full cursor-pointer text-left"
                     >
                       <img
                         src={recipe.image}
                         alt={recipe.imageAlt}
-                        className="aspect-square w-full rounded-[20px] object-cover transition-transform duration-300 hover:scale-[1.015]"
+                        className="w-full h-full object-cover transition-transform duration-300 hover:scale-[1.03]"
                         loading="lazy"
                       />
+                      <div className="absolute inset-0 bg-[#000000]/25" />
                     </button>
-                    {recipe.prepMinutes <= 15 && (
-                      <span className="pointer-events-none absolute top-3.5 left-3.5 rounded-[20px] bg-[#e6ff55] px-3 py-1 text-[11px] font-bold tracking-[0.05em] text-[#0e150e] uppercase">
-                        {recipe.prepMinutes} PHÚT
-                      </span>
-                    )}
-                  </div>
 
-                  <div className="flex flex-1 flex-col justify-between pt-5">
-                    <div className="flex items-start justify-between gap-2">
-                      <div>
-                        <p className="text-[12px] font-bold tracking-[0.05em] text-[#00473c] uppercase">
-                          {mealTypeLabels[recipe.mealType]}
-                        </p>
-                        <h3 className="mt-1 text-[20px] font-bold leading-[1.2] text-[#0e150e]">
-                          {recipe.name}
-                        </h3>
-                        <p className="mt-1.5 tabular-nums text-[15px] text-[#555555]">
-                          {recipe.nutritionGroup} - ~{formatVnd(recipe.costVnd)}
-                        </p>
-                      </div>
+                    <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 pointer-events-none">
+                      <span className="inline-flex items-center gap-1 rounded-[16px] bg-[#ffffff] px-2.5 py-1 text-[11px] font-semibold text-[#234386]">
+                        <Clock size={12} weight="bold" />
+                        {recipe.prepMinutes} phút
+                      </span>
 
                       <button
                         type="button"
                         onClick={() => onToggleFavorite(recipe.id)}
                         aria-label={isFav ? `Bỏ lưu ${recipe.name}` : `Lưu ${recipe.name}`}
-                        className="mt-1 flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[#8c8c82]/40 text-[#0e150e]"
+                        className="pointer-events-auto flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-[#ffffff]/95 text-[#234386]"
                       >
                         <Heart
                           size={15}
                           weight={isFav ? "fill" : "regular"}
-                          className={isFav ? "text-[#00473c]" : "text-[#0e150e]"}
-                          aria-hidden="true"
+                          className={isFav ? "text-[#ed7328]" : "text-[#234386]"}
                         />
                       </button>
                     </div>
 
-                    <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+                    <div className="absolute bottom-3 left-3 right-3 pointer-events-none">
+                      <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#ffc400]">
+                        {mealTypeLabels[recipe.mealType]}
+                      </p>
+                      <h3 className="font-display text-xl leading-[1.08] text-[#ffffff]">
+                        {recipe.name}
+                      </h3>
+                    </div>
+                  </div>
+
+                  <div className="p-4 flex flex-1 flex-col justify-between gap-4">
+                    <div className="flex items-center justify-between gap-2 text-xs border-b border-[#000000]/10 pb-3">
+                      <span className="text-[#000000]/75">{recipe.nutritionGroup}</span>
+                      <span className="font-bold text-[#234386] tabular-nums shrink-0">
+                        ~{formatVnd(recipe.costVnd)}
+                      </span>
+                    </div>
+
+                    <div className="flex flex-wrap items-center justify-between gap-2">
                       <button
                         type="button"
                         onClick={() => onOpenRecipe(recipe)}
-                        className="ghost-link cursor-pointer"
+                        className="inline-flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#234386] hover:text-[#ed7328] cursor-pointer"
                       >
                         <span>Xem công thức</span>
-                        <ArrowRight size={16} weight="bold" aria-hidden="true" />
+                        <ArrowRight size={14} weight="bold" />
                       </button>
 
                       <button
                         type="button"
                         onClick={() => handleAssignRecipe(recipe)}
-                        className="cursor-pointer rounded-full bg-[#e6ff55] px-4 py-1.5 text-[13px] font-bold text-[#0e150e] hover:opacity-85"
+                        className={`cursor-pointer rounded-[32px] px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] transition-colors ${
+                          isJustAssigned
+                            ? "bg-[#a2d3a6] text-[#234386]"
+                            : "bg-[#234386] text-[#ffffff] hover:opacity-90"
+                        }`}
                       >
                         {isJustAssigned ? (
                           <span className="inline-flex items-center gap-1">
-                            <Check size={13} weight="bold" aria-hidden="true" />
-                            <span>Đã thêm Ngày {activeDay}</span>
+                            <Check size={12} weight="bold" />
+                            <span>Đã gán Ngày {activeDay}</span>
                           </span>
                         ) : (
                           <span>+ Ngày {activeDay}</span>
@@ -361,22 +389,27 @@ export function SmartRecipeFinderSection({
           </div>
         )}
 
-        {/* Weekly Budget Calculator on Warm Sand Rounded Panel */}
-        <div className="mt-16 rounded-[24px] bg-[#e8dcc6] p-6 sm:p-10">
+        {/* Weekly Budget Calculator */}
+        <div className="mt-16 bg-[#ffffff] rounded-[8px] border border-[#000000]/15 card-soft-shadow p-6 sm:p-10">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-5">
-              <h3 className="font-display text-3xl leading-[1.0] text-[#0e150e]">
-                Dự trù chi phí ăn uống tuần
+              <div className="inline-flex items-center gap-2 text-[#234386] mb-2">
+                <Calculator size={18} weight="bold" />
+                <span className="eyebrow-tracked">CÔNG CỤ TÍNH NGÂN SÁCH</span>
+              </div>
+              <h3 className="font-display text-3xl leading-[1.02] text-[#234386]">
+                DỰ TRÙ CHI PHÍ ĂN UỐNG TUẦN
               </h3>
-              <p className="mt-3 text-[16px] leading-[1.35] text-[#0e150e]/85">
-                Nhập ngân sách ăn uống mỗi tuần và số ngày bạn tự nấu để nhận định mức gợi ý cho ba bữa.
+              <p className="mt-3 text-[15px] leading-[1.6] text-[#000000]/75">
+                Nhập ngân sách ăn uống mỗi tuần và số ngày bạn tự nấu để nhận định mức gợi ý cho ba
+                bữa sáng, trưa, tối.
               </p>
 
               <div className="mt-6 space-y-4">
                 <div>
                   <label
                     htmlFor="weekly-budget"
-                    className="block text-[13px] font-bold tracking-[0.04em] text-[#0e150e] uppercase"
+                    className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#234386]"
                   >
                     Ngân sách ăn uống / tuần (VNĐ)
                   </label>
@@ -391,9 +424,9 @@ export function SmartRecipeFinderSection({
                       setWeeklyBudgetInput(e.target.value);
                       trackEvent("calculate_budget", { field: "weekly_budget" });
                     }}
-                    className="mt-1.5 w-full rounded-[8px] border border-[#8c8c82]/60 bg-[#f4f3e7] px-3.5 py-2.5 text-[16px] text-[#0e150e] tabular-nums"
+                    className="mt-1.5 w-full rounded-[8px] border border-[#000000]/25 bg-[#fbf9f6] px-3.5 py-2.5 text-[15px] text-[#000000] tabular-nums"
                   />
-                  <p className="mt-1 text-[13px] text-[#555555]">
+                  <p className="mt-1 text-xs text-[#000000]/60">
                     Gợi ý sinh viên: 350.000đ - 500.000đ/tuần.
                   </p>
                 </div>
@@ -401,7 +434,7 @@ export function SmartRecipeFinderSection({
                 <div>
                   <label
                     htmlFor="cook-days"
-                    className="block text-[13px] font-bold tracking-[0.04em] text-[#0e150e] uppercase"
+                    className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#234386]"
                   >
                     Số ngày tự nấu trong tuần (1-7)
                   </label>
@@ -415,13 +448,13 @@ export function SmartRecipeFinderSection({
                       setCookDaysInput(e.target.value);
                       trackEvent("calculate_budget", { field: "cook_days" });
                     }}
-                    className="mt-1.5 w-full rounded-[8px] border border-[#8c8c82]/60 bg-[#f4f3e7] px-3.5 py-2.5 text-[16px] text-[#0e150e] tabular-nums"
+                    className="mt-1.5 w-full rounded-[8px] border border-[#000000]/25 bg-[#fbf9f6] px-3.5 py-2.5 text-[15px] text-[#000000] tabular-nums"
                   />
                 </div>
               </div>
 
               {budgetCalculation.error && (
-                <p role="alert" className="mt-3 text-[14px] font-bold text-[#00473c]">
+                <p role="alert" className="mt-3 text-sm font-semibold text-[#ed7328]">
                   {budgetCalculation.error}
                 </p>
               )}
@@ -429,50 +462,58 @@ export function SmartRecipeFinderSection({
 
             <div className="lg:col-span-7">
               {budgetCalculation.data && (
-                <div className="rounded-[24px] bg-[#f4f3e7] p-6">
-                  <div className="grid grid-cols-2 gap-4 border-b border-[#8c8c82]/30 pb-5 sm:grid-cols-4">
+                <div className="rounded-[8px] bg-[#fbf9f6] border border-[#000000]/10 p-6">
+                  <div className="grid grid-cols-2 gap-4 border-b border-[#000000]/15 pb-5 sm:grid-cols-4">
                     <div>
-                      <p className="text-[12px] font-bold text-[#00473c] uppercase">Mỗi ngày</p>
-                      <p className="font-display mt-1 tabular-nums text-3xl text-[#0e150e]">
+                      <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#234386]">
+                        Mỗi ngày
+                      </p>
+                      <p className="font-display mt-1 tabular-nums text-3xl text-[#234386]">
                         {formatVnd(budgetCalculation.data.perDay)}
                       </p>
                     </div>
                     <div>
-                      <p className="text-[12px] font-bold text-[#555555] uppercase">Sáng (22%)</p>
-                      <p className="font-display mt-1 tabular-nums text-2xl text-[#0e150e]">
+                      <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#000000]/65">
+                        Sáng (22%)
+                      </p>
+                      <p className="font-display mt-1 tabular-nums text-2xl text-[#000000]">
                         {formatVnd(budgetCalculation.data.breakfast)}
                       </p>
                     </div>
                     <div>
-                      <p className="text-[12px] font-bold text-[#555555] uppercase">Trưa (40%)</p>
-                      <p className="font-display mt-1 tabular-nums text-2xl text-[#0e150e]">
+                      <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#000000]/65">
+                        Trưa (40%)
+                      </p>
+                      <p className="font-display mt-1 tabular-nums text-2xl text-[#000000]">
                         {formatVnd(budgetCalculation.data.lunch)}
                       </p>
                     </div>
                     <div>
-                      <p className="text-[12px] font-bold text-[#555555] uppercase">Tối (38%)</p>
-                      <p className="font-display mt-1 tabular-nums text-2xl text-[#0e150e]">
+                      <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#000000]/65">
+                        Tối (38%)
+                      </p>
+                      <p className="font-display mt-1 tabular-nums text-2xl text-[#000000]">
                         {formatVnd(budgetCalculation.data.dinner)}
                       </p>
                     </div>
                   </div>
 
-                  <h4 className="mt-5 text-[14px] font-bold tracking-[0.04em] text-[#00473c] uppercase">
+                  <h4 className="mt-5 text-[12px] font-semibold uppercase tracking-[0.16em] text-[#234386]">
                     Phân bổ giỏ đi chợ theo tuần
                   </h4>
                   <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
                     {budgetCalculation.data.groups.map((group) => (
                       <div
                         key={group.label}
-                        className="flex items-center justify-between gap-3 rounded-[16px] bg-[#d8e5d6]/55 px-4 py-3"
+                        className="flex items-center justify-between gap-3 rounded-[8px] bg-[#ffffff] border border-[#000000]/10 px-4 py-3"
                       >
                         <div>
-                          <p className="text-[14px] font-bold text-[#0e150e]">{group.label}</p>
-                          <p className="mt-0.5 tabular-nums text-[12px] text-[#555555]">
+                          <p className="text-sm font-semibold text-[#000000]">{group.label}</p>
+                          <p className="mt-0.5 tabular-nums text-xs text-[#000000]/60">
                             Tỷ trọng {group.share}
                           </p>
                         </div>
-                        <span className="tabular-nums text-[16px] font-bold text-[#00473c]">
+                        <span className="tabular-nums text-[15px] font-bold text-[#234386]">
                           {formatVnd(group.amount)}
                         </span>
                       </div>
@@ -484,8 +525,9 @@ export function SmartRecipeFinderSection({
           </div>
         </div>
 
-        <p className="mt-6 text-[14px] leading-[1.4] text-[#555555]">
-          Lưu ý từ dự án: Bộ thực đơn và mức dự trù chi phí mang tính tham khảo cho sinh viên khỏe mạnh, không thay thế tư vấn dinh dưỡng cá nhân hoặc chế độ ăn điều trị.
+        <p className="mt-6 text-xs sm:text-sm leading-[1.6] text-[#000000]/65">
+          Lưu ý từ dự án: Bộ thực đơn và mức dự trù chi phí mang tính tham khảo cho sinh viên khỏe
+          mạnh, không thay thế tư vấn dinh dưỡng cá nhân hoặc chế độ ăn điều trị.
         </p>
       </div>
     </section>
