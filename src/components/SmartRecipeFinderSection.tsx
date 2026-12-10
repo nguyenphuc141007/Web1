@@ -9,14 +9,16 @@ import {
 } from "../data/menuData";
 import { trackEvent } from "../utils/analytics";
 import { BotanicalSprig, IndigoDottedRule, OrganicBlob } from "./BotanicalAccents";
-import { ArrowRight, Calculator, Check, Clock, Heart, MagnifyingGlass } from "./Icons";
+import { ArrowRight, Calculator, Check, Clock, Heart, MagnifyingGlass, ShoppingCart } from "./Icons";
 
 interface SmartRecipeFinderSectionProps {
   activeDay: number;
   favorites: string[];
+  shoppingRecipeIds: string[];
   onlyFavorites: boolean;
   onToggleOnlyFavorites: () => void;
   onToggleFavorite: (recipeId: string) => void;
+  onToggleShoppingRecipe: (recipeId: string) => void;
   onOpenRecipe: (recipe: Recipe) => void;
   onAssignToActiveDay: (day: number, mealType: MealType, recipeId: string) => void;
 }
@@ -24,9 +26,11 @@ interface SmartRecipeFinderSectionProps {
 export function SmartRecipeFinderSection({
   activeDay,
   favorites,
+  shoppingRecipeIds,
   onlyFavorites,
   onToggleOnlyFavorites,
   onToggleFavorite,
+  onToggleShoppingRecipe,
   onOpenRecipe,
   onAssignToActiveDay,
 }: SmartRecipeFinderSectionProps) {
@@ -293,6 +297,7 @@ export function SmartRecipeFinderSection({
           <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
             {filteredRecipes.map((recipe) => {
               const isFav = favorites.includes(recipe.id);
+              const inShopping = shoppingRecipeIds.includes(recipe.id);
               const isJustAssigned = assignedFeedbackId === recipe.id;
 
               return (
@@ -357,30 +362,45 @@ export function SmartRecipeFinderSection({
                       <button
                         type="button"
                         onClick={() => onOpenRecipe(recipe)}
-                        className="inline-flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#234386] hover:text-[#ed7328] cursor-pointer"
+                        className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#234386] hover:text-[#ed7328] cursor-pointer"
                       >
-                        <span>Xem công thức</span>
-                        <ArrowRight size={14} weight="bold" />
+                        <span>Công thức</span>
+                        <ArrowRight size={13} weight="bold" />
                       </button>
 
-                      <button
-                        type="button"
-                        onClick={() => handleAssignRecipe(recipe)}
-                        className={`cursor-pointer rounded-[32px] px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] transition-colors ${
-                          isJustAssigned
-                            ? "bg-[#a2d3a6] text-[#234386]"
-                            : "bg-[#234386] text-[#ffffff] hover:opacity-90"
-                        }`}
-                      >
-                        {isJustAssigned ? (
-                          <span className="inline-flex items-center gap-1">
-                            <Check size={12} weight="bold" />
-                            <span>Đã gán Ngày {activeDay}</span>
-                          </span>
-                        ) : (
-                          <span>+ Ngày {activeDay}</span>
-                        )}
-                      </button>
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => onToggleShoppingRecipe(recipe.id)}
+                          className={`cursor-pointer rounded-[32px] px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.06em] transition-colors inline-flex items-center gap-1 ${
+                            inShopping
+                              ? "bg-[#a2d3a6] text-[#234386]"
+                              : "border border-[#234386]/30 bg-[#fbf9f6] text-[#234386] hover:border-[#234386]"
+                          }`}
+                        >
+                          {inShopping ? <Check size={11} weight="bold" /> : <ShoppingCart size={11} weight="bold" />}
+                          <span>{inShopping ? "Trong DS" : "+ Đi chợ"}</span>
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => handleAssignRecipe(recipe)}
+                          className={`cursor-pointer rounded-[32px] px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.06em] transition-colors ${
+                            isJustAssigned
+                              ? "bg-[#ffc400] text-[#234386]"
+                              : "bg-[#234386] text-[#ffffff] hover:opacity-90"
+                          }`}
+                        >
+                          {isJustAssigned ? (
+                            <span className="inline-flex items-center gap-1">
+                              <Check size={11} weight="bold" />
+                              <span>Đã gán</span>
+                            </span>
+                          ) : (
+                            <span>+ Ngày {activeDay}</span>
+                          )}
+                        </button>
+                      </div>
                     </div>
                   </div>
                 </article>

@@ -12,7 +12,7 @@ import {
 import { getSlotKey } from "../hooks/useMealPlannerStorage";
 import { trackEvent } from "../utils/analytics";
 import { IndigoDottedRule, WaveDivider } from "./BotanicalAccents";
-import { ArrowCounterClockwise, ArrowRight, Clock, Heart, ShoppingCart } from "./Icons";
+import { ArrowCounterClockwise, ArrowRight, Check, Clock, Heart, ShoppingCart } from "./Icons";
 
 interface MenuExplorerSectionProps {
   selectedWeek: 1 | 2 | 3 | 4;
@@ -21,9 +21,12 @@ interface MenuExplorerSectionProps {
   onSelectDay: (day: number) => void;
   customPlan: Record<string, string>;
   favorites: string[];
+  shoppingRecipeIds: string[];
   onCustomizeMeal: (day: number, mealType: MealType, recipeId: string) => void;
   onResetDayPlan: (day: number) => void;
   onToggleFavorite: (recipeId: string) => void;
+  onToggleShoppingRecipe: (recipeId: string) => void;
+  onAddShoppingRecipes: (recipeIds: string[]) => void;
   onOpenRecipe: (recipe: Recipe) => void;
   onOpenShoppingList: () => void;
 }
@@ -37,9 +40,12 @@ export function MenuExplorerSection({
   onSelectDay,
   customPlan,
   favorites,
+  shoppingRecipeIds,
   onCustomizeMeal,
   onResetDayPlan,
   onToggleFavorite,
+  onToggleShoppingRecipe,
+  onAddShoppingRecipes,
   onOpenRecipe,
   onOpenShoppingList,
 }: MenuExplorerSectionProps) {
@@ -125,10 +131,20 @@ export function MenuExplorerSection({
             </div>
           </div>
 
-          <div>
+          <div className="flex flex-wrap items-center gap-3">
             <button type="button" onClick={onOpenShoppingList} className="btn-white-pill">
               <ShoppingCart size={15} weight="bold" />
-              <span>DANH SÁCH MUA SẮM</span>
+              <span>DANH SÁCH ĐI CHỢ</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                onAddShoppingRecipes(dayMeals.map((m) => m.recipe.id));
+                onOpenShoppingList();
+              }}
+              className="btn-indigo !py-3.5 !px-5 !text-[12px]"
+            >
+              <span>+ THÊM 3 BỮA NGÀY {activeDaySlot.day} VÀO DS</span>
             </button>
           </div>
         </div>
@@ -197,6 +213,7 @@ export function MenuExplorerSection({
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {dayMeals.map(({ mealType, recipe, isCustomized, alternatives }, idx) => {
             const isFav = favorites.includes(recipe.id);
+            const inShopping = shoppingRecipeIds.includes(recipe.id);
             return (
               <motion.article
                 key={`${activeDaySlot.day}-${mealType}-${recipe.id}`}
@@ -283,14 +300,29 @@ export function MenuExplorerSection({
                     </select>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => onOpenRecipe(recipe)}
-                    className="w-full inline-flex items-center justify-between text-[12px] font-semibold uppercase tracking-[0.12em] text-[#234386] hover:text-[#ed7328] transition-colors cursor-pointer pt-1"
-                  >
-                    <span>Xem công thức chi tiết</span>
-                    <ArrowRight size={15} weight="bold" />
-                  </button>
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                    <button
+                      type="button"
+                      onClick={() => onOpenRecipe(recipe)}
+                      className="inline-flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#234386] hover:text-[#ed7328] transition-colors cursor-pointer"
+                    >
+                      <span>Xem công thức</span>
+                      <ArrowRight size={15} weight="bold" />
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => onToggleShoppingRecipe(recipe.id)}
+                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[32px] text-[11px] font-semibold uppercase tracking-[0.08em] cursor-pointer transition-colors ${
+                        inShopping
+                          ? "bg-[#a2d3a6] text-[#234386]"
+                          : "bg-[#234386] text-[#ffffff] hover:opacity-90"
+                      }`}
+                    >
+                      {inShopping ? <Check size={12} weight="bold" /> : <ShoppingCart size={12} weight="bold" />}
+                      <span>{inShopping ? "Trong DS đi chợ" : "+ Đi chợ"}</span>
+                    </button>
+                  </div>
                 </div>
               </motion.article>
             );

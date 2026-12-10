@@ -15,8 +15,8 @@ import { SmartRecipeFinderSection } from "./components/SmartRecipeFinderSection"
 import { TeamAndFooter } from "./components/TeamAndFooter";
 import { TodayMenuSection } from "./components/TodayMenuSection";
 import { WorkshopAndRoadmapSection } from "./components/WorkshopAndRoadmapSection";
-import { getRecipeById, MealType, Recipe, thirtyDayDefaultPlan } from "./data/menuData";
-import { getSlotKey, useMealPlannerStorage } from "./hooks/useMealPlannerStorage";
+import { getRecipeById, Recipe } from "./data/menuData";
+import { useMealPlannerStorage } from "./hooks/useMealPlannerStorage";
 import { initAnalytics, trackEvent } from "./utils/analytics";
 
 export function App() {
@@ -25,6 +25,12 @@ export function App() {
     toggleFavorite,
     setCustomMeal,
     resetDayPlan,
+    toggleShoppingRecipe,
+    addShoppingRecipes,
+    removeShoppingRecipe,
+    excludeIngredient,
+    restoreExcludedIngredients,
+    clearShoppingList,
     toggleIngredient,
     addCustomShoppingItem,
     removeCustomShoppingItem,
@@ -44,17 +50,22 @@ export function App() {
   }, []);
 
   const shoppingItemCount = useMemo(() => {
-    const slot = thirtyDayDefaultPlan.find((d) => d.day === activeDay) ?? thirtyDayDefaultPlan[0];
+    const excludedSet = new Set(plannerState.excludedIngredients);
     const unique = new Set<string>();
-    const mealTypes: MealType[] = ["sang", "trua", "toi"];
-    mealTypes.forEach((type) => {
-      const id =
-        plannerState.customPlan[getSlotKey(slot.day, type)] ?? slot.defaultRecipeIds[type];
-      getRecipeById(id).ingredients.forEach((ing) => unique.add(ing));
+    plannerState.shoppingRecipeIds.forEach((recipeId) => {
+      getRecipeById(recipeId).ingredients.forEach((ing) => {
+        if (!excludedSet.has(ing)) {
+          unique.add(ing);
+        }
+      });
     });
     plannerState.customShoppingItems.forEach((item) => unique.add(item));
     return unique.size;
-  }, [activeDay, plannerState.customPlan, plannerState.customShoppingItems]);
+  }, [
+    plannerState.shoppingRecipeIds,
+    plannerState.excludedIngredients,
+    plannerState.customShoppingItems,
+  ]);
 
   const handleOpenRecipe = (recipe: Recipe) => {
     setActiveRecipe(recipe);
@@ -90,7 +101,9 @@ export function App() {
 
           <TodayMenuSection
             favorites={plannerState.favorites}
+            shoppingRecipeIds={plannerState.shoppingRecipeIds}
             onToggleFavorite={handleToggleFavorite}
+            onToggleShoppingRecipe={toggleShoppingRecipe}
             onOpenRecipe={handleOpenRecipe}
           />
 
@@ -103,9 +116,12 @@ export function App() {
             onSelectDay={setActiveDay}
             customPlan={plannerState.customPlan}
             favorites={plannerState.favorites}
+            shoppingRecipeIds={plannerState.shoppingRecipeIds}
             onCustomizeMeal={setCustomMeal}
             onResetDayPlan={resetDayPlan}
             onToggleFavorite={handleToggleFavorite}
+            onToggleShoppingRecipe={toggleShoppingRecipe}
+            onAddShoppingRecipes={addShoppingRecipes}
             onOpenRecipe={handleOpenRecipe}
             onOpenShoppingList={() => setShoppingDrawerOpen(true)}
           />
@@ -113,9 +129,11 @@ export function App() {
           <SmartRecipeFinderSection
             activeDay={activeDay}
             favorites={plannerState.favorites}
+            shoppingRecipeIds={plannerState.shoppingRecipeIds}
             onlyFavorites={onlyFavorites}
             onToggleOnlyFavorites={() => setOnlyFavorites((prev) => !prev)}
             onToggleFavorite={handleToggleFavorite}
+            onToggleShoppingRecipe={toggleShoppingRecipe}
             onOpenRecipe={handleOpenRecipe}
             onAssignToActiveDay={setCustomMeal}
           />
@@ -145,7 +163,11 @@ export function App() {
           recipe={activeRecipe}
           activeDay={activeDay}
           isFavorite={activeRecipe ? plannerState.favorites.includes(activeRecipe.id) : false}
+          inShoppingList={
+            activeRecipe ? plannerState.shoppingRecipeIds.includes(activeRecipe.id) : false
+          }
           onToggleFavorite={handleToggleFavorite}
+          onToggleShoppingRecipe={toggleShoppingRecipe}
           onAssignToDay={setCustomMeal}
           onClose={() => setActiveRecipe(null)}
         />
@@ -156,8 +178,15 @@ export function App() {
           activeDay={activeDay}
           selectedWeek={selectedWeek}
           customPlan={plannerState.customPlan}
+          shoppingRecipeIds={plannerState.shoppingRecipeIds}
+          excludedIngredients={plannerState.excludedIngredients}
           checkedIngredients={plannerState.checkedIngredients}
           customShoppingItems={plannerState.customShoppingItems}
+          onAddShoppingRecipes={addShoppingRecipes}
+          onRemoveShoppingRecipe={removeShoppingRecipe}
+          onExcludeIngredient={excludeIngredient}
+          onRestoreExcludedIngredients={restoreExcludedIngredients}
+          onClearShoppingList={clearShoppingList}
           onToggleIngredient={toggleIngredient}
           onAddCustomItem={addCustomShoppingItem}
           onRemoveCustomItem={removeCustomShoppingItem}

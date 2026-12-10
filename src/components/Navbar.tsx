@@ -76,10 +76,11 @@ export function Navbar({
           <button
             type="button"
             onClick={onOpenShoppingList}
+            aria-label={`Mở danh sách đi chợ (${shoppingItemCount} nguyên liệu)`}
             className="btn-indigo !py-2.5 !px-4 sm:!px-6 !text-[12px]"
           >
             <ShoppingCart size={15} weight="bold" />
-            <span className="hidden sm:inline">MUA SẮM</span>
+            <span className="hidden sm:inline">ĐI CHỢ</span>
             <span className="tabular-nums">({shoppingItemCount})</span>
           </button>
 

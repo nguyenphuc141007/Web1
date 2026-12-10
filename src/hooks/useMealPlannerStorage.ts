@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { MealType } from "../data/menuData";
+import { getRecipeById, MealType } from "../data/menuData";
 
 export interface FeedbackEntry {
   id: string;
@@ -11,6 +11,8 @@ export interface FeedbackEntry {
 export interface MealPlannerStorageState {
   favorites: string[];
   customPlan: Record<string, string>;
+  shoppingRecipeIds: string[];
+  excludedIngredients: string[];
   checkedIngredients: Record<string, boolean>;
   customShoppingItems: string[];
   nutritionChecklist: Record<string, boolean>;
@@ -22,6 +24,8 @@ const STORAGE_KEY = "n3b-planner-v1";
 const defaultState: MealPlannerStorageState = {
   favorites: [],
   customPlan: {},
+  shoppingRecipeIds: [],
+  excludedIngredients: [],
   checkedIngredients: {},
   customShoppingItems: [],
   nutritionChecklist: {},
@@ -36,7 +40,12 @@ function readInitialState(): MealPlannerStorageState {
     const parsed = JSON.parse(raw) as Partial<MealPlannerStorageState>;
     return {
       favorites: Array.isArray(parsed.favorites) ? parsed.favorites : [],
-      customPlan: parsed.customPlan && typeof parsed.customPlan === "object" ? parsed.customPlan : {},
+      customPlan:
+        parsed.customPlan && typeof parsed.customPlan === "object" ? parsed.customPlan : {},
+      shoppingRecipeIds: Array.isArray(parsed.shoppingRecipeIds) ? parsed.shoppingRecipeIds : [],
+      excludedIngredients: Array.isArray(parsed.excludedIngredients)
+        ? parsed.excludedIngredients
+        : [],
       checkedIngredients:
         parsed.checkedIngredients && typeof parsed.checkedIngredients === "object"
           ? parsed.checkedIngredients
@@ -106,6 +115,87 @@ export function useMealPlannerStorage() {
     });
   }, []);
 
+  const toggleShoppingRecipe = useCallback((recipeId: string) => {
+    setState((prev) => {
+      const exists = prev.shoppingRecipeIds.includes(recipeId);
+      if (exists) {
+        const nextRecipes = prev.shoppingRecipeIds.filter((id) => id !== recipeId);
+        return {
+          ...prev,
+          shoppingRecipeIds: nextRecipes,
+          excludedIngredients: nextRecipes.length === 0 ? [] : prev.excludedIngredients,
+        };
+      }
+
+      const recipeIngredients = new Set(getRecipeById(recipeId).ingredients);
+      return {
+        ...prev,
+        shoppingRecipeIds: [...prev.shoppingRecipeIds, recipeId],
+        excludedIngredients: prev.excludedIngredients.filter((ing) => !recipeIngredients.has(ing)),
+      };
+    });
+  }, []);
+
+  const addShoppingRecipes = useCallback((recipeIds: string[]) => {
+    setState((prev) => {
+      const existing = new Set(prev.shoppingRecipeIds);
+      const added = recipeIds.filter((id) => !existing.has(id));
+      const targetIngredients = new Set<string>();
+      recipeIds.forEach((id) => {
+        getRecipeById(id).ingredients.forEach((ing) => targetIngredients.add(ing));
+      });
+
+      return {
+        ...prev,
+        shoppingRecipeIds: [...prev.shoppingRecipeIds, ...added],
+        excludedIngredients: prev.excludedIngredients.filter((ing) => !targetIngredients.has(ing)),
+      };
+    });
+  }, []);
+
+  const removeShoppingRecipe = useCallback((recipeId: string) => {
+    setState((prev) => {
+      const nextRecipes = prev.shoppingRecipeIds.filter((id) => id !== recipeId);
+      return {
+        ...prev,
+        shoppingRecipeIds: nextRecipes,
+        excludedIngredients: nextRecipes.length === 0 ? [] : prev.excludedIngredients,
+      };
+    });
+  }, []);
+
+  const excludeIngredient = useCallback((item: string) => {
+    setState((prev) => {
+      const nextChecked = { ...prev.checkedIngredients };
+      delete nextChecked[item];
+      if (prev.excludedIngredients.includes(item)) {
+        return { ...prev, checkedIngredients: nextChecked };
+      }
+      return {
+        ...prev,
+        excludedIngredients: [...prev.excludedIngredients, item],
+        checkedIngredients: nextChecked,
+      };
+    });
+  }, []);
+
+  const restoreExcludedIngredients = useCallback(() => {
+    setState((prev) => ({
+      ...prev,
+      excludedIngredients: [],
+    }));
+  }, []);
+
+  const clearShoppingList = useCallback(() => {
+    setState((prev) => ({
+      ...prev,
+      shoppingRecipeIds: [],
+      excludedIngredients: [],
+      customShoppingItems: [],
+      checkedIngredients: {},
+    }));
+  }, []);
+
   const toggleIngredient = useCallback((item: string) => {
     setState((prev) => ({
       ...prev,
@@ -129,10 +219,15 @@ export function useMealPlannerStorage() {
   }, []);
 
   const removeCustomShoppingItem = useCallback((item: string) => {
-    setState((prev) => ({
-      ...prev,
-      customShoppingItems: prev.customShoppingItems.filter((entry) => entry !== item),
-    }));
+    setState((prev) => {
+      const nextChecked = { ...prev.checkedIngredients };
+      delete nextChecked[item];
+      return {
+        ...prev,
+        customShoppingItems: prev.customShoppingItems.filter((entry) => entry !== item),
+        checkedIngredients: nextChecked,
+      };
+    });
   }, []);
 
   const clearCheckedIngredients = useCallback(() => {
@@ -171,6 +266,12 @@ export function useMealPlannerStorage() {
     toggleFavorite,
     setCustomMeal,
     resetDayPlan,
+    toggleShoppingRecipe,
+    addShoppingRecipes,
+    removeShoppingRecipe,
+    excludeIngredient,
+    restoreExcludedIngredients,
+    clearShoppingList,
     toggleIngredient,
     addCustomShoppingItem,
     removeCustomShoppingItem,

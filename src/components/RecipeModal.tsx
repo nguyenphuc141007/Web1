@@ -1,12 +1,14 @@
 import { useEffect, useState } from "react";
 import { formatVnd, MealType, mealTypeLabels, Recipe } from "../data/menuData";
-import { Check, Clock, CoinVertical, Heart, Lightbulb, X } from "./Icons";
+import { Check, Clock, CoinVertical, Heart, Lightbulb, ShoppingCart, X } from "./Icons";
 
 interface RecipeModalProps {
   recipe: Recipe | null;
   activeDay: number;
   isFavorite: boolean;
+  inShoppingList: boolean;
   onToggleFavorite: (recipeId: string) => void;
+  onToggleShoppingRecipe: (recipeId: string) => void;
   onAssignToDay: (day: number, mealType: MealType, recipeId: string) => void;
   onClose: () => void;
 }
@@ -15,7 +17,9 @@ export function RecipeModal({
   recipe,
   activeDay,
   isFavorite,
+  inShoppingList,
   onToggleFavorite,
+  onToggleShoppingRecipe,
   onAssignToDay,
   onClose,
 }: RecipeModalProps) {
@@ -150,35 +154,57 @@ export function RecipeModal({
             </div>
           </div>
 
-          <div className="pt-4 border-t border-[#000000]/15 flex flex-wrap items-center justify-between gap-3">
-            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#234386]">
-              Thêm vào Ngày {activeDay} (Thực đơn 30 ngày):
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {(["sang", "trua", "toi"] as MealType[]).map((slot) => {
-                const isDone = assignedSlot === slot;
-                return (
-                  <button
-                    key={slot}
-                    type="button"
-                    onClick={() => handleAssign(slot)}
-                    className={`rounded-[32px] px-4 py-2 text-xs font-semibold uppercase tracking-[0.1em] cursor-pointer transition-colors ${
-                      isDone
-                        ? "bg-[#a2d3a6] text-[#234386]"
-                        : "bg-[#234386] text-[#ffffff] hover:opacity-90"
-                    }`}
-                  >
-                    {isDone ? (
-                      <span className="inline-flex items-center gap-1">
-                        <Check size={13} weight="bold" />
-                        <span>Đã gán {mealTypeLabels[slot]}</span>
-                      </span>
-                    ) : (
-                      <span>+ {mealTypeLabels[slot]}</span>
-                    )}
-                  </button>
-                );
-              })}
+          <div className="pt-4 border-t border-[#000000]/15 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#234386]">
+                Chuẩn bị nấu món này:
+              </p>
+              <button
+                type="button"
+                onClick={() => onToggleShoppingRecipe(recipe.id)}
+                className={`rounded-[32px] px-4 py-2 text-xs font-semibold uppercase tracking-[0.1em] cursor-pointer transition-colors inline-flex items-center gap-2 ${
+                  inShoppingList
+                    ? "bg-[#a2d3a6] text-[#234386]"
+                    : "border-2 border-[#ed7328] text-[#ed7328] hover:bg-[#ed7328] hover:text-[#ffffff]"
+                }`}
+              >
+                {inShoppingList ? <Check size={14} weight="bold" /> : <ShoppingCart size={14} weight="bold" />}
+                <span>
+                  {inShoppingList ? "Đã có trong danh sách đi chợ" : "+ Thêm vào danh sách đi chợ"}
+                </span>
+              </button>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#234386]">
+                Thêm vào Ngày {activeDay} (Thực đơn 30 ngày):
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {(["sang", "trua", "toi"] as MealType[]).map((slot) => {
+                  const isDone = assignedSlot === slot;
+                  return (
+                    <button
+                      key={slot}
+                      type="button"
+                      onClick={() => handleAssign(slot)}
+                      className={`rounded-[32px] px-4 py-2 text-xs font-semibold uppercase tracking-[0.1em] cursor-pointer transition-colors ${
+                        isDone
+                          ? "bg-[#a2d3a6] text-[#234386]"
+                          : "bg-[#234386] text-[#ffffff] hover:opacity-90"
+                      }`}
+                    >
+                      {isDone ? (
+                        <span className="inline-flex items-center gap-1">
+                          <Check size={13} weight="bold" />
+                          <span>Đã gán {mealTypeLabels[slot]}</span>
+                        </span>
+                      ) : (
+                        <span>+ {mealTypeLabels[slot]}</span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           </div>
         </div>

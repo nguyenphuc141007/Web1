@@ -10,11 +10,13 @@ import {
 } from "../data/menuData";
 import { valuePillars } from "../data/projectData";
 import { BotanicalSprig } from "./BotanicalAccents";
-import { ArrowRight, CaretLeft, CaretRight, Clock, Heart } from "./Icons";
+import { ArrowRight, CaretLeft, CaretRight, Check, Clock, Heart, ShoppingCart } from "./Icons";
 
 interface TodayMenuSectionProps {
   favorites: string[];
+  shoppingRecipeIds: string[];
   onToggleFavorite: (recipeId: string) => void;
+  onToggleShoppingRecipe: (recipeId: string) => void;
   onOpenRecipe: (recipe: Recipe) => void;
 }
 
@@ -22,7 +24,9 @@ const mealTypesOrder: MealType[] = ["sang", "trua", "toi"];
 
 export function TodayMenuSection({
   favorites,
+  shoppingRecipeIds,
   onToggleFavorite,
+  onToggleShoppingRecipe,
   onOpenRecipe,
 }: TodayMenuSectionProps) {
   const [presetIndex, setPresetIndex] = useState(0);
@@ -118,6 +122,7 @@ export function TodayMenuSection({
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
               {todayMeals.map(({ mealType, recipe }, index) => {
                 const isFav = favorites.includes(recipe.id);
+                const inShopping = shoppingRecipeIds.includes(recipe.id);
                 return (
                   <motion.article
                     key={`${currentPreset.title}-${recipe.id}`}
@@ -171,14 +176,29 @@ export function TodayMenuSection({
                         </span>
                       </div>
 
-                      <button
-                        type="button"
-                        onClick={() => onOpenRecipe(recipe)}
-                        className="inline-flex items-center justify-between text-[12px] font-semibold uppercase tracking-[0.12em] text-[#234386] hover:text-[#ed7328] transition-colors cursor-pointer"
-                      >
-                        <span>Xem công thức</span>
-                        <ArrowRight size={14} weight="bold" />
-                      </button>
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <button
+                          type="button"
+                          onClick={() => onOpenRecipe(recipe)}
+                          className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#234386] hover:text-[#ed7328] transition-colors cursor-pointer"
+                        >
+                          <span>Công thức</span>
+                          <ArrowRight size={13} weight="bold" />
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => onToggleShoppingRecipe(recipe.id)}
+                          className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-[32px] text-[10px] font-semibold uppercase tracking-[0.08em] cursor-pointer transition-colors ${
+                            inShopping
+                              ? "bg-[#a2d3a6] text-[#234386]"
+                              : "bg-[#234386] text-[#ffffff] hover:opacity-90"
+                          }`}
+                        >
+                          {inShopping ? <Check size={11} weight="bold" /> : <ShoppingCart size={11} weight="bold" />}
+                          <span>{inShopping ? "Trong DS" : "+ Đi chợ"}</span>
+                        </button>
+                      </div>
                     </div>
                   </motion.article>
                 );
