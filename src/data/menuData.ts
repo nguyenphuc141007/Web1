@@ -1,7 +1,17 @@
 import bentoChallengeImg from "../assets/images/bento-challenge.jpg";
-import bentoMenuImg from "../assets/images/bento-menu.jpg";
+import dishBanhMiChuoiImg from "../assets/images/dish-banh-mi-chuoi.jpg";
 import dishBanhMiTrungImg from "../assets/images/dish-banh-mi-trung.jpg";
+import dishBunCaChuaDauImg from "../assets/images/dish-bun-ca-chua-dau.jpg";
+import dishCanhChuaCaImg from "../assets/images/dish-canh-chua-ca.jpg";
+import dishCanhRauNgotImg from "../assets/images/dish-canh-rau-ngot.jpg";
+import dishChaoYenMachImg from "../assets/images/dish-chao-yen-mach.jpg";
+import dishComChienTrungImg from "../assets/images/dish-com-chien-trung.jpg";
+import dishDauPhuSotCaImg from "../assets/images/dish-dau-phu-sot-ca.jpg";
+import dishGaKhoSaImg from "../assets/images/dish-ga-kho-sa.jpg";
+import dishKhoaiLangSuaImg from "../assets/images/dish-khoai-lang-sua.jpg";
+import dishThitBamRauMuongImg from "../assets/images/dish-thit-bam-rau-muong.jpg";
 import dishThitKhoTrungImg from "../assets/images/dish-thit-kho-trung.jpg";
+import dishXoiXeoImg from "../assets/images/dish-xoi-xeo.jpg";
 import heroMealImg from "../assets/images/hero-meal.jpg";
 
 export type MealType = "sang" | "trua" | "toi";
@@ -81,8 +91,8 @@ export const recipeCatalog: Recipe[] = [
     difficulty: "Dễ làm",
     costVnd: 15000,
     nutritionGroup: "Tinh bột + Đạm thực vật",
-    image: bentoChallengeImg,
-    imageAlt: "Phần ăn sáng nhanh gọn phù hợp trước giờ lên lớp",
+    image: dishXoiXeoImg,
+    imageAlt: "Đĩa xôi xéo vàng nghệ phủ đậu xanh, hành phi giòn kèm trứng luộc và dưa chuột",
     ingredients: ["1 gói xôi xéo đậu xanh", "1 quả trứng gà luộc", "Ít dưa chuột ăn kèm"],
     ingredientTags: ["Trứng", "Bánh mì / Xôi"],
     quickSteps: [
@@ -119,8 +129,8 @@ export const recipeCatalog: Recipe[] = [
     difficulty: "Rất nhanh",
     costVnd: 12000,
     nutritionGroup: "Tinh bột chậm + Đạm",
-    image: bentoChallengeImg,
-    imageAlt: "Bữa sáng ấm bụng từ yến mạch, trứng gà và hành lá",
+    image: dishChaoYenMachImg,
+    imageAlt: "Bát cháo yến mạch ấm nóng đánh vân trứng gà cùng hành lá và tiêu đen",
     ingredients: ["50g yến mạch cán dẹt", "1 quả trứng gà", "Hành lá, tiêu, hạt nêm"],
     ingredientTags: ["Trứng"],
     quickSteps: [
@@ -138,8 +148,8 @@ export const recipeCatalog: Recipe[] = [
     difficulty: "Dễ làm",
     costVnd: 15000,
     nutritionGroup: "Tinh bột + Đạm + Rau củ",
-    image: heroMealImg,
-    imageAlt: "Bữa cơm sinh viên kết hợp trứng và rau củ tươi",
+    image: dishComChienTrungImg,
+    imageAlt: "Bát cơm chiên trứng vàng tơi hạt cùng cà rốt hạt lựu và hành lá",
     ingredients: ["1 bát cơm nguội", "1 quả trứng gà", "50g cà rốt thái hạt lựu", "Nước mắm, hành lá"],
     ingredientTags: ["Trứng", "Rau xanh"],
     quickSteps: [
@@ -157,8 +167,8 @@ export const recipeCatalog: Recipe[] = [
     difficulty: "Rất nhanh",
     costVnd: 14000,
     nutritionGroup: "Tinh bột tốt + Đạm thực vật",
-    image: bentoMenuImg,
-    imageAlt: "Phần ăn sáng tối giản dễ mang theo đi học",
+    image: dishKhoaiLangSuaImg,
+    imageAlt: "Khoai lang luộc chín vàng kèm trứng luộc và ly sữa đậu nành buổi sáng",
     ingredients: ["1 củ khoai lang (200g)", "1 hộp sữa đậu nành ít đường", "1 quả trứng luộc"],
     ingredientTags: ["Trứng"],
     quickSteps: [
@@ -176,8 +186,8 @@ export const recipeCatalog: Recipe[] = [
     difficulty: "Dễ làm",
     costVnd: 17000,
     nutritionGroup: "Tinh bột + Đạm kép + Vitamin",
-    image: bentoChallengeImg,
-    imageAlt: "Tô bún nóng nấu cùng cà chua, đậu phụ và trứng",
+    image: dishBunCaChuaDauImg,
+    imageAlt: "Tô bún nóng nấu cùng cà chua tươi, đậu phụ rán và vân trứng gà",
     ingredients: ["150g bún tươi", "1 bìa đậu phụ", "1 quả cà chua", "1 quả trứng gà, hành lá"],
     ingredientTags: ["Trứng", "Đậu phụ", "Cà chua", "Mì / Bún"],
     quickSteps: [
@@ -195,8 +205,8 @@ export const recipeCatalog: Recipe[] = [
     difficulty: "Rất nhanh",
     costVnd: 15000,
     nutritionGroup: "Tinh bột + Chất béo tốt + Kali",
-    image: dishBanhMiTrungImg,
-    imageAlt: "Bánh mì ăn sáng nhanh gọn với nguyên liệu dễ bảo quản",
+    image: dishBanhMiChuoiImg,
+    imageAlt: "Bánh mì sandwich phết bơ đậu phộng xếp lát chuối chín kèm ly sữa tươi",
     ingredients: ["2 lát bánh mì sandwich", "1 thìa bơ đậu phộng", "1 quả chuối chín", "180ml sữa tươi"],
     ingredientTags: ["Bánh mì / Xôi"],
     quickSteps: [
@@ -235,8 +245,8 @@ export const recipeCatalog: Recipe[] = [
     difficulty: "Dễ làm",
     costVnd: 27000,
     nutritionGroup: "Tinh bột + Đạm nạc + Rau kèm",
-    image: heroMealImg,
-    imageAlt: "Cơm trắng với gà kho sả, đậu phụ và rau xanh luộc",
+    image: dishGaKhoSaImg,
+    imageAlt: "Đĩa gà kho sả vàng óng ăn kèm cơm trắng và cải chíp luộc xanh",
     ingredients: ["150g đùi hoặc ức gà", "2 cây sả băm", "1 bó nhỏ cải chíp", "Cơm trắng, nước mắm"],
     ingredientTags: ["Gà", "Rau xanh"],
     quickSteps: [
@@ -254,8 +264,8 @@ export const recipeCatalog: Recipe[] = [
     difficulty: "Dễ làm",
     costVnd: 25000,
     nutritionGroup: "Tinh bột + Đạm + Rau xanh",
-    image: heroMealImg,
-    imageAlt: "Cơm nhà sinh viên với món mặn và rau xanh xào tỏi",
+    image: dishThitBamRauMuongImg,
+    imageAlt: "Cơm trắng ăn kèm thịt băm rang sả vàng thơm và rau muống xào tỏi",
     ingredients: ["100g thịt nạc băm", "1 bó nhỏ rau muống", "Sả, tỏi băm", "Cơm trắng, nước mắm"],
     ingredientTags: ["Thịt heo", "Rau xanh"],
     quickSteps: [
@@ -273,8 +283,8 @@ export const recipeCatalog: Recipe[] = [
     difficulty: "Dễ làm",
     costVnd: 22000,
     nutritionGroup: "Tinh bột + Đạm kép + Lycopene",
-    image: bentoMenuImg,
-    imageAlt: "Đậu phụ sốt vàng, trứng luộc và rau xanh chia phần gọn gàng",
+    image: dishDauPhuSotCaImg,
+    imageAlt: "Đậu phụ rán sốt cà chua đỏ rắc hành lá ăn kèm trứng chiên và cơm trắng",
     ingredients: ["2 bìa đậu phụ", "2 quả cà chua", "1 quả trứng gà", "Hành lá, cơm trắng"],
     ingredientTags: ["Đậu phụ", "Cà chua", "Trứng"],
     quickSteps: [
@@ -292,8 +302,8 @@ export const recipeCatalog: Recipe[] = [
     difficulty: "Rất nhanh",
     costVnd: 24000,
     nutritionGroup: "Tinh bột + Đạm cá + Chất xơ",
-    image: bentoMenuImg,
-    imageAlt: "Cơm cá sốt và rau cải luộc thanh đạm",
+    image: dishCanhChuaCaImg,
+    imageAlt: "Phần cá nấu cà chua đậm vị ăn kèm cơm trắng và rau tươi",
     ingredients: ["1 hộp cá sốt cà chua", "200g cải thảo", "Hành lá, tiêu", "Cơm trắng"],
     ingredientTags: ["Cá", "Cà chua", "Rau xanh"],
     quickSteps: [
@@ -311,8 +321,8 @@ export const recipeCatalog: Recipe[] = [
     difficulty: "Dễ làm",
     costVnd: 26000,
     nutritionGroup: "Tinh bột + Đạm + Rau thanh mát",
-    image: dishThitKhoTrungImg,
-    imageAlt: "Thịt heo ăn kèm cơm trắng và canh rau thanh mát",
+    image: heroMealImg,
+    imageAlt: "Mâm cơm Việt với món mặn, nước mắm chấm, rau xanh và bát canh nóng",
     ingredients: ["120g thịt nạc vai", "200g bầu xanh", "Tỏi, ớt, nước mắm", "Cơm trắng"],
     ingredientTags: ["Thịt heo", "Rau xanh"],
     quickSteps: [
@@ -330,8 +340,8 @@ export const recipeCatalog: Recipe[] = [
     difficulty: "Dễ làm",
     costVnd: 25000,
     nutritionGroup: "Tinh bột + Đạm + Rau tươi",
-    image: bentoMenuImg,
-    imageAlt: "Phần bún trộn nhiều rau xanh và thịt thái lát",
+    image: dishBunCaChuaDauImg,
+    imageAlt: "Tô bún tươi cùng rau thơm và nước chấm pha vừa vị",
     ingredients: ["200g bún tươi", "100g thịt nạc dăm", "Xà lách, dưa chuột", "Lạc rang, mắm chua ngọt"],
     ingredientTags: ["Thịt heo", "Rau xanh", "Mì / Bún"],
     quickSteps: [
@@ -370,8 +380,8 @@ export const recipeCatalog: Recipe[] = [
     difficulty: "Dễ làm",
     costVnd: 28000,
     nutritionGroup: "Tinh bột + Đạm cá + Vitamin C",
-    image: heroMealImg,
-    imageAlt: "Bữa cơm tối thanh nhẹ với canh rau, cá và cơm trắng",
+    image: dishCanhChuaCaImg,
+    imageAlt: "Tô canh chua cá basa nấu dứa, cà chua, giá đỗ và thì là ăn kèm cơm trắng",
     ingredients: ["150g cá basa hoặc cá lóc cắt khúc", "2 quả cà chua", "1/4 quả dứa, giá đỗ", "Me hoặc quất, thì là, cơm trắng"],
     ingredientTags: ["Cá", "Cà chua", "Rau xanh"],
     quickSteps: [
@@ -389,8 +399,8 @@ export const recipeCatalog: Recipe[] = [
     difficulty: "Dễ làm",
     costVnd: 18000,
     nutritionGroup: "Đạm thực vật + Rau xanh thanh mát",
-    image: bentoMenuImg,
-    imageAlt: "Món canh rau xanh cùng đậu phụ mềm và cơm trắng",
+    image: dishCanhRauNgotImg,
+    imageAlt: "Tô canh rau ngót xanh nấu đậu phụ non trắng mịn dùng kèm cơm trắng",
     ingredients: ["1 mớ rau ngót", "2 bìa đậu phụ non", "1 thìa dầu ăn, hạt nêm", "Cơm trắng (hoặc ăn kèm trứng chiên)"],
     ingredientTags: ["Đậu phụ", "Rau xanh"],
     quickSteps: [
@@ -408,8 +418,8 @@ export const recipeCatalog: Recipe[] = [
     difficulty: "Dễ làm",
     costVnd: 24000,
     nutritionGroup: "Tinh bột + Đạm + Rau ấm bụng",
-    image: dishThitKhoTrungImg,
-    imageAlt: "Bữa cơm tối ấm bụng với thịt trứng và canh rau cải",
+    image: heroMealImg,
+    imageAlt: "Mâm cơm tối có trứng chiên hành, món mặn và canh rau cải nóng",
     ingredients: ["2 quả trứng gà", "60g thịt băm", "150g cải thảo", "Vài lát gừng, cơm trắng"],
     ingredientTags: ["Trứng", "Thịt heo", "Rau xanh"],
     quickSteps: [
@@ -465,8 +475,8 @@ export const recipeCatalog: Recipe[] = [
     difficulty: "Rất nhanh",
     costVnd: 18000,
     nutritionGroup: "Tinh bột + Đạm kép + Rau mát",
-    image: bentoMenuImg,
-    imageAlt: "Mâm cơm tối tiết kiệm với trứng, lạc rang và rau xanh",
+    image: dishCanhRauNgotImg,
+    imageAlt: "Bát canh rau xanh thanh mát ăn kèm cơm trắng tiết kiệm",
     ingredients: ["2 quả trứng gà", "50g lạc rang muối", "1 quả mướp hương", "Cơm trắng"],
     ingredientTags: ["Trứng", "Rau xanh"],
     quickSteps: [
@@ -484,8 +494,8 @@ export const recipeCatalog: Recipe[] = [
     difficulty: "Dễ làm",
     costVnd: 27000,
     nutritionGroup: "Tinh bột + Đạm cá + Rau thanh nhiệt",
-    image: heroMealImg,
-    imageAlt: "Cơm tối cùng cá áp chảo, rau xanh và canh cà chua",
+    image: dishCanhChuaCaImg,
+    imageAlt: "Cá basa dùng kèm cà chua, giá đỗ và cơm trắng nóng",
     ingredients: ["150g phi lê cá basa", "Bột nghệ, tỏi", "100g giá đỗ, 1 quả cà chua", "Cơm trắng"],
     ingredientTags: ["Cá", "Cà chua", "Rau xanh"],
     quickSteps: [
