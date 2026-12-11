@@ -1,5 +1,8 @@
 import { FeedbackEntry } from "../hooks/useMealPlannerStorage";
 
+declare const __SUPABASE_URL__: string;
+declare const __SUPABASE_PUBLIC_KEY__: string;
+
 interface SupabaseFeedbackRow {
   id: number | string;
   rating: number;
@@ -21,8 +24,11 @@ function normalizeBaseUrl(rawUrl: string): string {
     .replace(/\/rest\/v1$/i, "");
 }
 
-const rawUrl = (import.meta.env.VITE_SUPABASE_URL as string | undefined) ?? "";
+const rawUrl =
+  (typeof __SUPABASE_URL__ !== "undefined" ? __SUPABASE_URL__ : "") ||
+  ((import.meta.env.VITE_SUPABASE_URL as string | undefined) ?? "");
 const rawKey =
+  (typeof __SUPABASE_PUBLIC_KEY__ !== "undefined" ? __SUPABASE_PUBLIC_KEY__ : "") ||
   ((import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined) ?? "").trim() ||
   ((import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined) ?? "").trim();
 
@@ -145,6 +151,8 @@ export async function submitWorkshopRegistration(
   });
 
   if (!response.ok) {
+    // Gracefully skip if optional workshop_registrations table has not been created yet
+    if (response.status === 404) return;
     throw new Error(await extractErrorMessage(response));
   }
 }
