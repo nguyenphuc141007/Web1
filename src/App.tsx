@@ -16,7 +16,8 @@ import { TeamAndFooter } from "./components/TeamAndFooter";
 import { TodayMenuSection } from "./components/TodayMenuSection";
 import { WorkshopAndRoadmapSection } from "./components/WorkshopAndRoadmapSection";
 import { getRecipeById, Recipe } from "./data/menuData";
-import { useMealPlannerStorage } from "./hooks/useMealPlannerStorage";
+import { FeedbackEntry, useMealPlannerStorage } from "./hooks/useMealPlannerStorage";
+import { createSharedFeedback, fetchSharedFeedback, isSupabaseConfigured } from "./lib/supabaseApi";
 import { initAnalytics, trackEvent } from "./utils/analytics";
 
 export function App() {
@@ -44,9 +45,31 @@ export function App() {
   const [onlyFavorites, setOnlyFavorites] = useState<boolean>(false);
   const [activeRecipe, setActiveRecipe] = useState<Recipe | null>(null);
   const [shoppingDrawerOpen, setShoppingDrawerOpen] = useState<boolean>(false);
+  const [sharedFeedback, setSharedFeedback] = useState<FeedbackEntry[]>([]);
+  const [feedbackLoading, setFeedbackLoading] = useState<boolean>(isSupabaseConfigured);
 
   useEffect(() => {
     initAnalytics();
+  }, []);
+
+  useEffect(() => {
+    if (!isSupabaseConfigured) return;
+    let cancelled = false;
+
+    fetchSharedFeedback(12)
+      .then((rows) => {
+        if (!cancelled) setSharedFeedback(rows);
+      })
+      .catch(() => {
+        // Keep empty list if network/CORS fails temporarily
+      })
+      .finally(() => {
+        if (!cancelled) setFeedbackLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const shoppingItemCount = useMemo(() => {
@@ -84,6 +107,16 @@ export function App() {
     setOnlyFavorites(true);
     const el = document.getElementById("cong-thuc");
     el?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  const handleAddFeedback = async (rating: number, comment: string) => {
+    if (!isSupabaseConfigured) {
+      addFeedback(rating, comment);
+      return;
+    }
+
+    const created = await createSharedFeedback(rating, comment);
+    setSharedFeedback((prev) => [created, ...prev].slice(0, 12));
   };
 
   return (
@@ -152,8 +185,10 @@ export function App() {
           <ChallengeScrollExpandSection />
 
           <WorkshopAndRoadmapSection
-            feedbackList={plannerState.feedbackList}
-            onAddFeedback={addFeedback}
+            feedbackList={isSupabaseConfigured ? sharedFeedback : plannerState.feedbackList}
+            feedbackLoading={feedbackLoading}
+            isCloudConnected={isSupabaseConfigured}
+            onAddFeedback={handleAddFeedback}
           />
         </main>
 

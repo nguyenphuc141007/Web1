@@ -4,13 +4,16 @@ import dishThitKhoTrungImg from "../assets/images/dish-thit-kho-trung.jpg";
 import { siteConfig } from "../config/siteConfig";
 import { roadmapMilestones } from "../data/projectData";
 import { FeedbackEntry } from "../hooks/useMealPlannerStorage";
+import { isSupabaseConfigured, submitWorkshopRegistration } from "../lib/supabaseApi";
 import { trackEvent } from "../utils/analytics";
 import { BotanicalSprig, IndigoDottedRule, WaveDivider } from "./BotanicalAccents";
 import { ArrowRight, CalendarBlank, CheckCircle, MapPin, Star, Users } from "./Icons";
 
 interface WorkshopAndRoadmapSectionProps {
   feedbackList: FeedbackEntry[];
-  onAddFeedback: (rating: number, comment: string) => void;
+  feedbackLoading?: boolean;
+  isCloudConnected?: boolean;
+  onAddFeedback: (rating: number, comment: string) => Promise<void> | void;
 }
 
 interface WorkshopFormState {
@@ -22,6 +25,8 @@ interface WorkshopFormState {
 
 export function WorkshopAndRoadmapSection({
   feedbackList,
+  feedbackLoading = false,
+  isCloudConnected = false,
   onAddFeedback,
 }: WorkshopAndRoadmapSectionProps) {
   const [formState, setFormState] = useState<WorkshopFormState>({
@@ -32,12 +37,16 @@ export function WorkshopAndRoadmapSection({
   });
   const [errors, setErrors] = useState<Partial<WorkshopFormState>>({});
   const [submitted, setSubmitted] = useState(false);
+  const [workshopSubmitting, setWorkshopSubmitting] = useState(false);
+  const [workshopError, setWorkshopError] = useState("");
 
   const [rating, setRating] = useState(5);
   const [feedbackComment, setFeedbackComment] = useState("");
   const [feedbackSaved, setFeedbackSaved] = useState(false);
+  const [feedbackSubmitting, setFeedbackSubmitting] = useState(false);
+  const [feedbackError, setFeedbackError] = useState("");
 
-  const handleSubmit = (event: FormEvent) => {
+  const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
     const nextErrors: Partial<WorkshopFormState> = {};
 
@@ -57,19 +66,51 @@ export function WorkshopAndRoadmapSection({
     }
 
     setErrors({});
+    setWorkshopError("");
+
+    if (isSupabaseConfigured) {
+      try {
+        setWorkshopSubmitting(true);
+        await submitWorkshopRegistration({
+          fullName: formState.fullName,
+          studentCode: formState.studentCode,
+          email: formState.email,
+          goal: formState.goal,
+        });
+      } catch {
+        setWorkshopError(
+          "Không thể gửi đăng ký lúc này. Vui lòng kiểm tra kết nối mạng và thử lại."
+        );
+        setWorkshopSubmitting(false);
+        return;
+      } finally {
+        setWorkshopSubmitting(false);
+      }
+    }
+
     setSubmitted(true);
     trackEvent("submit_workshop_registration", {
       goal: formState.goal,
     });
   };
 
-  const handleFeedbackSubmit = (event: FormEvent) => {
+  const handleFeedbackSubmit = async (event: FormEvent) => {
     event.preventDefault();
-    onAddFeedback(rating, feedbackComment);
-    setFeedbackComment("");
-    setFeedbackSaved(true);
-    trackEvent("submit_feedback", { rating });
-    window.setTimeout(() => setFeedbackSaved(false), 3000);
+    setFeedbackError("");
+    setFeedbackSubmitting(true);
+    try {
+      await onAddFeedback(rating, feedbackComment);
+      setFeedbackComment("");
+      setFeedbackSaved(true);
+      trackEvent("submit_feedback", { rating });
+      window.setTimeout(() => setFeedbackSaved(false), 3500);
+    } catch {
+      setFeedbackError(
+        "Chưa gửi được phản hồi lên máy chủ. Vui lòng kiểm tra cấu hình Supabase hoặc thử lại."
+      );
+    } finally {
+      setFeedbackSubmitting(false);
+    }
   };
 
   return (
@@ -287,9 +328,19 @@ export function WorkshopAndRoadmapSection({
                   </select>
                 </div>
 
+                {workshopError && (
+                  <p role="alert" className="text-xs font-semibold text-[#ed7328]">
+                    {workshopError}
+                  </p>
+                )}
+
                 <div className="pt-2">
-                  <button type="submit" className="btn-indigo">
-                    <span>XÁC NHẬN ĐĂNG KÝ</span>
+                  <button
+                    type="submit"
+                    disabled={workshopSubmitting}
+                    className="btn-indigo disabled:opacity-55"
+                  >
+                    <span>{workshopSubmitting ? "ĐANG GỬI ĐĂNG KÝ..." : "XÁC NHẬN ĐĂNG KÝ"}</span>
                     <ArrowRight size={15} weight="bold" />
                   </button>
                 </div>
@@ -403,29 +454,47 @@ export function WorkshopAndRoadmapSection({
                   aria-label="Nội dung phản hồi"
                   className="flex-1 rounded-[8px] border border-[#000000]/20 bg-[#fbf9f6] px-4 py-3 text-sm text-[#000000]"
                 />
-                <button type="submit" className="btn-indigo shrink-0">
-                  GỬI PHẢN HỒI
+                <button
+                  type="submit"
+                  disabled={feedbackSubmitting}
+                  className="btn-indigo shrink-0 disabled:opacity-55"
+                >
+                  {feedbackSubmitting ? "ĐANG GỬI..." : "GỬI PHẢN HỒI"}
                 </button>
               </div>
 
-              {feedbackSaved && (
-                <p role="status" className="text-xs font-semibold text-[#234386]">
-                  Đã lưu đánh giá vào trình duyệt của bạn. Cảm ơn bạn đã góp ý!
+              {feedbackError && (
+                <p role="alert" className="text-xs font-semibold text-[#ed7328]">
+                  {feedbackError}
                 </p>
               )}
 
-              {feedbackList.length > 0 && (
+              {feedbackSaved && (
+                <p role="status" className="text-xs font-semibold text-[#234386]">
+                  {isCloudConnected
+                    ? "Đã gửi phản hồi thành công! Mọi người truy cập web đều sẽ thấy nhận xét này."
+                    : "Đã lưu đánh giá vào trình duyệt của bạn. Cảm ơn bạn đã góp ý!"}
+                </p>
+              )}
+
+              {feedbackLoading && (
+                <p className="text-xs text-[#000000]/60 pt-2">
+                  Đang tải các nhận xét mới nhất...
+                </p>
+              )}
+
+              {!feedbackLoading && feedbackList.length > 0 && (
                 <div className="pt-3 border-t border-[#000000]/10">
                   <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#234386] mb-2">
                     Phản hồi gần đây:
                   </p>
-                  <ul className="space-y-2">
-                    {feedbackList.slice(0, 3).map((entry) => (
+                  <ul className="space-y-2 max-h-52 overflow-y-auto pr-1">
+                    {feedbackList.slice(0, 6).map((entry) => (
                       <li
                         key={entry.id}
                         className="flex items-center justify-between gap-3 rounded-[8px] bg-[#fbf9f6] px-3 py-2 text-xs"
                       >
-                        <span className="text-[#000000]/85">{entry.comment}</span>
+                        <span className="text-[#000000]/85 break-words">{entry.comment}</span>
                         <span className="font-bold text-[#234386] shrink-0 tabular-nums">
                           {entry.rating}/5 ★ · {entry.createdAt}
                         </span>
