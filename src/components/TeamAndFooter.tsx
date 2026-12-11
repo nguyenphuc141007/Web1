@@ -123,10 +123,12 @@ export function TeamAndFooter() {
 
         <div className="mt-8 pt-6 border-t border-[#ffffff]/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#ffffff]/65">
           <p>
-            Sản phẩm Bài giữa kỳ môn Nhập môn CNTT - {siteConfig.projectMeta.university} (
-            {siteConfig.projectMeta.pilotDuration})
+            Sản phẩm Bài tập nhóm Môn Công nghệ Thông tin và Truyền thông (Học kỳ I năm học 2026 -
+            2027) - {siteConfig.projectMeta.university}
           </p>
-          <p>React + Tailwind CSS - LocalStorage - Vercel Ready</p>
+          <p>
+            {siteConfig.projectMeta.group} - {siteConfig.projectMeta.classCode}
+          </p>
         </div>
       </div>
     </footer>

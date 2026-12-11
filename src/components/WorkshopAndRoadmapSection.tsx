@@ -149,11 +149,11 @@ export function WorkshopAndRoadmapSection({
             <div className="relative z-10">
               <p className="eyebrow-tracked text-[#ffffff]/90 mb-2">KẾ HOẠCH 01/2027 - 05/2027</p>
               <h2 className="font-display text-3xl sm:text-4xl leading-[1.02] text-[#ffffff] mb-3">
-                LỘ TRÌNH 5 THÁNG & NGÂN SÁCH 2.000.000Đ
+                LỘ TRÌNH TRIỂN KHAI 5 THÁNG
               </h2>
               <p className="text-sm sm:text-[15px] leading-[1.6] text-[#ffffff]/90 mb-6">
-                Triển khai gọn nhẹ qua React, Vercel và Google Forms với mục tiêu đạt 1.000 lượt
-                truy cập cùng mức độ hài lòng trên 90% trong cộng đồng ULIS.
+                Đồng hành cùng sinh viên ULIS từ bước khảo sát nhu cầu, tổ chức Workshop thực hành
+                đến vận hành trọn bộ Thực đơn 30 ngày và tổng kết đánh giá.
               </p>
               <a href="#lo-trinh-5-thang" className="btn-white-pill">
                 <span>XEM 5 MỐC TRIỂN KHAI</span>
