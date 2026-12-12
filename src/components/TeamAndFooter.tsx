@@ -12,12 +12,12 @@ export function TeamAndFooter() {
         {/* Team Members & Companion Units */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-14 border-b border-[#ffffff]/20">
           <div className="lg:col-span-8">
-            <p className="eyebrow-tracked text-[#ffc400] mb-2">
-              {siteConfig.projectMeta.group} - {siteConfig.projectMeta.classCode}
-            </p>
-            <h2 className="font-display text-3xl sm:text-4xl text-[#ffffff] mb-6">
+            <h2 className="font-display text-3xl sm:text-4xl text-[#ffffff]">
               THÀNH VIÊN THỰC HIỆN DỰ ÁN
             </h2>
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#ffc400] mt-1.5 mb-6">
+              {siteConfig.projectMeta.group} - {siteConfig.projectMeta.classCode}
+            </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {teamMembers.map((member) => (
@@ -44,10 +44,12 @@ export function TeamAndFooter() {
 
           <div className="lg:col-span-4 flex flex-col justify-center bg-[#ffffff]/5 border border-[#ffffff]/15 rounded-[8px] p-6">
             <div>
-              <p className="eyebrow-tracked text-[#ffc400] mb-2">ĐƠN VỊ ĐỒNG HÀNH</p>
-              <h3 className="font-display text-2xl text-[#ffffff] mb-4">
-                CỘNG ĐỒNG ULIS - ĐHQGHN
+              <h3 className="font-display text-2xl text-[#ffffff] mb-1">
+                ĐƠN VỊ ĐỒNG HÀNH
               </h3>
+              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#ffc400] mb-4">
+                Cộng đồng ULIS - ĐHQGHN
+              </p>
               <ul className="space-y-2.5 text-xs sm:text-sm text-[#ffffff]/85">
                 {companionUnits.map((unit) => (
                   <li key={unit} className="flex items-start gap-2">
@@ -93,7 +95,7 @@ export function TeamAndFooter() {
           </div>
         </div>
 
-        <div className="mt-8 pt-6 border-t border-[#ffffff]/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#ffffff]/65">
+        <div className="mt-8 pt-6 border-t border-[#ffffff]/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#ffffff]/80">
           <p>
             Sản phẩm Bài tập nhóm Môn Công nghệ Thông tin và Truyền thông (Học kỳ I năm học 2026 -
             2027) - {siteConfig.projectMeta.university}

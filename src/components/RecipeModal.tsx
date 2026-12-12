@@ -28,11 +28,16 @@ export function RecipeModal({
   useEffect(() => {
     if (!recipe) return;
     setAssignedSlot(null);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
     };
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
   }, [recipe, onClose]);
 
   if (!recipe) return null;
@@ -58,15 +63,16 @@ export function RecipeModal({
           <img
             src={recipe.image}
             alt={recipe.imageAlt}
+            decoding="async"
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-[#000000]/30" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0d1933]/85 via-[#0d1933]/25 to-transparent" />
 
           <button
             type="button"
             onClick={onClose}
             aria-label="Đóng công thức"
-            className="absolute top-4 right-4 w-10 h-10 rounded-full bg-[#ffffff] text-[#234386] flex items-center justify-center cursor-pointer"
+            className="absolute top-4 right-4 w-10 h-10 rounded-full bg-[#ffffff] text-[#234386] flex items-center justify-center hover:scale-105 transition-transform cursor-pointer"
           >
             <X size={18} weight="bold" />
           </button>
@@ -87,8 +93,9 @@ export function RecipeModal({
             <button
               type="button"
               onClick={() => onToggleFavorite(recipe.id)}
+              aria-pressed={isFavorite}
               aria-label={isFavorite ? "Bỏ yêu thích" : "Lưu yêu thích"}
-              className="w-10 h-10 rounded-full bg-[#ffffff] text-[#234386] flex items-center justify-center shrink-0 cursor-pointer"
+              className="w-10 h-10 rounded-full bg-[#ffffff] text-[#234386] flex items-center justify-center shrink-0 hover:scale-105 transition-transform cursor-pointer"
             >
               <Heart
                 size={18}
@@ -100,34 +107,34 @@ export function RecipeModal({
         </div>
 
         <div className="p-6 sm:p-8 space-y-6">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-[#ffffff] rounded-[8px] border border-[#000000]/10 p-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 border-y border-[#000000]/12 py-3.5">
             <div className="flex items-center gap-2 text-xs text-[#000000]/80">
               <Clock size={16} weight="bold" className="text-[#234386]" />
               <span>Thời gian: {recipe.prepMinutes} phút</span>
             </div>
             <div className="flex items-center gap-2 text-xs text-[#000000]/80 tabular-nums">
-              <CoinVertical size={16} weight="bold" className="text-[#ed7328]" />
+              <CoinVertical size={16} weight="bold" className="text-[#c44f0e]" />
               <span>Chi phí: ~{formatVnd(recipe.costVnd)}</span>
             </div>
             <div className="text-xs font-semibold text-[#234386]">{recipe.nutritionGroup}</div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-12 gap-6">
-            <div className="sm:col-span-5 bg-[#ffffff] rounded-[8px] border border-[#000000]/10 p-4">
+            <div className="sm:col-span-5">
               <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#234386] mb-3">
                 Nguyên liệu (1 người)
               </h3>
               <ul className="space-y-2 text-sm text-[#000000]/85">
                 {recipe.ingredients.map((item) => (
                   <li key={item} className="flex items-start gap-2">
-                    <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#ed7328] shrink-0" />
+                    <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#c44f0e] shrink-0" />
                     <span>{item}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="sm:col-span-7 bg-[#ffffff] rounded-[8px] border border-[#000000]/10 p-4">
+            <div className="sm:col-span-7 sm:border-l sm:border-[#000000]/12 sm:pl-6">
               <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#234386] mb-3">
                 3 bước nấu nhanh
               </h3>
@@ -162,10 +169,11 @@ export function RecipeModal({
               <button
                 type="button"
                 onClick={() => onToggleShoppingRecipe(recipe.id)}
+                aria-pressed={inShoppingList}
                 className={`rounded-[32px] px-4 py-2 text-xs font-semibold uppercase tracking-[0.1em] cursor-pointer transition-colors inline-flex items-center gap-2 ${
                   inShoppingList
                     ? "bg-[#a2d3a6] text-[#234386]"
-                    : "border-2 border-[#ed7328] text-[#ed7328] hover:bg-[#ed7328] hover:text-[#ffffff]"
+                    : "border-2 border-[#c44f0e] text-[#c44f0e] hover:bg-[#c44f0e] hover:text-[#ffffff]"
                 }`}
               >
                 {inShoppingList ? <Check size={14} weight="bold" /> : <ShoppingCart size={14} weight="bold" />}

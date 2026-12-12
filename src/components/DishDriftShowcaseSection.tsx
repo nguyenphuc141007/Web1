@@ -51,15 +51,12 @@ export function DishDriftShowcaseSection({ onOpenRecipe }: DishDriftShowcaseSect
         />
 
         <div className="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 text-center mb-6">
-          <p className="eyebrow-tracked text-[#ffc400] mb-2">
-            BỘ SƯU TẬP 24 MÓN VIỆT SINH VIÊN
-          </p>
           <h2 className="font-display text-4xl sm:text-5xl leading-[1.0] text-[#ffffff]">
             KHÔNG GIAN THỰC ĐƠN ĐA DẠNG
           </h2>
           <IndigoDottedRule color="#ffc400" count={10} className="justify-center my-4" />
           <p className="font-script text-3xl text-[#ffc400]">
-            Di chuột để dừng nhịp, chạm món bất kỳ để xem ngay công thức
+            24 món Việt sinh viên - di chuột để dừng nhịp, chạm món bất kỳ để xem công thức
           </p>
         </div>
 

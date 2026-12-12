@@ -38,14 +38,48 @@ export function Navbar({
   const [mobileOpen, setMobileOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
   const [emailCopied, setEmailCopied] = useState(false);
+  const [activeSection, setActiveSection] = useState<string>("");
 
   useEffect(() => {
-    if (!contactOpen) return;
+    const sectionIds = navItems.map((item) => item.href.replace("#", ""));
+    const elements = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+    if (elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.find((entry) => entry.isIntersecting);
+        if (visible?.target.id) {
+          setActiveSection(`#${visible.target.id}`);
+        }
+      },
+      { rootMargin: "-25% 0px -60% 0px", threshold: 0.01 }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!contactOpen && !mobileOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setContactOpen(false);
+      if (e.key === "Escape") {
+        setContactOpen(false);
+        setMobileOpen(false);
+      }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
+  }, [contactOpen, mobileOpen]);
+
+  useEffect(() => {
+    if (!contactOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
   }, [contactOpen]);
 
   const handleCopyEmail = async () => {
@@ -61,6 +95,9 @@ export function Navbar({
   return (
     <>
       <header className="sticky top-0 z-40 bg-[#fbf9f6]/95 backdrop-blur-sm border-b border-[#000000]/10">
+        <a href="#main-content" className="skip-link">
+          Bỏ qua tới nội dung chính
+        </a>
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
           {/* Brand Wordmark */}
           <a
@@ -80,19 +117,28 @@ export function Navbar({
             aria-label="Điều hướng chính"
             className="hidden lg:flex items-center gap-5 xl:gap-7"
           >
-            {navItems.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className="text-[12px] font-semibold uppercase tracking-[0.15em] text-[#234386] hover:text-[#ed7328] transition-colors py-1 border-b border-transparent hover:border-[#ed7328] whitespace-nowrap"
-              >
-                {item.label}
-              </a>
-            ))}
+            {navItems.map((item) => {
+              const isActive = activeSection === item.href;
+              return (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  aria-current={isActive ? "location" : undefined}
+                  className={`text-[12px] font-semibold uppercase tracking-[0.15em] transition-colors py-1 border-b whitespace-nowrap ${
+                    isActive
+                      ? "text-[#c44f0e] border-[#ed7328]"
+                      : "text-[#234386] border-transparent hover:text-[#c44f0e] hover:border-[#ed7328]"
+                  }`}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
             <button
               type="button"
               onClick={() => setContactOpen(true)}
-              className="text-[12px] font-semibold uppercase tracking-[0.15em] text-[#234386] hover:text-[#ed7328] transition-colors py-1 border-b border-transparent hover:border-[#ed7328] cursor-pointer whitespace-nowrap"
+              aria-expanded={contactOpen}
+              className="text-[12px] font-semibold uppercase tracking-[0.15em] text-[#234386] hover:text-[#c44f0e] transition-colors py-1 border-b border-transparent hover:border-[#ed7328] cursor-pointer whitespace-nowrap"
             >
               LIÊN HỆ
             </button>
@@ -131,7 +177,7 @@ export function Navbar({
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-label={mobileOpen ? "Đóng menu" : "Mở menu"}
               aria-expanded={mobileOpen}
-              className="lg:hidden p-2 rounded-[8px] border border-[#234386]/25 text-[#234386] hover:bg-[#234386]/5"
+              className="lg:hidden w-10 h-10 flex items-center justify-center rounded-[8px] border border-[#234386]/25 text-[#234386] hover:bg-[#234386]/5 cursor-pointer"
             >
               {mobileOpen ? <X size={20} /> : <List size={20} />}
             </button>
@@ -142,16 +188,24 @@ export function Navbar({
         {mobileOpen && (
           <div className="lg:hidden border-t border-[#000000]/10 bg-[#fbf9f6] px-4 py-4">
             <nav aria-label="Điều hướng di động" className="flex flex-col gap-2">
-              {navItems.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setMobileOpen(false)}
-                  className="px-3 py-2.5 rounded-[8px] text-[13px] font-semibold uppercase tracking-[0.16em] text-[#234386] hover:bg-[#ffffff]"
-                >
-                  {item.label}
-                </a>
-              ))}
+              {navItems.map((item) => {
+                const isActive = activeSection === item.href;
+                return (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setMobileOpen(false)}
+                    aria-current={isActive ? "location" : undefined}
+                    className={`px-3 py-2.5 rounded-[8px] text-[13px] font-semibold uppercase tracking-[0.16em] ${
+                      isActive
+                        ? "bg-[#ffffff] text-[#c44f0e]"
+                        : "text-[#234386] hover:bg-[#ffffff]"
+                    }`}
+                  >
+                    {item.label}
+                  </a>
+                );
+              })}
               <button
                 type="button"
                 onClick={() => {
@@ -182,26 +236,26 @@ export function Navbar({
           >
             <div className="bg-[#234386] text-[#ffffff] px-6 py-5 flex items-center justify-between gap-3">
               <div>
-                <p className="eyebrow-tracked text-[#ffc400] mb-1">
-                  {siteConfig.projectMeta.group} - {siteConfig.projectMeta.classCode}
-                </p>
                 <h2 id="contact-modal-title" className="font-display text-2xl tracking-[0.04em]">
                   LIÊN HỆ NGÀY 3 BỮA
                 </h2>
+                <p className="text-xs font-semibold tracking-[0.12em] text-[#ffc400] mt-1">
+                  {siteConfig.projectMeta.group} - {siteConfig.projectMeta.classCode}
+                </p>
               </div>
               <button
                 type="button"
                 onClick={() => setContactOpen(false)}
                 aria-label="Đóng hộp thoại liên hệ"
-                className="w-9 h-9 rounded-full bg-[#ffffff]/15 text-[#ffffff] flex items-center justify-center hover:bg-[#ffffff]/25 cursor-pointer"
+                className="w-10 h-10 rounded-full bg-[#ffffff]/15 text-[#ffffff] flex items-center justify-center hover:bg-[#ffffff]/25 cursor-pointer shrink-0"
               >
                 <X size={18} weight="bold" />
               </button>
             </div>
 
-            <div className="p-6 space-y-4">
-              <div className="bg-[#ffffff] rounded-[8px] border border-[#000000]/10 p-4 space-y-3">
-                <div className="flex items-start justify-between gap-3">
+            <div className="p-6 space-y-5">
+              <div className="divide-y divide-[#000000]/10 border-y border-[#000000]/10">
+                <div className="py-3.5 flex items-start justify-between gap-3">
                   <div className="flex items-start gap-2.5 min-w-0">
                     <EnvelopeSimple size={18} weight="bold" className="text-[#234386] shrink-0 mt-0.5" />
                     <div className="min-w-0">
@@ -210,7 +264,7 @@ export function Navbar({
                       </p>
                       <a
                         href={`mailto:${siteConfig.contactEmail}`}
-                        className="text-sm font-semibold text-[#000000] hover:text-[#ed7328] break-all"
+                        className="text-sm font-semibold text-[#000000] hover:text-[#c44f0e] break-all"
                       >
                         {siteConfig.contactEmail}
                       </a>
@@ -219,15 +273,15 @@ export function Navbar({
                   <button
                     type="button"
                     onClick={handleCopyEmail}
-                    className="px-2.5 py-1.5 rounded-[8px] border border-[#234386]/25 text-[11px] font-semibold text-[#234386] hover:border-[#234386] inline-flex items-center gap-1 cursor-pointer shrink-0"
+                    className="px-3 py-1.5 rounded-[8px] border border-[#234386]/25 bg-[#ffffff] text-[11px] font-semibold text-[#234386] hover:border-[#234386] inline-flex items-center gap-1 cursor-pointer shrink-0"
                   >
                     {emailCopied ? <Check size={13} weight="bold" /> : <Copy size={13} />}
                     <span>{emailCopied ? "Đã chép" : "Chép"}</span>
                   </button>
                 </div>
 
-                <div className="pt-3 border-t border-[#000000]/10 flex items-start gap-2.5">
-                  <MapPin size={18} weight="bold" className="text-[#ed7328] shrink-0 mt-0.5" />
+                <div className="py-3.5 flex items-start gap-2.5">
+                  <MapPin size={18} weight="bold" className="text-[#c44f0e] shrink-0 mt-0.5" />
                   <div>
                     <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#234386]">
                       Đơn vị thực hiện
@@ -244,7 +298,7 @@ export function Navbar({
                   href={siteConfig.fanpageUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="bg-[#ffffff] rounded-[8px] border border-[#000000]/12 px-4 py-3 flex items-center justify-between text-xs font-bold uppercase tracking-[0.1em] text-[#234386] hover:border-[#ed7328] hover:text-[#ed7328]"
+                  className="bg-[#ffffff] rounded-[8px] border border-[#000000]/12 px-4 py-3 flex items-center justify-between text-xs font-bold uppercase tracking-[0.1em] text-[#234386] hover:border-[#c44f0e] hover:text-[#c44f0e]"
                 >
                   <span className="inline-flex items-center gap-1.5">
                     <ShareNetwork size={15} weight="bold" />
@@ -256,7 +310,7 @@ export function Navbar({
                   href={siteConfig.tiktokUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="bg-[#ffffff] rounded-[8px] border border-[#000000]/12 px-4 py-3 flex items-center justify-between text-xs font-bold uppercase tracking-[0.1em] text-[#234386] hover:border-[#ed7328] hover:text-[#ed7328]"
+                  className="bg-[#ffffff] rounded-[8px] border border-[#000000]/12 px-4 py-3 flex items-center justify-between text-xs font-bold uppercase tracking-[0.1em] text-[#234386] hover:border-[#c44f0e] hover:text-[#c44f0e]"
                 >
                   <span>TikTok</span>
                   <ArrowUpRight size={14} weight="bold" />

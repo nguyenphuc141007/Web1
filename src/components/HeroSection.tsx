@@ -1,7 +1,6 @@
 import { motion } from "motion/react";
 import heroMealImg from "../assets/images/hero-meal.jpg";
 import { IndigoDottedRule } from "./BotanicalAccents";
-import { ArrowDown } from "./Icons";
 
 export function HeroSection() {
   return (
@@ -11,13 +10,15 @@ export function HeroSection() {
         src={heroMealImg}
         alt="Mâm cơm sinh viên Việt Nam đủ chất với cơm trắng, gà kho sả và rau xanh"
         draggable={false}
+        fetchPriority="high"
+        decoding="async"
         className="absolute inset-0 w-full h-full object-cover object-center"
       />
 
       {/* Directional Indigo scrim so the photo shines on the center/right while text pops on the left */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-r from-[#234386]/82 via-[#234386]/45 to-[#234386]/15 lg:via-[#234386]/42 lg:to-transparent"
+        className="absolute inset-0 bg-gradient-to-t from-[#162a57]/88 via-[#234386]/50 to-[#234386]/15 lg:bg-gradient-to-r lg:from-[#162a57]/85 lg:via-[#234386]/45 lg:to-transparent"
       />
 
       {/* Overlaid editorial headline & CTA */}
@@ -28,10 +29,6 @@ export function HeroSection() {
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           className="max-w-2xl"
         >
-          <p className="eyebrow-tracked text-[#ffc400] mb-5">
-            STUDENT MEAL PLANNER · ULIS NHÓM 108
-          </p>
-
           <h1 className="font-display text-6xl sm:text-7xl lg:text-[84px] xl:text-[96px] font-bold leading-[1.06] text-[#ffffff] drop-shadow-sm">
             ĂN ĐỦ BỮA,
             <br />
@@ -50,11 +47,10 @@ export function HeroSection() {
             </a>
 
             <a
-              href="#hom-nay"
-              aria-label="Cuộn xuống phần gợi ý thực đơn hôm nay"
-              className="w-14 h-14 rounded-full border-[1.5px] border-[#ffffff] text-[#ffffff] flex items-center justify-center hover:bg-[#ffc400] hover:border-[#ffc400] hover:text-[#234386] transition-colors"
+              href="#thuc-don-30-ngay"
+              className="rounded-full px-7 py-4 border-[1.5px] border-[#ffffff]/85 text-[#ffffff] text-[13px] font-semibold uppercase tracking-[0.14em] leading-[1.2] hover:bg-[#ffc400] hover:border-[#ffc400] hover:text-[#234386] transition-colors"
             >
-              <ArrowDown size={22} weight="regular" />
+              LỊCH 30 NGÀY
             </a>
           </div>
         </motion.div>

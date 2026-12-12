@@ -11,7 +11,7 @@ import {
 } from "../data/menuData";
 import { getSlotKey } from "../hooks/useMealPlannerStorage";
 import { trackEvent } from "../utils/analytics";
-import { IndigoDottedRule, WaveDivider } from "./BotanicalAccents";
+import { IndigoDottedRule } from "./BotanicalAccents";
 import { ArrowCounterClockwise, ArrowRight, Check, Clock, Heart, ShoppingCart } from "./Icons";
 
 interface MenuExplorerSectionProps {
@@ -85,7 +85,6 @@ export function MenuExplorerSection({
     <section id="thuc-don-30-ngay" className="bg-[#fbf9f6] pt-12 pb-20">
       {/* Centered section headline matching video 00:07 */}
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 text-center mb-10">
-        <p className="eyebrow-tracked text-[#234386] mb-3">KẾ HOẠCH CHỦ ĐỘNG MỖI NGÀY</p>
         <h2 className="font-display text-4xl sm:text-5xl lg:text-[54px] leading-[1.0] text-[#234386]">
           THỰC ĐƠN 30 NGÀY
         </h2>
@@ -98,9 +97,8 @@ export function MenuExplorerSection({
       {/* 50/50 Mint Sage & Honey Gold Split Band matching video 00:07-00:09 */}
       <div className="w-full grid grid-cols-1 lg:grid-cols-2">
         {/* Left half: Mint Sage */}
-        <div className="bg-[#a2d3a6] text-[#234386] px-6 sm:px-10 lg:px-14 py-10 lg:py-12 flex flex-col justify-between">
+        <div className="bg-[#a2d3a6] text-[#234386] px-6 sm:px-10 lg:px-14 pt-10 pb-14 lg:pt-12 lg:pb-16 flex flex-col justify-between">
           <div>
-            <p className="eyebrow-tracked text-[#234386] mb-2">CHỌN TUẦN HỌC</p>
             <h3 className="font-display text-3xl sm:text-4xl leading-[1.02] text-[#234386] mb-3">
               TUẦN {selectedWeek} TRONG LỘ TRÌNH 30 NGÀY
             </h3>
@@ -117,6 +115,7 @@ export function MenuExplorerSection({
                     key={opt.week}
                     type="button"
                     onClick={() => handleSelectWeek(opt.week)}
+                    aria-pressed={active}
                     className={`px-4 py-2.5 rounded-[32px] text-[12px] font-bold uppercase tracking-[0.1em] transition-colors cursor-pointer ${
                       active
                         ? "bg-[#234386] text-[#ffffff]"
@@ -150,9 +149,8 @@ export function MenuExplorerSection({
         </div>
 
         {/* Right half: Honey Gold */}
-        <div className="bg-[#ffc400] text-[#234386] px-6 sm:px-10 lg:px-14 py-10 lg:py-12 flex flex-col justify-between">
+        <div className="bg-[#ffc400] text-[#234386] px-6 sm:px-10 lg:px-14 pt-10 pb-14 lg:pt-12 lg:pb-16 flex flex-col justify-between">
           <div>
-            <p className="eyebrow-tracked text-[#234386] mb-2">LỊCH TỪNG NGÀY</p>
             <div className="flex flex-wrap items-baseline justify-between gap-3 mb-5">
               <h3 className="font-display text-3xl sm:text-4xl leading-[1.02] text-[#234386]">
                 {activeDaySlot.label} ({activeDaySlot.weekdayCode})
@@ -170,6 +168,7 @@ export function MenuExplorerSection({
                     key={slot.day}
                     type="button"
                     onClick={() => onSelectDay(slot.day)}
+                    aria-pressed={isSelected}
                     className={`py-2.5 px-2 rounded-[8px] text-center transition-colors cursor-pointer ${
                       isSelected
                         ? "bg-[#234386] text-[#ffffff]"
@@ -206,7 +205,19 @@ export function MenuExplorerSection({
         </div>
       </div>
 
-      <WaveDivider topColor="#a2d3a6" bottomColor="#fbf9f6" variant="gentle" className="-mt-1" />
+      <div className="relative -mt-8 sm:-mt-10 z-10 pointer-events-none">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 1440 70"
+          preserveAspectRatio="none"
+          className="block w-full h-10 sm:h-12"
+        >
+          <path
+            d="M0,34 C320,6 640,62 980,28 C1200,8 1350,24 1440,18 L1440,70 L0,70 Z"
+            fill="#fbf9f6"
+          />
+        </svg>
+      </div>
 
       {/* Day 3-Meal Cards on Cream Paper */}
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 pt-6">
@@ -220,15 +231,16 @@ export function MenuExplorerSection({
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.25, delay: idx * 0.05 }}
-                className="bg-[#ffffff] rounded-[8px] card-soft-shadow border border-[#000000]/10 p-4 flex flex-col justify-between"
+                className="group bg-[#ffffff] rounded-[8px] card-soft-shadow border border-[#000000]/10 p-4 flex flex-col justify-between"
               >
                 <div>
                   <div className="relative aspect-[4/3] rounded-[6px] overflow-hidden mb-4">
                     <img
                       src={recipe.image}
                       alt={recipe.imageAlt}
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
                       loading="lazy"
+                      decoding="async"
                     />
                     <div className="absolute top-3 left-3 flex items-center gap-2">
                       <span className="px-2.5 py-1 rounded-[16px] bg-[#234386] text-[#ffffff] text-[10px] font-semibold uppercase tracking-[0.14em]">
@@ -243,11 +255,12 @@ export function MenuExplorerSection({
                     <button
                       type="button"
                       onClick={() => onToggleFavorite(recipe.id)}
+                      aria-pressed={isFav}
                       aria-label={isFav ? `Bỏ lưu ${recipe.name}` : `Lưu ${recipe.name}`}
-                      className="absolute top-3 right-3 w-8 h-8 rounded-full bg-[#ffffff]/95 text-[#234386] flex items-center justify-center cursor-pointer"
+                      className="absolute top-3 right-3 w-9 h-9 rounded-full bg-[#ffffff]/95 text-[#234386] flex items-center justify-center hover:scale-105 transition-transform cursor-pointer"
                     >
                       <Heart
-                        size={15}
+                        size={16}
                         weight={isFav ? "fill" : "regular"}
                         className={isFav ? "text-[#ed7328]" : "text-[#234386]"}
                       />
@@ -267,7 +280,7 @@ export function MenuExplorerSection({
                   <h3 className="text-lg font-bold text-[#234386] leading-snug mb-1">
                     {recipe.name}
                   </h3>
-                  <p className="text-xs text-[#000000]/65 mb-4">{recipe.nutritionGroup}</p>
+                  <p className="text-xs text-[#000000]/70 mb-4">{recipe.nutritionGroup}</p>
                 </div>
 
                 <div className="space-y-3 pt-3 border-t border-[#000000]/10">
@@ -304,7 +317,7 @@ export function MenuExplorerSection({
                     <button
                       type="button"
                       onClick={() => onOpenRecipe(recipe)}
-                      className="inline-flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#234386] hover:text-[#ed7328] transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#234386] hover:text-[#c44f0e] transition-colors cursor-pointer"
                     >
                       <span>Xem công thức</span>
                       <ArrowRight size={15} weight="bold" />
@@ -313,6 +326,7 @@ export function MenuExplorerSection({
                     <button
                       type="button"
                       onClick={() => onToggleShoppingRecipe(recipe.id)}
+                      aria-pressed={inShopping}
                       className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[32px] text-[11px] font-semibold uppercase tracking-[0.08em] cursor-pointer transition-colors ${
                         inShopping
                           ? "bg-[#a2d3a6] text-[#234386]"

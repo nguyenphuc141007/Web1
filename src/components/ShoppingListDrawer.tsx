@@ -1,4 +1,4 @@
-import { FormEvent, useMemo, useState } from "react";
+import { FormEvent, useEffect, useMemo, useState } from "react";
 import {
   formatVnd,
   getRecipeById,
@@ -66,6 +66,20 @@ export function ShoppingListDrawer({
   const [selectedQuickRecipeId, setSelectedQuickRecipeId] = useState<string>(recipeCatalog[0].id);
   const [newItemText, setNewItemText] = useState("");
   const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open, onClose]);
 
   const selectedRecipes = useMemo(
     () => shoppingRecipeIds.map((id) => getRecipeById(id)),
@@ -195,7 +209,7 @@ export function ShoppingListDrawer({
             type="button"
             onClick={onClose}
             aria-label="Đóng danh sách đi chợ"
-            className="w-9 h-9 rounded-full bg-[#ffffff]/15 text-[#ffffff] flex items-center justify-center hover:bg-[#ffffff]/25 cursor-pointer"
+            className="w-10 h-10 rounded-full bg-[#ffffff]/15 text-[#ffffff] flex items-center justify-center hover:bg-[#ffffff]/25 cursor-pointer shrink-0"
           >
             <X size={18} weight="bold" />
           </button>
@@ -213,7 +227,7 @@ export function ShoppingListDrawer({
                 <button
                   type="button"
                   onClick={onClearShoppingList}
-                  className="text-[11px] font-semibold text-[#ed7328] hover:underline cursor-pointer"
+                  className="text-[11px] font-semibold text-[#c44f0e] hover:underline cursor-pointer"
                 >
                   Làm mới tất cả
                 </button>
@@ -255,14 +269,14 @@ export function ShoppingListDrawer({
               <button
                 type="button"
                 onClick={handleImportWeek}
-                className="px-3 py-1.5 rounded-[32px] border border-[#ed7328]/40 bg-[#fbf9f6] text-[11px] font-semibold text-[#ed7328] hover:bg-[#ed7328] hover:text-[#ffffff] transition-colors cursor-pointer"
+                className="px-3 py-1.5 rounded-[32px] border border-[#c44f0e]/45 bg-[#fbf9f6] text-[11px] font-semibold text-[#c44f0e] hover:bg-[#c44f0e] hover:text-[#ffffff] transition-colors cursor-pointer"
               >
                 + Cả Tuần {selectedWeek}
               </button>
             </div>
 
             {selectedRecipes.length === 0 ? (
-              <p className="text-xs leading-relaxed text-[#000000]/65 bg-[#fbf9f6] rounded-[8px] p-3">
+              <p className="text-xs leading-relaxed text-[#000000]/70 bg-[#fbf9f6] rounded-[8px] p-3">
                 Chưa có món nào trong danh sách. Hãy chọn món ở ô trên hoặc bấm &ldquo;+ Đi
                 chợ&rdquo; ngay trên các thẻ món ăn để tự động cập nhật nguyên liệu cần mua.
               </p>
@@ -281,7 +295,7 @@ export function ShoppingListDrawer({
                       />
                       <div className="min-w-0">
                         <p className="text-xs font-bold text-[#234386] truncate">{recipe.name}</p>
-                        <p className="text-[11px] text-[#000000]/60 tabular-nums">
+                        <p className="text-[11px] text-[#000000]/65 tabular-nums">
                           {mealTypeLabels[recipe.mealType]} - {recipe.ingredients.length} nguyên liệu
                           - ~{formatVnd(recipe.costVnd)}
                         </p>
@@ -293,7 +307,7 @@ export function ShoppingListDrawer({
                       onClick={() => onRemoveShoppingRecipe(recipe.id)}
                       aria-label={`Bỏ món ${recipe.name} khỏi danh sách đi chợ`}
                       title="Bỏ món này"
-                      className="p-1.5 rounded-[6px] text-[#000000]/55 hover:text-[#ed7328] hover:bg-[#ffffff] cursor-pointer shrink-0"
+                      className="w-9 h-9 flex items-center justify-center rounded-[6px] text-[#000000]/60 hover:text-[#c44f0e] hover:bg-[#ffffff] cursor-pointer shrink-0"
                     >
                       <X size={15} weight="bold" />
                     </button>
@@ -313,7 +327,7 @@ export function ShoppingListDrawer({
                 <button
                   type="button"
                   onClick={onClearChecked}
-                  className="text-[11px] font-semibold text-[#ed7328] hover:underline cursor-pointer"
+                  className="text-[11px] font-semibold text-[#c44f0e] hover:underline cursor-pointer"
                 >
                   Bỏ tích đã mua
                 </button>
@@ -352,6 +366,7 @@ export function ShoppingListDrawer({
                       <button
                         type="button"
                         onClick={() => onToggleIngredient(item)}
+                        aria-pressed={checked}
                         className="flex items-start gap-3 text-left flex-1 cursor-pointer min-w-0"
                       >
                         {checked ? (
@@ -365,7 +380,7 @@ export function ShoppingListDrawer({
                         )}
                         <span
                           className={`text-sm leading-snug ${
-                            checked ? "line-through text-[#000000]/45" : "text-[#000000]"
+                            checked ? "line-through text-[#000000]/55" : "text-[#000000]"
                           }`}
                         >
                           {item}
@@ -377,7 +392,7 @@ export function ShoppingListDrawer({
                         onClick={() => onExcludeIngredient(item)}
                         aria-label={`Bỏ ${item} khỏi danh sách`}
                         title="Bỏ nguyên liệu này"
-                        className="p-1.5 rounded-[6px] text-[#000000]/45 hover:text-[#ed7328] hover:bg-[#fbf9f6] cursor-pointer shrink-0"
+                        className="w-9 h-9 flex items-center justify-center rounded-[6px] text-[#000000]/55 hover:text-[#c44f0e] hover:bg-[#fbf9f6] cursor-pointer shrink-0"
                       >
                         <Trash size={15} />
                       </button>
@@ -390,11 +405,12 @@ export function ShoppingListDrawer({
                   return (
                     <div
                       key={`custom-${item}`}
-                      className="flex items-center justify-between gap-2 rounded-[8px] bg-[#ffffff] border border-[#ed7328]/35 px-3.5 py-2.5"
+                      className="flex items-center justify-between gap-2 rounded-[8px] bg-[#ffffff] border border-[#c44f0e]/35 px-3.5 py-2.5"
                     >
                       <button
                         type="button"
                         onClick={() => onToggleIngredient(item)}
+                        aria-pressed={checked}
                         className="flex items-start gap-3 text-left flex-1 cursor-pointer min-w-0"
                       >
                         {checked ? (
@@ -409,12 +425,12 @@ export function ShoppingListDrawer({
                         <div className="min-w-0">
                           <span
                             className={`text-sm leading-snug block ${
-                              checked ? "line-through text-[#000000]/45" : "text-[#000000]"
+                              checked ? "line-through text-[#000000]/55" : "text-[#000000]"
                             }`}
                           >
                             {item}
                           </span>
-                          <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#ed7328]">
+                          <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#c44f0e]">
                             Tự thêm
                           </span>
                         </div>
@@ -425,7 +441,7 @@ export function ShoppingListDrawer({
                         onClick={() => onRemoveCustomItem(item)}
                         aria-label={`Xóa ${item}`}
                         title="Xóa mục tự thêm"
-                        className="p-1.5 rounded-[6px] text-[#000000]/45 hover:text-[#ed7328] hover:bg-[#fbf9f6] cursor-pointer shrink-0"
+                        className="w-9 h-9 flex items-center justify-center rounded-[6px] text-[#000000]/55 hover:text-[#c44f0e] hover:bg-[#fbf9f6] cursor-pointer shrink-0"
                       >
                         <Trash size={15} />
                       </button>
@@ -445,12 +461,12 @@ export function ShoppingListDrawer({
               value={newItemText}
               onChange={(e) => setNewItemText(e.target.value)}
               placeholder="Thêm đồ cần mua lẻ (nước mắm, hành lá...)"
-              className="flex-1 rounded-[8px] border border-[#000000]/25 bg-[#fbf9f6] px-3.5 py-2 text-sm text-[#000000]"
+              className="flex-1 rounded-[8px] border border-[#000000]/25 bg-[#fbf9f6] px-3.5 py-2 text-sm text-[#000000] placeholder:text-[#000000]/60"
             />
             <button
               type="submit"
               aria-label="Thêm nguyên liệu tự nhập"
-              className="px-3.5 py-2 rounded-[8px] bg-[#ed7328] text-[#ffffff] flex items-center justify-center hover:opacity-90 cursor-pointer"
+              className="px-3.5 py-2 rounded-[8px] bg-[#c44f0e] text-[#ffffff] flex items-center justify-center hover:opacity-90 cursor-pointer"
             >
               <Plus size={18} weight="bold" />
             </button>

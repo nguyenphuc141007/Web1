@@ -115,46 +115,44 @@ export function WorkshopAndRoadmapSection({
   return (
     <section id="workshop" className="bg-[#fbf9f6] pt-12">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-        {/* 1. Dual Sky Blue Organic Cards matching video 00:12 */}
+        {/* 1. Dual Sky Wash Organic Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-14">
-          <div className="relative bg-[#6aa8dc] text-[#ffffff] rounded-[28px] p-8 sm:p-10 overflow-hidden">
+          <div className="relative bg-[#b9d9f3] text-[#122347] rounded-[28px] p-8 sm:p-10 overflow-hidden">
             <BotanicalSprig
               variant="herb"
-              color="#ffffff"
-              className="absolute -right-4 -bottom-4 w-36 h-40 opacity-25"
+              color="#234386"
+              className="absolute -right-4 -bottom-4 w-36 h-40 opacity-15"
             />
             <div className="relative z-10">
-              <p className="eyebrow-tracked text-[#ffffff]/90 mb-2">SỰ KIỆN THÁNG 03/2027</p>
-              <h2 className="font-display text-3xl sm:text-4xl leading-[1.02] text-[#ffffff] mb-3">
+              <h2 className="font-display text-3xl sm:text-4xl leading-[1.02] text-[#234386] mb-3">
                 WORKSHOP TỐI GIẢN HÓA THỰC ĐƠN ĐỦ CHẤT
               </h2>
-              <p className="text-sm sm:text-[15px] leading-[1.6] text-[#ffffff]/90 mb-6">
-                Buổi chia sẻ trực tiếp cho 30-50 sinh viên ULIS (10-15/03/2027): thực hành lên thực
-                đơn tuần theo lịch học và mẹo bảo quản thực phẩm bếp trọ.
+              <p className="text-sm sm:text-[15px] leading-[1.6] text-[#122347]/90 mb-6">
+                Sự kiện tháng 03/2027 dành cho 30-50 sinh viên ULIS (10-15/03/2027): thực hành lên
+                thực đơn tuần theo lịch học và mẹo bảo quản thực phẩm bếp trọ.
               </p>
-              <a href="#dang-ky-workshop" className="btn-white-pill">
+              <a href="#dang-ky-workshop" className="btn-indigo">
                 <span>ĐĂNG KÝ GIỮ CHỖ</span>
                 <ArrowRight size={15} weight="bold" />
               </a>
             </div>
           </div>
 
-          <div className="relative bg-[#6aa8dc] text-[#ffffff] rounded-[28px] p-8 sm:p-10 overflow-hidden">
+          <div className="relative bg-[#b9d9f3] text-[#122347] rounded-[28px] p-8 sm:p-10 overflow-hidden">
             <BotanicalSprig
               variant="branch"
-              color="#ffffff"
-              className="absolute -right-4 -bottom-4 w-36 h-40 opacity-25"
+              color="#234386"
+              className="absolute -right-4 -bottom-4 w-36 h-40 opacity-15"
             />
             <div className="relative z-10">
-              <p className="eyebrow-tracked text-[#ffffff]/90 mb-2">KẾT NỐI CỘNG ĐỒNG</p>
-              <h2 className="font-display text-3xl sm:text-4xl leading-[1.02] text-[#ffffff] mb-3">
+              <h2 className="font-display text-3xl sm:text-4xl leading-[1.02] text-[#234386] mb-3">
                 PHẢN HỒI & GỢI Ý MÓN MỚI
               </h2>
-              <p className="text-sm sm:text-[15px] leading-[1.6] text-[#ffffff]/90 mb-6">
+              <p className="text-sm sm:text-[15px] leading-[1.6] text-[#122347]/90 mb-6">
                 Chia sẻ cảm nhận sử dụng thực đơn hoặc đề xuất thêm món ăn sinh viên bạn muốn nhóm
                 bổ sung vào bộ công thức tiếp theo.
               </p>
-              <a href="#phan-hoi" className="btn-white-pill">
+              <a href="#phan-hoi" className="btn-indigo">
                 <span>GỬI PHẢN HỒI NGAY</span>
                 <ArrowRight size={15} weight="bold" />
               </a>
@@ -173,6 +171,7 @@ export function WorkshopAndRoadmapSection({
               alt="Sinh viên ULIS thực hành lập thực đơn tuần tại workshop"
               className="aspect-[4/3] w-full rounded-[6px] object-cover mb-5"
               loading="lazy"
+              decoding="async"
             />
 
             <div className="space-y-3 text-sm text-[#000000]/85">
@@ -194,7 +193,7 @@ export function WorkshopAndRoadmapSection({
                     href={siteConfig.googleFormWorkshopUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#234386] hover:text-[#ed7328]"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#234386] hover:text-[#c44f0e]"
                   >
                     <span>Mở biểu mẫu Google Forms chính thức</span>
                     <ArrowRight size={14} weight="bold" />
@@ -226,7 +225,6 @@ export function WorkshopAndRoadmapSection({
             ) : (
               <form onSubmit={handleSubmit} noValidate className="space-y-4">
                 <div>
-                  <p className="eyebrow-tracked text-[#234386] mb-1">PHIẾU ĐĂNG KÝ SỰ KIỆN</p>
                   <h3 className="font-display text-2xl sm:text-3xl text-[#234386]">
                     ĐĂNG KÝ GIỮ CHỖ THAM GIA WORKSHOP
                   </h3>
@@ -248,7 +246,7 @@ export function WorkshopAndRoadmapSection({
                     className="mt-1.5 w-full rounded-[8px] border border-[#000000]/25 bg-[#fbf9f6] px-3.5 py-2.5 text-sm text-[#000000]"
                   />
                   {errors.fullName && (
-                    <p role="alert" className="mt-1 text-xs font-semibold text-[#ed7328]">
+                    <p role="alert" className="mt-1 text-xs font-semibold text-[#c44f0e]">
                       {errors.fullName}
                     </p>
                   )}
@@ -273,7 +271,7 @@ export function WorkshopAndRoadmapSection({
                       className="mt-1.5 w-full rounded-[8px] border border-[#000000]/25 bg-[#fbf9f6] px-3.5 py-2.5 text-sm text-[#000000]"
                     />
                     {errors.studentCode && (
-                      <p role="alert" className="mt-1 text-xs font-semibold text-[#ed7328]">
+                      <p role="alert" className="mt-1 text-xs font-semibold text-[#c44f0e]">
                         {errors.studentCode}
                       </p>
                     )}
@@ -295,7 +293,7 @@ export function WorkshopAndRoadmapSection({
                       className="mt-1.5 w-full rounded-[8px] border border-[#000000]/25 bg-[#fbf9f6] px-3.5 py-2.5 text-sm text-[#000000]"
                     />
                     {errors.email && (
-                      <p role="alert" className="mt-1 text-xs font-semibold text-[#ed7328]">
+                      <p role="alert" className="mt-1 text-xs font-semibold text-[#c44f0e]">
                         {errors.email}
                       </p>
                     )}
@@ -328,7 +326,7 @@ export function WorkshopAndRoadmapSection({
                 </div>
 
                 {workshopError && (
-                  <p role="alert" className="text-xs font-semibold text-[#ed7328]">
+                  <p role="alert" className="text-xs font-semibold text-[#c44f0e]">
                     {workshopError}
                   </p>
                 )}
@@ -362,6 +360,7 @@ export function WorkshopAndRoadmapSection({
                 alt="Đĩa cơm sinh viên NGÀY 3 BỮA"
                 className="w-full h-full rounded-full object-cover border-[6px] border-[#ffffff] card-recipe-shadow"
                 loading="lazy"
+                decoding="async"
               />
               <div className="absolute -top-3 -right-3 bg-[#ffc400] text-[#234386] px-4 py-2 rounded-[32px] font-display text-sm tracking-[0.06em] shadow-sm">
                 ĐÁNH GIÁ 1-5 SAO
@@ -369,9 +368,8 @@ export function WorkshopAndRoadmapSection({
             </div>
           </div>
 
-          {/* Right side: Interactive Feedback Form persisted to LocalStorage */}
+          {/* Right side: Interactive Feedback Form */}
           <div className="lg:col-span-7">
-            <p className="eyebrow-tracked text-[#234386] mb-2">PHẢN HỒI NGƯỜI DÙNG</p>
             <h3 className="font-display text-3xl sm:text-4xl text-[#234386] leading-[1.0]">
               ĐÁNH GIÁ TRẢI NGHIỆM CỦA BẠN
             </h3>
@@ -387,14 +385,15 @@ export function WorkshopAndRoadmapSection({
                 <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#234386]">
                   Mức độ hài lòng ({rating}/5 sao):
                 </span>
-                <div className="flex items-center gap-1.5">
+                <div className="flex items-center gap-1">
                   {[1, 2, 3, 4, 5].map((score) => (
                     <button
                       key={score}
                       type="button"
                       onClick={() => setRating(score)}
+                      aria-pressed={score <= rating}
                       aria-label={`Chọn ${score} sao`}
-                      className="p-1 cursor-pointer"
+                      className="w-9 h-9 flex items-center justify-center rounded-full hover:bg-[#ffc400]/20 transition-colors cursor-pointer"
                     >
                       <Star
                         size={22}
@@ -413,7 +412,7 @@ export function WorkshopAndRoadmapSection({
                   onChange={(e) => setFeedbackComment(e.target.value)}
                   placeholder="Gợi ý thêm món mới hoặc nhận xét trải nghiệm..."
                   aria-label="Nội dung phản hồi"
-                  className="flex-1 rounded-[8px] border border-[#000000]/20 bg-[#fbf9f6] px-4 py-3 text-sm text-[#000000]"
+                  className="flex-1 rounded-[8px] border border-[#000000]/20 bg-[#fbf9f6] px-4 py-3 text-sm text-[#000000] placeholder:text-[#000000]/60"
                 />
                 <button
                   type="submit"
@@ -425,7 +424,7 @@ export function WorkshopAndRoadmapSection({
               </div>
 
               {feedbackError && (
-                <p role="alert" className="text-xs font-semibold text-[#ed7328]">
+                <p role="alert" className="text-xs font-semibold text-[#c44f0e]">
                   {feedbackError}
                 </p>
               )}
@@ -439,7 +438,7 @@ export function WorkshopAndRoadmapSection({
               )}
 
               {feedbackLoading && (
-                <p className="text-xs text-[#000000]/60 pt-2">
+                <p className="text-xs text-[#000000]/65 pt-2">
                   Đang tải các nhận xét mới nhất...
                 </p>
               )}
@@ -456,8 +455,15 @@ export function WorkshopAndRoadmapSection({
                         className="flex items-center justify-between gap-3 rounded-[8px] bg-[#fbf9f6] px-3 py-2 text-xs"
                       >
                         <span className="text-[#000000]/85 break-words">{entry.comment}</span>
-                        <span className="font-bold text-[#234386] shrink-0 tabular-nums">
-                          {entry.rating}/5 ★ · {entry.createdAt}
+                        <span className="font-bold text-[#234386] shrink-0 tabular-nums inline-flex items-center gap-1">
+                          <span>{entry.rating}/5</span>
+                          <Star
+                            size={12}
+                            weight="fill"
+                            className="text-[#c44f0e] inline -mt-0.5"
+                            aria-hidden="true"
+                          />
+                          <span>· {entry.createdAt}</span>
                         </span>
                       </li>
                     ))}

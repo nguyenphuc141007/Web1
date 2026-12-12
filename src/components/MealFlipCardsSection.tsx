@@ -29,7 +29,6 @@ export function MealFlipCardsSection({ onOpenRecipe }: MealFlipCardsSectionProps
 
       <div className="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <p className="eyebrow-tracked text-[#234386] mb-2">THAO TÁC KÉO THẢ 3D</p>
           <h2 className="font-display text-4xl sm:text-5xl leading-[1.0] text-[#234386]">
             THẺ LẬT CÔNG THỨC NHANH
           </h2>
@@ -46,6 +45,8 @@ export function MealFlipCardsSection({ onOpenRecipe }: MealFlipCardsSectionProps
                 <img
                   src={recipe.image}
                   alt={recipe.imageAlt}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover"
                   draggable={false}
                 />
@@ -97,7 +98,7 @@ export function MealFlipCardsSection({ onOpenRecipe }: MealFlipCardsSectionProps
 
                 <div className="px-5 py-3 flex-1 overflow-y-auto space-y-3">
                   <div>
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#ed7328] mb-1">
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#c44f0e] mb-1">
                       Nguyên liệu chính
                     </p>
                     <p className="text-xs leading-relaxed text-[#000000]/80">

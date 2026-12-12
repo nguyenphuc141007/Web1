@@ -128,7 +128,7 @@ export const plannerWorkflowSteps: WorkflowStep[] = [
   },
   {
     stepNumber: "05",
-    title: "Lưu thực đơn & danh sách mua sắm",
+    title: "Lưu thực đơn & danh sách đi chợ",
     description: "Tự động tổng hợp giỏ đi chợ theo ngày hoặc tuần ngay trên trình duyệt.",
   },
 ];

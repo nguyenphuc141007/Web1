@@ -129,7 +129,7 @@ export function App() {
           onJumpToFavorites={handleJumpToFavorites}
         />
 
-        <main>
+        <main id="main-content">
           <HeroSection />
 
           <TodayMenuSection

@@ -12,7 +12,10 @@
   --color-deep-indigo: #234386;
   --color-honey-gold: #ffc400;
   --color-burnt-orange: #ed7328;
+  --color-burnt-orange-ink: #c44f0e;
   --color-sky-blue: #6aa8dc;
+  --color-sky-wash: #b9d9f3;
+  --color-ink-indigo: #122347;
   --color-warm-sand: #d2b68c;
   --color-mint-sage: #a2d3a6;
   --color-ink-black: #000000;
@@ -29,7 +32,10 @@
   --color-deep-indigo: #234386;
   --color-honey-gold: #ffc400;
   --color-burnt-orange: #ed7328;
+  --color-burnt-orange-ink: #c44f0e;
   --color-sky-blue: #6aa8dc;
+  --color-sky-wash: #b9d9f3;
+  --color-ink-indigo: #122347;
   --color-warm-sand: #d2b68c;
   --color-mint-sage: #a2d3a6;
   --color-ink-black: #000000;
@@ -47,11 +53,86 @@
   }
 }
 
+html {
+  scrollbar-color: rgba(35, 67, 134, 0.28) var(--color-cream-paper);
+  scrollbar-width: thin;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-cream-paper);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgba(35, 67, 134, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(35, 67, 134, 0.45);
+}
+
+::selection {
+  background-color: var(--color-honey-gold);
+  color: var(--color-deep-indigo);
+}
+
 body {
   font-family: var(--font-sans);
   background-color: var(--color-cream-paper);
   color: var(--color-ink-black);
   overflow-x: clip;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+section[id],
+div[id] {
+  scroll-margin-top: 96px;
+}
+
+input,
+textarea,
+select {
+  caret-color: var(--color-burnt-orange);
+}
+
+a {
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 12px;
+  z-index: 60;
+  padding: 10px 18px;
+  border-radius: 32px;
+  background-color: var(--color-deep-indigo);
+  color: var(--color-pure-white);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  transition: top 0.15s ease;
+}
+
+.skip-link:focus-visible {
+  top: 12px;
 }
 
 .font-display {
@@ -107,8 +188,8 @@ body {
   justify-content: center;
   gap: 8px;
   background-color: transparent;
-  color: var(--color-burnt-orange);
-  border: 2px solid var(--color-burnt-orange);
+  color: var(--color-burnt-orange-ink);
+  border: 2px solid var(--color-burnt-orange-ink);
   font-family: var(--font-sans);
   font-size: 13px;
   font-weight: 600;
@@ -123,7 +204,7 @@ body {
 }
 
 .btn-orange-outline:hover {
-  background-color: var(--color-burnt-orange);
+  background-color: var(--color-burnt-orange-ink);
   color: var(--color-pure-white);
 }
 

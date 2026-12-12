@@ -51,7 +51,6 @@ export function FeaturedStoriesAccordionSection({
 
       <div className="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-10">
-          <p className="eyebrow-tracked text-[#234386] mb-2">TRẢI NGHIỆM BỮA ĂN MẪU</p>
           <h2 className="font-display text-4xl sm:text-5xl leading-[1.0] text-[#234386]">
             5 ĐIỂM NHẤN TRONG BẾP TRỌ
           </h2>

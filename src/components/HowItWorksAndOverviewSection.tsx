@@ -17,15 +17,12 @@ export function HowItWorksAndOverviewSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left side: Editorial Copy + 176 Student Survey Metrics */}
           <div className="lg:col-span-6">
-            <p className="eyebrow-tracked text-[#234386] mb-2">
-              CƠ SỞ THỰC TIỄN ({surveyOverview.sampleSize} SINH VIÊN ULIS)
-            </p>
             <h2 className="font-display text-4xl sm:text-5xl leading-[1.0] text-[#234386]">
               CỘNG ĐỒNG SINH VIÊN
             </h2>
             <IndigoDottedRule className="my-3.5" count={10} />
             <p className="font-script text-3xl text-[#234386] mb-6">
-              Từ khảo sát thực tế tới giải pháp mỗi ngày
+              Khảo sát thực tế {surveyOverview.sampleSize} sinh viên ULIS - từ dữ liệu tới giải pháp mỗi ngày
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
@@ -35,7 +32,7 @@ export function HowItWorksAndOverviewSection() {
                   className="bg-[#ffffff] rounded-[8px] border border-[#000000]/12 card-soft-shadow p-4"
                 >
                   <div className="flex items-baseline justify-between gap-2">
-                    <span className="font-display text-3xl text-[#ed7328] tabular-nums">
+                    <span className="font-display text-3xl text-[#c44f0e] tabular-nums">
                       {stat.value}
                     </span>
                     <span className="text-[11px] font-semibold text-[#234386] tabular-nums">
@@ -138,19 +135,18 @@ export function HowItWorksAndOverviewSection() {
         {/* 2. 5-Step Student Meal Planner Flow & Project Overview Cards */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           <div className="lg:col-span-8 bg-[#ffffff] rounded-[8px] border border-[#000000]/15 card-soft-shadow p-6 sm:p-8">
-            <p className="eyebrow-tracked text-[#234386] mb-1">CÁCH THỨC HOẠT ĐỘNG</p>
             <h3 className="font-display text-3xl text-[#234386] mb-6">
               5 BƯỚC LẬP KẾ HOẠCH BỮA ĂN
             </h3>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
               {plannerWorkflowSteps.map((step) => (
                 <div
                   key={step.stepNumber}
-                  className="rounded-[8px] bg-[#fbf9f6] border border-[#000000]/10 p-4 flex flex-col justify-between"
+                  className="border-t-2 border-[#234386]/20 pt-4 flex flex-col justify-between"
                 >
                   <div>
-                    <span className="font-display text-3xl text-[#ed7328] leading-none block mb-2">
+                    <span className="font-display text-3xl text-[#c44f0e] leading-none block mb-2 tabular-nums">
                       {step.stepNumber}
                     </span>
                     <h4 className="text-sm font-bold text-[#234386] leading-snug mb-1.5">
@@ -165,7 +161,6 @@ export function HowItWorksAndOverviewSection() {
 
           <div className="lg:col-span-4 bg-[#234386] text-[#ffffff] rounded-[8px] card-soft-shadow p-6 sm:p-8 flex flex-col justify-between">
             <div>
-              <p className="eyebrow-tracked text-[#ffc400] mb-1">TỔNG QUAN DỰ ÁN</p>
               <h3 className="font-display text-3xl text-[#ffffff] mb-5">MÔ HÌNH TRIỂN KHAI</h3>
               <dl className="space-y-4">
                 {projectOverviewItems.map((item) => (

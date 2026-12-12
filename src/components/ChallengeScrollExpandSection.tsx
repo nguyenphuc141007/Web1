@@ -24,9 +24,6 @@ export function ChallengeScrollExpandSection() {
         useWindowScroll
       >
         <div className="max-w-2xl mx-auto">
-          <p className="eyebrow-tracked text-[#ffc400] mb-3">
-            CHIẾN DỊCH CỘNG ĐỒNG ULIS - THÁNG 04/2027
-          </p>
           <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl leading-[0.98] text-[#ffffff]">
             ĂN ĐỦ 3 BỮA, KHỎE MẠNH DÀI LÂU
           </h2>
@@ -34,8 +31,9 @@ export function ChallengeScrollExpandSection() {
             Bắt đầu từ một thực đơn nhỏ mỗi sáng
           </p>
           <p className="text-[15px] sm:text-base leading-[1.65] text-[#ffffff]/90 mb-8 max-w-xl mx-auto">
-            Tham gia hành trình duy trì thói quen ăn đủ sáng, trưa, tối trong 30 ngày liên tiếp
-            cùng cộng đồng sinh viên ULIS, tiết kiệm thời gian và chủ động chi phí ngay tại bếp trọ.
+            Chiến dịch cộng đồng ULIS tháng 04/2027: tham gia hành trình duy trì thói quen ăn đủ
+            sáng, trưa, tối trong 30 ngày liên tiếp cùng cộng đồng sinh viên ULIS, tiết kiệm thời
+            gian và chủ động chi phí ngay tại bếp trọ.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <a href="#workshop" className="btn-white-pill">
