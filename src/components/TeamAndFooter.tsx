@@ -1,7 +1,7 @@
+import logoN3bImg from "../assets/images/logo-n3b.png";
 import { siteConfig } from "../config/siteConfig";
 import { companionUnits, teamMembers } from "../data/projectData";
 import { WaveDivider } from "./BotanicalAccents";
-import { Leaf } from "./Icons";
 
 export function TeamAndFooter() {
   return (
@@ -65,8 +65,14 @@ export function TeamAndFooter() {
         {/* Bottom Deep Indigo Editorial Signature matching video 00:13 */}
         <div className="pt-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div>
-            <div className="inline-flex items-center gap-2.5 mb-2">
-              <Leaf size={20} className="text-[#ffc400]" />
+            <div className="inline-flex items-center gap-3 mb-2.5">
+              <span className="inline-flex items-center rounded-[12px] bg-[#fbf9f6] px-3.5 py-1.5">
+                <img
+                  src={logoN3bImg}
+                  alt="Logo NGÀY 3 BỮA (N3B)"
+                  className="h-8 w-auto object-contain"
+                />
+              </span>
               <span className="font-display text-3xl text-[#ffffff] tracking-[0.04em]">
                 NGÀY 3 BỮA
               </span>

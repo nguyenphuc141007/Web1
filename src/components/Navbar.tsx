@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import logoN3bImg from "../assets/images/logo-n3b.png";
 import { siteConfig } from "../config/siteConfig";
 import {
   ArrowUpRight,
@@ -6,7 +7,6 @@ import {
   Copy,
   EnvelopeSimple,
   Heart,
-  Leaf,
   List,
   MapPin,
   ShareNetwork,
@@ -99,17 +99,17 @@ export function Navbar({
           Bỏ qua tới nội dung chính
         </a>
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-          {/* Brand Wordmark */}
+          {/* Brand Logo */}
           <a
             href="#"
-            className="inline-flex items-center gap-2.5 text-[#234386] hover:opacity-85 transition-opacity shrink-0"
+            aria-label="NGÀY 3 BỮA - Về đầu trang"
+            className="inline-flex items-center hover:opacity-85 transition-opacity shrink-0"
           >
-            <span className="w-9 h-9 rounded-full border-[1.5px] border-[#234386] flex items-center justify-center">
-              <Leaf size={18} weight="regular" className="text-[#234386]" />
-            </span>
-            <span className="font-display text-2xl font-bold tracking-[0.04em] leading-none">
-              NGÀY 3 BỮA
-            </span>
+            <img
+              src={logoN3bImg}
+              alt="Logo NGÀY 3 BỮA (N3B)"
+              className="h-9 sm:h-10 w-auto object-contain"
+            />
           </a>
 
           {/* Desktop Nav */}
