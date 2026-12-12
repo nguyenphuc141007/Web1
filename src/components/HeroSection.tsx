@@ -27,12 +27,11 @@ export function HeroSection() {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="max-w-2xl"
+          className="max-w-4xl"
         >
-          <h1 className="font-display text-6xl sm:text-7xl lg:text-[84px] xl:text-[96px] font-bold leading-[1.06] text-[#ffffff] drop-shadow-sm">
-            ĂN ĐỦ BỮA,
-            <br />
-            SỐNG ĐỦ &ldquo;CHẤT&rdquo;
+          <h1 className="font-display text-[clamp(2.25rem,8.2vw,5.5rem)] font-bold leading-[1.06] text-[#ffffff] drop-shadow-sm">
+            <span className="block whitespace-nowrap">ĂN ĐỦ BỮA,</span>
+            <span className="block whitespace-nowrap">SỐNG ĐỦ &ldquo;CHẤT&rdquo;</span>
           </h1>
 
           <IndigoDottedRule color="#ffc400" className="my-6" count={14} />
