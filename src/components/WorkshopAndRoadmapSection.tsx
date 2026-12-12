@@ -3,7 +3,11 @@ import bentoWorkshopImg from "../assets/images/bento-workshop.jpg";
 import dishThitKhoTrungImg from "../assets/images/dish-thit-kho-trung.jpg";
 import { siteConfig } from "../config/siteConfig";
 import { FeedbackEntry } from "../hooks/useMealPlannerStorage";
-import { isSupabaseConfigured, submitWorkshopRegistration } from "../lib/supabaseApi";
+import {
+  isSupabaseConfigured,
+  notifyWorkshopByEmail,
+  submitWorkshopRegistration,
+} from "../lib/supabaseApi";
 import { trackEvent } from "../utils/analytics";
 import { BotanicalSprig, WaveDivider } from "./BotanicalAccents";
 import { ArrowRight, CalendarBlank, CheckCircle, MapPin, Star, Users } from "./Icons";
@@ -66,31 +70,42 @@ export function WorkshopAndRoadmapSection({
 
     setErrors({});
     setWorkshopError("");
+    setWorkshopSubmitting(true);
 
-    if (isSupabaseConfigured) {
-      try {
-        setWorkshopSubmitting(true);
-        await submitWorkshopRegistration({
-          fullName: formState.fullName,
-          studentCode: formState.studentCode,
-          email: formState.email,
-          goal: formState.goal,
-        });
-      } catch {
-        setWorkshopError(
-          "Không thể gửi đăng ký lúc này. Vui lòng kiểm tra kết nối mạng và thử lại."
-        );
-        setWorkshopSubmitting(false);
-        return;
-      } finally {
-        setWorkshopSubmitting(false);
+    try {
+      const payload = {
+        fullName: formState.fullName,
+        studentCode: formState.studentCode,
+        email: formState.email,
+        goal: formState.goal,
+      };
+
+      if (isSupabaseConfigured) {
+        await submitWorkshopRegistration(payload);
       }
-    }
 
-    setSubmitted(true);
-    trackEvent("submit_workshop_registration", {
-      goal: formState.goal,
-    });
+      try {
+        await notifyWorkshopByEmail(payload);
+      } catch {
+        if (!isSupabaseConfigured) {
+          setWorkshopError(
+            "Không thể gửi đăng ký lúc này. Vui lòng kiểm tra kết nối mạng và thử lại."
+          );
+          return;
+        }
+      }
+
+      setSubmitted(true);
+      trackEvent("submit_workshop_registration", {
+        goal: formState.goal,
+      });
+    } catch {
+      setWorkshopError(
+        "Không thể gửi đăng ký lúc này. Vui lòng kiểm tra kết nối mạng và thử lại."
+      );
+    } finally {
+      setWorkshopSubmitting(false);
+    }
   };
 
   const handleFeedbackSubmit = async (event: FormEvent) => {

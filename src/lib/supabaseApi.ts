@@ -156,3 +156,38 @@ export async function submitWorkshopRegistration(
     throw new Error(await extractErrorMessage(response));
   }
 }
+
+export async function notifyWorkshopByEmail(
+  payload: WorkshopRegistrationPayload
+): Promise<{ sent: boolean; configured: boolean }> {
+  const response = await fetch("/api/workshop-notify", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      fullName: payload.fullName.trim(),
+      studentCode: payload.studentCode.trim(),
+      email: payload.email.trim(),
+      goal: payload.goal.trim(),
+    }),
+  });
+
+  if (response.status === 404) {
+    return { sent: false, configured: false };
+  }
+
+  let data: { ok?: boolean; configured?: boolean; message?: string } | null = null;
+  try {
+    data = (await response.json()) as { ok?: boolean; configured?: boolean; message?: string };
+  } catch {
+    data = null;
+  }
+
+  if (!response.ok) {
+    throw new Error(data?.message || `HTTP ${response.status}`);
+  }
+
+  return {
+    sent: Boolean(data?.ok),
+    configured: Boolean(data?.configured),
+  };
+}
