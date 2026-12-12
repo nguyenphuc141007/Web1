@@ -2,11 +2,10 @@ import { FormEvent, useState } from "react";
 import bentoWorkshopImg from "../assets/images/bento-workshop.jpg";
 import dishThitKhoTrungImg from "../assets/images/dish-thit-kho-trung.jpg";
 import { siteConfig } from "../config/siteConfig";
-import { roadmapMilestones } from "../data/projectData";
 import { FeedbackEntry } from "../hooks/useMealPlannerStorage";
 import { isSupabaseConfigured, submitWorkshopRegistration } from "../lib/supabaseApi";
 import { trackEvent } from "../utils/analytics";
-import { BotanicalSprig, IndigoDottedRule, WaveDivider } from "./BotanicalAccents";
+import { BotanicalSprig, WaveDivider } from "./BotanicalAccents";
 import { ArrowRight, CalendarBlank, CheckCircle, MapPin, Star, Users } from "./Icons";
 
 interface WorkshopAndRoadmapSectionProps {
@@ -147,16 +146,16 @@ export function WorkshopAndRoadmapSection({
               className="absolute -right-4 -bottom-4 w-36 h-40 opacity-25"
             />
             <div className="relative z-10">
-              <p className="eyebrow-tracked text-[#ffffff]/90 mb-2">KẾ HOẠCH 01/2027 - 05/2027</p>
+              <p className="eyebrow-tracked text-[#ffffff]/90 mb-2">KẾT NỐI CỘNG ĐỒNG</p>
               <h2 className="font-display text-3xl sm:text-4xl leading-[1.02] text-[#ffffff] mb-3">
-                LỘ TRÌNH TRIỂN KHAI 5 THÁNG
+                PHẢN HỒI & GỢI Ý MÓN MỚI
               </h2>
               <p className="text-sm sm:text-[15px] leading-[1.6] text-[#ffffff]/90 mb-6">
-                Đồng hành cùng sinh viên ULIS từ bước khảo sát nhu cầu, tổ chức Workshop thực hành
-                đến vận hành trọn bộ Thực đơn 30 ngày và tổng kết đánh giá.
+                Chia sẻ cảm nhận sử dụng thực đơn hoặc đề xuất thêm món ăn sinh viên bạn muốn nhóm
+                bổ sung vào bộ công thức tiếp theo.
               </p>
-              <a href="#lo-trinh-5-thang" className="btn-white-pill">
-                <span>XEM 5 MỐC TRIỂN KHAI</span>
+              <a href="#phan-hoi" className="btn-white-pill">
+                <span>GỬI PHẢN HỒI NGAY</span>
                 <ArrowRight size={15} weight="bold" />
               </a>
             </div>
@@ -348,50 +347,12 @@ export function WorkshopAndRoadmapSection({
             )}
           </div>
         </div>
-
-        {/* 3. 5-Month Project Roadmap */}
-        <div id="lo-trinh-5-thang" className="mb-16">
-          <div className="mb-8">
-            <p className="eyebrow-tracked text-[#234386] mb-1">TIẾN ĐỘ DỰ ÁN NHÓM 108</p>
-            <h3 className="font-display text-3xl sm:text-4xl text-[#234386]">
-              LỘ TRÌNH TRIỂN KHAI 5 THÁNG (01/2027 - 05/2027)
-            </h3>
-            <IndigoDottedRule className="mt-3" count={10} />
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-            {roadmapMilestones.map((milestone, idx) => (
-              <div
-                key={milestone.month}
-                className="bg-[#ffffff] rounded-[8px] border border-[#000000]/15 card-soft-shadow p-4 flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-2">
-                    <span className="px-2.5 py-0.5 rounded-[16px] bg-[#ffc400] text-[#234386] text-[11px] font-bold">
-                      {milestone.month}
-                    </span>
-                    <span className="font-display text-lg text-[#234386]/40">0{idx + 1}</span>
-                  </div>
-                  <h4 className="text-sm font-bold text-[#234386] mb-2">{milestone.title}</h4>
-                  <ul className="space-y-1.5 text-xs text-[#000000]/75">
-                    {milestone.deliverables.map((item) => (
-                      <li key={item} className="flex items-start gap-1.5">
-                        <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#ed7328] shrink-0" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
       </div>
 
-      {/* 4. Mint Sage Feedback Wavy Band matching video 00:13 */}
+      {/* 3. Mint Sage Feedback Wavy Band matching video 00:13 */}
       <WaveDivider topColor="#fbf9f6" bottomColor="#a2d3a6" variant="deep" />
 
-      <div className="bg-[#a2d3a6] py-14 sm:py-16">
+      <div id="phan-hoi" className="bg-[#a2d3a6] py-14 sm:py-16">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           {/* Left side: Circular dish plate + Honey Gold badge */}
           <div className="lg:col-span-5 flex flex-col items-center">

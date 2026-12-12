@@ -33,9 +33,9 @@ export function HeroSection() {
           </p>
 
           <h1 className="font-display text-6xl sm:text-7xl lg:text-[84px] xl:text-[96px] font-bold leading-[1.06] text-[#ffffff] drop-shadow-sm">
-            BẬN ĐẾN ĐÂU,
+            ĂN ĐỦ BỮA,
             <br />
-            ĂN ĐỦ BỮA.
+            SỐNG ĐỦ &ldquo;CHẤT&rdquo;
           </h1>
 
           <IndigoDottedRule color="#ffc400" className="my-6" count={14} />

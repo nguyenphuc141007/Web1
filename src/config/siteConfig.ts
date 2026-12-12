@@ -27,7 +27,7 @@ export const siteConfig: SiteConfig = {
   contactEmail: "ngay3bua.nhom108@ulis.edu.vn",
   projectMeta: {
     name: "NGÀY 3 BỮA",
-    slogan: "Bận đến đâu, ăn đủ bữa - đơn giản mỗi ngày, khỏe mạnh dài lâu",
+    slogan: 'Ăn đủ bữa, sống đủ "chất" - đơn giản mỗi ngày, khỏe mạnh dài lâu',
     group: "Nhóm 108",
     classCode: "Lớp FLF1007",
     university: "Trường Đại học Ngoại ngữ - ĐHQGHN (ULIS)",

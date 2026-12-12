@@ -1,5 +1,18 @@
-import { useState } from "react";
-import { Heart, Leaf, List, ShoppingCart, X } from "./Icons";
+import { useEffect, useState } from "react";
+import { siteConfig } from "../config/siteConfig";
+import {
+  ArrowUpRight,
+  Check,
+  Copy,
+  EnvelopeSimple,
+  Heart,
+  Leaf,
+  List,
+  MapPin,
+  ShareNetwork,
+  ShoppingCart,
+  X,
+} from "./Icons";
 
 interface NavbarProps {
   favoriteCount: number;
@@ -23,96 +36,244 @@ export function Navbar({
   onJumpToFavorites,
 }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [contactOpen, setContactOpen] = useState(false);
+  const [emailCopied, setEmailCopied] = useState(false);
+
+  useEffect(() => {
+    if (!contactOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setContactOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [contactOpen]);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(siteConfig.contactEmail);
+      setEmailCopied(true);
+      window.setTimeout(() => setEmailCopied(false), 2000);
+    } catch {
+      setEmailCopied(false);
+    }
+  };
 
   return (
-    <header className="sticky top-0 z-40 bg-[#fbf9f6]/95 backdrop-blur-sm border-b border-[#000000]/10">
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-        {/* Brand Wordmark */}
-        <a
-          href="#"
-          className="inline-flex items-center gap-2.5 text-[#234386] hover:opacity-85 transition-opacity shrink-0"
-        >
-          <span className="w-9 h-9 rounded-full border-[1.5px] border-[#234386] flex items-center justify-center">
-            <Leaf size={18} weight="regular" className="text-[#234386]" />
-          </span>
-          <span className="font-display text-2xl font-bold tracking-[0.04em] leading-none">
-            NGÀY 3 BỮA
-          </span>
-        </a>
-
-        {/* Desktop Nav */}
-        <nav
-          aria-label="Điều hướng chính"
-          className="hidden lg:flex items-center gap-7 xl:gap-9"
-        >
-          {navItems.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="text-[12px] font-semibold uppercase tracking-[0.16em] text-[#234386] hover:text-[#ed7328] transition-colors py-1 border-b border-transparent hover:border-[#ed7328]"
-            >
-              {item.label}
-            </a>
-          ))}
-        </nav>
-
-        {/* Right Actions */}
-        <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
-          <button
-            type="button"
-            onClick={onJumpToFavorites}
-            aria-label={`Xem ${favoriteCount} món yêu thích`}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[32px] border border-[#234386]/25 text-[#234386] text-[12px] font-semibold uppercase tracking-[0.1em] hover:border-[#ed7328] hover:text-[#ed7328] transition-colors cursor-pointer"
+    <>
+      <header className="sticky top-0 z-40 bg-[#fbf9f6]/95 backdrop-blur-sm border-b border-[#000000]/10">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+          {/* Brand Wordmark */}
+          <a
+            href="#"
+            className="inline-flex items-center gap-2.5 text-[#234386] hover:opacity-85 transition-opacity shrink-0"
           >
-            <Heart
-              size={15}
-              weight={favoriteCount > 0 ? "fill" : "regular"}
-              className={favoriteCount > 0 ? "text-[#ed7328]" : "text-[#234386]"}
-            />
-            <span className="hidden sm:inline">YÊU THÍCH</span>
-            <span className="tabular-nums">({favoriteCount})</span>
-          </button>
+            <span className="w-9 h-9 rounded-full border-[1.5px] border-[#234386] flex items-center justify-center">
+              <Leaf size={18} weight="regular" className="text-[#234386]" />
+            </span>
+            <span className="font-display text-2xl font-bold tracking-[0.04em] leading-none">
+              NGÀY 3 BỮA
+            </span>
+          </a>
 
-          <button
-            type="button"
-            onClick={onOpenShoppingList}
-            aria-label={`Mở danh sách đi chợ (${shoppingItemCount} nguyên liệu)`}
-            className="btn-indigo !py-2.5 !px-4 sm:!px-6 !text-[12px]"
+          {/* Desktop Nav */}
+          <nav
+            aria-label="Điều hướng chính"
+            className="hidden lg:flex items-center gap-5 xl:gap-7"
           >
-            <ShoppingCart size={15} weight="bold" />
-            <span className="hidden sm:inline">ĐI CHỢ</span>
-            <span className="tabular-nums">({shoppingItemCount})</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            aria-label={mobileOpen ? "Đóng menu" : "Mở menu"}
-            aria-expanded={mobileOpen}
-            className="lg:hidden p-2 rounded-[8px] border border-[#234386]/25 text-[#234386] hover:bg-[#234386]/5"
-          >
-            {mobileOpen ? <X size={20} /> : <List size={20} />}
-          </button>
-        </div>
-      </div>
-
-      {/* Mobile Drawer */}
-      {mobileOpen && (
-        <div className="lg:hidden border-t border-[#000000]/10 bg-[#fbf9f6] px-4 py-4">
-          <nav aria-label="Điều hướng di động" className="flex flex-col gap-2">
             {navItems.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
-                onClick={() => setMobileOpen(false)}
-                className="px-3 py-2.5 rounded-[8px] text-[13px] font-semibold uppercase tracking-[0.16em] text-[#234386] hover:bg-[#ffffff]"
+                className="text-[12px] font-semibold uppercase tracking-[0.15em] text-[#234386] hover:text-[#ed7328] transition-colors py-1 border-b border-transparent hover:border-[#ed7328] whitespace-nowrap"
               >
                 {item.label}
               </a>
             ))}
+            <button
+              type="button"
+              onClick={() => setContactOpen(true)}
+              className="text-[12px] font-semibold uppercase tracking-[0.15em] text-[#234386] hover:text-[#ed7328] transition-colors py-1 border-b border-transparent hover:border-[#ed7328] cursor-pointer whitespace-nowrap"
+            >
+              LIÊN HỆ
+            </button>
           </nav>
+
+          {/* Right Actions */}
+          <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+            <button
+              type="button"
+              onClick={onJumpToFavorites}
+              aria-label={`Xem ${favoriteCount} món yêu thích`}
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[32px] border border-[#234386]/25 text-[#234386] text-[12px] font-semibold uppercase tracking-[0.1em] hover:border-[#ed7328] hover:text-[#ed7328] transition-colors cursor-pointer"
+            >
+              <Heart
+                size={15}
+                weight={favoriteCount > 0 ? "fill" : "regular"}
+                className={favoriteCount > 0 ? "text-[#ed7328]" : "text-[#234386]"}
+              />
+              <span className="hidden sm:inline">YÊU THÍCH</span>
+              <span className="tabular-nums">({favoriteCount})</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={onOpenShoppingList}
+              aria-label={`Mở danh sách đi chợ (${shoppingItemCount} nguyên liệu)`}
+              className="btn-indigo !py-2.5 !px-4 sm:!px-6 !text-[12px]"
+            >
+              <ShoppingCart size={15} weight="bold" />
+              <span className="hidden sm:inline">ĐI CHỢ</span>
+              <span className="tabular-nums">({shoppingItemCount})</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setMobileOpen((prev) => !prev)}
+              aria-label={mobileOpen ? "Đóng menu" : "Mở menu"}
+              aria-expanded={mobileOpen}
+              className="lg:hidden p-2 rounded-[8px] border border-[#234386]/25 text-[#234386] hover:bg-[#234386]/5"
+            >
+              {mobileOpen ? <X size={20} /> : <List size={20} />}
+            </button>
+          </div>
+        </div>
+
+        {/* Mobile Drawer */}
+        {mobileOpen && (
+          <div className="lg:hidden border-t border-[#000000]/10 bg-[#fbf9f6] px-4 py-4">
+            <nav aria-label="Điều hướng di động" className="flex flex-col gap-2">
+              {navItems.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMobileOpen(false)}
+                  className="px-3 py-2.5 rounded-[8px] text-[13px] font-semibold uppercase tracking-[0.16em] text-[#234386] hover:bg-[#ffffff]"
+                >
+                  {item.label}
+                </a>
+              ))}
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false);
+                  setContactOpen(true);
+                }}
+                className="text-left px-3 py-2.5 rounded-[8px] text-[13px] font-semibold uppercase tracking-[0.16em] text-[#234386] hover:bg-[#ffffff] cursor-pointer"
+              >
+                LIÊN HỆ
+              </button>
+            </nav>
+          </div>
+        )}
+      </header>
+
+      {/* Contact Modal triggered from Navbar */}
+      {contactOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#000000]/55 p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="contact-modal-title"
+          onClick={() => setContactOpen(false)}
+        >
+          <div
+            className="w-full max-w-md rounded-[8px] bg-[#fbf9f6] border border-[#000000]/15 card-recipe-shadow overflow-hidden"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="bg-[#234386] text-[#ffffff] px-6 py-5 flex items-center justify-between gap-3">
+              <div>
+                <p className="eyebrow-tracked text-[#ffc400] mb-1">
+                  {siteConfig.projectMeta.group} - {siteConfig.projectMeta.classCode}
+                </p>
+                <h2 id="contact-modal-title" className="font-display text-2xl tracking-[0.04em]">
+                  LIÊN HỆ NGÀY 3 BỮA
+                </h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => setContactOpen(false)}
+                aria-label="Đóng hộp thoại liên hệ"
+                className="w-9 h-9 rounded-full bg-[#ffffff]/15 text-[#ffffff] flex items-center justify-center hover:bg-[#ffffff]/25 cursor-pointer"
+              >
+                <X size={18} weight="bold" />
+              </button>
+            </div>
+
+            <div className="p-6 space-y-4">
+              <div className="bg-[#ffffff] rounded-[8px] border border-[#000000]/10 p-4 space-y-3">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex items-start gap-2.5 min-w-0">
+                    <EnvelopeSimple size={18} weight="bold" className="text-[#234386] shrink-0 mt-0.5" />
+                    <div className="min-w-0">
+                      <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#234386]">
+                        Email nhóm dự án
+                      </p>
+                      <a
+                        href={`mailto:${siteConfig.contactEmail}`}
+                        className="text-sm font-semibold text-[#000000] hover:text-[#ed7328] break-all"
+                      >
+                        {siteConfig.contactEmail}
+                      </a>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    className="px-2.5 py-1.5 rounded-[8px] border border-[#234386]/25 text-[11px] font-semibold text-[#234386] hover:border-[#234386] inline-flex items-center gap-1 cursor-pointer shrink-0"
+                  >
+                    {emailCopied ? <Check size={13} weight="bold" /> : <Copy size={13} />}
+                    <span>{emailCopied ? "Đã chép" : "Chép"}</span>
+                  </button>
+                </div>
+
+                <div className="pt-3 border-t border-[#000000]/10 flex items-start gap-2.5">
+                  <MapPin size={18} weight="bold" className="text-[#ed7328] shrink-0 mt-0.5" />
+                  <div>
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#234386]">
+                      Đơn vị thực hiện
+                    </p>
+                    <p className="text-sm text-[#000000]/80 mt-0.5">
+                      {siteConfig.projectMeta.university}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <a
+                  href={siteConfig.fanpageUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="bg-[#ffffff] rounded-[8px] border border-[#000000]/12 px-4 py-3 flex items-center justify-between text-xs font-bold uppercase tracking-[0.1em] text-[#234386] hover:border-[#ed7328] hover:text-[#ed7328]"
+                >
+                  <span className="inline-flex items-center gap-1.5">
+                    <ShareNetwork size={15} weight="bold" />
+                    Fanpage
+                  </span>
+                  <ArrowUpRight size={14} weight="bold" />
+                </a>
+                <a
+                  href={siteConfig.tiktokUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="bg-[#ffffff] rounded-[8px] border border-[#000000]/12 px-4 py-3 flex items-center justify-between text-xs font-bold uppercase tracking-[0.1em] text-[#234386] hover:border-[#ed7328] hover:text-[#ed7328]"
+                >
+                  <span>TikTok</span>
+                  <ArrowUpRight size={14} weight="bold" />
+                </a>
+              </div>
+
+              <a
+                href="#phan-hoi"
+                onClick={() => setContactOpen(false)}
+                className="btn-indigo w-full"
+              >
+                GỬI PHẢN HỒI TRỰC TIẾP
+              </a>
+            </div>
+          </div>
         </div>
       )}
-    </header>
+    </>
   );
 }

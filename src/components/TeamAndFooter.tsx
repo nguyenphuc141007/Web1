@@ -1,7 +1,7 @@
 import { siteConfig } from "../config/siteConfig";
 import { companionUnits, teamMembers } from "../data/projectData";
 import { WaveDivider } from "./BotanicalAccents";
-import { ArrowUpRight, EnvelopeSimple, Leaf, ShareNetwork } from "./Icons";
+import { Leaf } from "./Icons";
 
 export function TeamAndFooter() {
   return (
@@ -42,7 +42,7 @@ export function TeamAndFooter() {
             </div>
           </div>
 
-          <div className="lg:col-span-4 flex flex-col justify-between bg-[#ffffff]/5 border border-[#ffffff]/15 rounded-[8px] p-6">
+          <div className="lg:col-span-4 flex flex-col justify-center bg-[#ffffff]/5 border border-[#ffffff]/15 rounded-[8px] p-6">
             <div>
               <p className="eyebrow-tracked text-[#ffc400] mb-2">ĐƠN VỊ ĐỒNG HÀNH</p>
               <h3 className="font-display text-2xl text-[#ffffff] mb-4">
@@ -56,34 +56,6 @@ export function TeamAndFooter() {
                   </li>
                 ))}
               </ul>
-            </div>
-
-            <div className="mt-6 pt-4 border-t border-[#ffffff]/15 space-y-2 text-xs text-[#ffffff]/80">
-              <div className="flex items-center gap-2">
-                <EnvelopeSimple size={15} className="text-[#ffc400]" />
-                <span>{siteConfig.contactEmail}</span>
-              </div>
-              <div className="flex items-center gap-4 pt-1">
-                <a
-                  href={siteConfig.fanpageUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1 text-[#ffc400] hover:underline"
-                >
-                  <ShareNetwork size={14} />
-                  <span>Fanpage</span>
-                  <ArrowUpRight size={13} />
-                </a>
-                <a
-                  href={siteConfig.tiktokUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1 text-[#ffc400] hover:underline"
-                >
-                  <span>TikTok</span>
-                  <ArrowUpRight size={13} />
-                </a>
-              </div>
             </div>
           </div>
         </div>
