@@ -1,6 +1,7 @@
 import { motion } from "motion/react";
 import heroMealImg from "../assets/images/hero-meal.jpg";
 import { IndigoDottedRule } from "./BotanicalAccents";
+import { PlayCircle } from "./Icons";
 
 export function HeroSection() {
   return (
@@ -50,6 +51,14 @@ export function HeroSection() {
               className="rounded-full px-7 py-4 border-[1.5px] border-[#ffffff]/85 text-[#ffffff] text-[13px] font-semibold uppercase tracking-[0.14em] leading-[1.2] hover:bg-[#ffc400] hover:border-[#ffc400] hover:text-[#234386] transition-colors"
             >
               LỊCH 30 NGÀY
+            </a>
+
+            <a
+              href="#huong-dan"
+              className="inline-flex items-center gap-2 rounded-full bg-[#162a57]/80 border-[1.5px] border-[#ffc400]/75 backdrop-blur-[2px] px-6 py-3.5 text-[13px] font-semibold uppercase tracking-[0.12em] leading-[1.2] text-[#ffc400] hover:bg-[#ffc400] hover:border-[#ffc400] hover:text-[#234386] transition-colors"
+            >
+              <PlayCircle size={20} weight="fill" />
+              <span>XEM HƯỚNG DẪN</span>
             </a>
           </div>
         </motion.div>

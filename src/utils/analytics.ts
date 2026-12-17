@@ -38,7 +38,8 @@ export type AnalyticsEventName =
   | "toggle_favorite"
   | "customize_meal"
   | "open_shopping_list"
-  | "submit_feedback";
+  | "submit_feedback"
+  | "open_guide_video";
 
 export function trackEvent(
   eventName: AnalyticsEventName,

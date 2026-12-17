@@ -14,6 +14,7 @@ import { ShoppingListDrawer } from "./components/ShoppingListDrawer";
 import { SmartRecipeFinderSection } from "./components/SmartRecipeFinderSection";
 import { TeamAndFooter } from "./components/TeamAndFooter";
 import { TodayMenuSection } from "./components/TodayMenuSection";
+import { VideoGuideSection } from "./components/VideoGuideSection";
 import { WorkshopAndRoadmapSection } from "./components/WorkshopAndRoadmapSection";
 import { getRecipeById, Recipe } from "./data/menuData";
 import { FeedbackEntry, useMealPlannerStorage } from "./hooks/useMealPlannerStorage";
@@ -131,6 +132,8 @@ export function App() {
 
         <main id="main-content">
           <HeroSection />
+
+          <VideoGuideSection onOpenShoppingList={() => setShoppingDrawerOpen(true)} />
 
           <TodayMenuSection
             favorites={plannerState.favorites}
