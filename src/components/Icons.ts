@@ -30,6 +30,7 @@ export { List } from "@phosphor-icons/react/dist/csr/List";
 export { MagnifyingGlass } from "@phosphor-icons/react/dist/csr/MagnifyingGlass";
 export { MapPin } from "@phosphor-icons/react/dist/csr/MapPin";
 export { Moon } from "@phosphor-icons/react/dist/csr/Moon";
+export { Phone } from "@phosphor-icons/react/dist/csr/Phone";
 export { Play } from "@phosphor-icons/react/dist/csr/Play";
 export { PlayCircle } from "@phosphor-icons/react/dist/csr/PlayCircle";
 export { Plus } from "@phosphor-icons/react/dist/csr/Plus";

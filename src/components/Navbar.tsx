@@ -9,6 +9,7 @@ import {
   Heart,
   List,
   MapPin,
+  Phone,
   ShareNetwork,
   ShoppingCart,
   X,
@@ -281,12 +282,30 @@ export function Navbar({
                 </div>
 
                 <div className="py-3.5 flex items-start gap-2.5">
+                  <Phone size={18} weight="bold" className="text-[#234386] shrink-0 mt-0.5" />
+                  <div>
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#234386]">
+                      Số điện thoại
+                    </p>
+                    <a
+                      href={`tel:${siteConfig.contactPhone}`}
+                      className="text-sm font-semibold tabular-nums text-[#000000] hover:text-[#c44f0e] mt-0.5 inline-block"
+                    >
+                      {siteConfig.contactPhone}
+                    </a>
+                  </div>
+                </div>
+
+                <div className="py-3.5 flex items-start gap-2.5">
                   <MapPin size={18} weight="bold" className="text-[#c44f0e] shrink-0 mt-0.5" />
                   <div>
                     <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#234386]">
-                      Đơn vị thực hiện
+                      Địa chỉ
                     </p>
-                    <p className="text-sm text-[#000000]/80 mt-0.5">
+                    <p className="text-sm text-[#000000]/85 mt-0.5">
+                      {siteConfig.contactAddress}
+                    </p>
+                    <p className="text-xs text-[#000000]/65 mt-0.5">
                       {siteConfig.projectMeta.university}
                     </p>
                   </div>

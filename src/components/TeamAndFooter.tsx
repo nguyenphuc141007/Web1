@@ -2,6 +2,7 @@ import logoN3bImg from "../assets/images/logo-n3b.png";
 import { siteConfig } from "../config/siteConfig";
 import { companionUnits, teamMembers } from "../data/projectData";
 import { WaveDivider } from "./BotanicalAccents";
+import { EnvelopeSimple, MapPin, Phone } from "./Icons";
 
 export function TeamAndFooter() {
   return (
@@ -60,6 +61,49 @@ export function TeamAndFooter() {
               </ul>
             </div>
           </div>
+        </div>
+
+        {/* Contact Details Block */}
+        <div
+          id="lien-he"
+          className="py-10 border-b border-[#ffffff]/20 text-center"
+        >
+          <h3 className="font-display text-3xl sm:text-4xl text-[#ffffff] tracking-[0.04em] mb-6">
+            LIÊN HỆ
+          </h3>
+
+          <ul className="flex flex-col items-center gap-3.5 text-sm sm:text-[15px] text-[#ffffff]/92">
+            <li className="flex items-start sm:items-center justify-center gap-2.5 max-w-xl">
+              <MapPin size={20} weight="regular" className="text-[#ffc400] shrink-0 mt-0.5 sm:mt-0" />
+              <span>Địa chỉ: {siteConfig.contactAddress}</span>
+            </li>
+
+            <li className="flex items-center justify-center gap-2.5">
+              <Phone size={20} weight="regular" className="text-[#ffc400] shrink-0" />
+              <span>
+                Số điện thoại:{" "}
+                <a
+                  href={`tel:${siteConfig.contactPhone}`}
+                  className="font-semibold tabular-nums hover:text-[#ffc400] transition-colors"
+                >
+                  {siteConfig.contactPhone}
+                </a>
+              </span>
+            </li>
+
+            <li className="flex items-center justify-center gap-2.5">
+              <EnvelopeSimple size={20} weight="regular" className="text-[#ffc400] shrink-0" />
+              <span>
+                Email:{" "}
+                <a
+                  href={`mailto:${siteConfig.contactEmail}`}
+                  className="font-semibold underline underline-offset-4 hover:text-[#ffc400] transition-colors break-all"
+                >
+                  {siteConfig.contactEmail}
+                </a>
+              </span>
+            </li>
+          </ul>
         </div>
 
         {/* Bottom Deep Indigo Editorial Signature matching video 00:13 */}

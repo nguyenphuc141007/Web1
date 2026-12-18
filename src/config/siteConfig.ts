@@ -16,6 +16,8 @@ export interface SiteConfig {
   fanpageUrl: string;
   tiktokUrl: string;
   contactEmail: string;
+  contactPhone: string;
+  contactAddress: string;
   guideVideo: GuideVideoConfig;
   projectMeta: {
     name: string;
@@ -36,7 +38,9 @@ export const siteConfig: SiteConfig = {
   googleFormFeedbackUrl: "",
   fanpageUrl: "https://www.facebook.com/",
   tiktokUrl: "https://www.tiktok.com/",
-  contactEmail: "ngay3bua.nhom108@ulis.edu.vn",
+  contactEmail: "ngaybabuaN3B@gmail.com",
+  contactPhone: "0858120289",
+  contactAddress: "Số 2, Phạm Văn Đồng, Phường Cầu Giấy, Hà Nội",
   // Video hướng dẫn sử dụng NGÀY 3 BỮA (phát trực tiếp từ public/guide-video.mp4, không phụ thuộc quyền Google Drive)
   guideVideo: {
     url: "/guide-video.mp4",
