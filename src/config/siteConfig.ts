@@ -37,13 +37,14 @@ export const siteConfig: SiteConfig = {
   fanpageUrl: "https://www.facebook.com/",
   tiktokUrl: "https://www.tiktok.com/",
   contactEmail: "ngay3bua.nhom108@ulis.edu.vn",
-  // Khi làm xong video hướng dẫn, chỉ cần dán link YouTube / Google Drive hoặc "/guide-video.mp4" vào trường url bên dưới
+  // Video hướng dẫn sử dụng NGÀY 3 BỮA (phát trực tiếp từ public/guide-video.mp4, không phụ thuộc quyền Google Drive)
   guideVideo: {
-    url: "",
+    url: "/guide-video.mp4",
     aspect: "landscape",
-    durationLabel: "1 phút",
-    title: "Hướng dẫn sử dụng NGÀY 3 BỮA",
-    caption: "Xem nhanh cách chọn thực đơn 30 ngày, lọc món theo nguyên liệu và xuất danh sách đi chợ.",
+    durationLabel: "04:45",
+    title: "Khám phá & hướng dẫn dùng NGÀY 3 BỮA",
+    caption:
+      "Giới thiệu dự án và hướng dẫn chi tiết cách chọn thực đơn 30 ngày, lọc món theo nguyên liệu và lập danh sách đi chợ.",
   },
   projectMeta: {
     name: "NGÀY 3 BỮA",

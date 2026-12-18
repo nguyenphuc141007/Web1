@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import bentoMenuImg from "../assets/images/bento-menu.jpg";
+import guideVideoPosterImg from "../assets/images/guide-video-poster.jpg";
 import { siteConfig } from "../config/siteConfig";
 import { trackEvent } from "../utils/analytics";
 import { BotanicalSprig, IndigoDottedRule, OrganicBlob } from "./BotanicalAccents";
@@ -113,7 +113,7 @@ export function VideoGuideSection({ onOpenShoppingList }: VideoGuideSectionProps
             </h2>
             <IndigoDottedRule className="my-4" count={10} />
             <p className="font-script text-3xl text-[#234386]">
-              Làm quen NGÀY 3 BỮA chỉ trong {guideVideo.durationLabel}
+              Xem trọn bộ giới thiệu & hướng dẫn ({guideVideo.durationLabel})
             </p>
           </div>
 
@@ -137,11 +137,12 @@ export function VideoGuideSection({ onOpenShoppingList }: VideoGuideSectionProps
               ) : isActive && videoSource.kind === "video" ? (
                 <video
                   src={videoSource.src}
-                  poster={bentoMenuImg}
+                  poster={guideVideoPosterImg}
                   controls
                   autoPlay
                   playsInline
-                  className="w-full h-full object-cover bg-[#0d1933]"
+                  preload="metadata"
+                  className="w-full h-full object-contain bg-[#0d1933]"
                 />
               ) : isActive && !hasVideo ? (
                 /* Interactive quick walkthrough fallback until final video URL is attached */
@@ -214,23 +215,27 @@ export function VideoGuideSection({ onOpenShoppingList }: VideoGuideSectionProps
                   className="group relative block w-full h-full text-left cursor-pointer"
                 >
                   <img
-                    src={bentoMenuImg}
-                    alt="Khung xem trước video hướng dẫn sử dụng website NGÀY 3 BỮA"
+                    src={guideVideoPosterImg}
+                    alt="Ảnh bìa video giới thiệu và hướng dẫn sử dụng website NGÀY 3 BỮA"
                     loading="lazy"
                     decoding="async"
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                   />
                   <div
                     aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-[#0d1933]/90 via-[#162a57]/45 to-[#162a57]/25"
+                    className={`absolute inset-0 ${
+                      hasVideo
+                        ? "bg-[#0d1933]/12 group-hover:bg-[#0d1933]/20 transition-colors"
+                        : "bg-gradient-to-t from-[#0d1933]/88 via-[#0d1933]/18 to-transparent"
+                    }`}
                   />
 
                   {/* Top status pill */}
                   <div className="absolute top-3 left-3 right-3 sm:top-4 sm:left-4 sm:right-4 flex items-center justify-between gap-2">
                     <span
-                      className={`inline-flex items-center gap-1.5 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-[32px] text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.12em] ${
+                      className={`inline-flex items-center gap-1.5 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-[32px] text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.12em] shadow-sm ${
                         hasVideo
-                          ? "bg-[#ffffff] text-[#234386]"
+                          ? "bg-[#234386] text-[#ffffff]"
                           : "bg-[#ffc400] text-[#234386]"
                       }`}
                     >
@@ -246,22 +251,30 @@ export function VideoGuideSection({ onOpenShoppingList }: VideoGuideSectionProps
                   {/* Center Play Button */}
                   <span
                     aria-hidden="true"
-                    className="absolute top-[46%] sm:top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-14 h-14 sm:w-20 sm:h-20 rounded-full bg-[#ffc400] text-[#234386] flex items-center justify-center ring-6 sm:ring-8 ring-[#ffffff]/25 shadow-lg transition-transform duration-200 group-hover:scale-108"
+                    className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#ffc400] text-[#234386] flex items-center justify-center ring-6 sm:ring-8 ring-[#234386]/25 shadow-xl transition-transform duration-200 group-hover:scale-108"
                   >
-                    <Play size={24} weight="fill" className="translate-x-0.5 sm:scale-115" />
+                    <Play size={26} weight="fill" className="translate-x-0.5 sm:scale-115" />
                   </span>
 
-                  {/* Bottom title & caption */}
-                  <div className="absolute bottom-3 left-4 right-4 sm:bottom-5 sm:left-6 sm:right-6">
-                    <p className="font-display text-lg sm:text-3xl leading-[1.05] text-[#ffffff]">
-                      {guideVideo.title}
-                    </p>
-                    <p className="hidden sm:block text-sm text-[#ffffff]/90 mt-1 max-w-lg leading-relaxed">
-                      {hasVideo
-                        ? guideVideo.caption
-                        : "Video hướng dẫn chi tiết sẽ phát trực tiếp tại khung này ngay khi nhóm hoàn tất."}
-                    </p>
-                  </div>
+                  {/* Bottom bar: clean action cue when video poster already carries title art */}
+                  {hasVideo ? (
+                    <div className="absolute bottom-3 right-3 sm:bottom-4 sm:right-4">
+                      <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[32px] bg-[#234386]/92 text-[#ffffff] text-[11px] font-semibold uppercase tracking-[0.12em] shadow-sm">
+                        <span>Bấm để phát</span>
+                        <ArrowRight size={13} weight="bold" />
+                      </span>
+                    </div>
+                  ) : (
+                    <div className="absolute bottom-3 left-4 right-4 sm:bottom-5 sm:left-6 sm:right-6">
+                      <p className="font-display text-lg sm:text-3xl leading-[1.05] text-[#ffffff]">
+                        {guideVideo.title}
+                      </p>
+                      <p className="hidden sm:block text-sm text-[#ffffff]/90 mt-1 max-w-lg leading-relaxed">
+                        Video hướng dẫn chi tiết sẽ phát trực tiếp tại khung này ngay khi nhóm hoàn
+                        tất.
+                      </p>
+                    </div>
+                  )}
                 </button>
               )}
             </div>
